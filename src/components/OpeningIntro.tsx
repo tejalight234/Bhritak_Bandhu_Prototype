@@ -43,7 +43,7 @@ export function OpeningIntro({ onComplete }: OpeningIntroProps) {
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.42, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.04em] text-slate-950 dark:text-white"
+              className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.04em] text-[#171717] dark:text-white"
             >
               Bhritak <span className="bb-crimson-text-gradient">Bandhu</span>
             </motion.div>
@@ -51,7 +51,7 @@ export function OpeningIntro({ onComplete }: OpeningIntroProps) {
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.38, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-4 text-sm sm:text-base text-slate-600 dark:text-zinc-400 tracking-wide"
+              className="mt-4 text-sm sm:text-base text-[#737373] dark:text-zinc-400 tracking-wide"
             >
               Verified Attendance · Transparent Wages · Accountable Sites
             </motion.p>
@@ -62,7 +62,7 @@ export function OpeningIntro({ onComplete }: OpeningIntroProps) {
               setVisible(false);
               onComplete();
             }}
-            className="absolute bottom-8 text-xs font-medium text-indigo-700 dark:text-zinc-400 hover:text-indigo-950 dark:hover:text-white transition-colors px-4 py-2 min-h-[40px] cursor-pointer"
+            className="absolute bottom-8 text-xs font-medium text-[#EA580C] dark:text-zinc-400 hover:text-[#C2410C] dark:hover:text-white transition-colors px-4 py-2 min-h-[40px] cursor-pointer"
           >
             Skip introduction
           </button>

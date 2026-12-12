@@ -263,7 +263,7 @@ export function UnifiedNotificationCenter({
               >
                 <div className="space-y-0.5 min-w-0">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Bell className="w-4 h-4 text-red-500 shrink-0" />
+                    <Bell className={`w-4 h-4 shrink-0 ${isLight ? 'text-[#EA580C]' : 'text-red-400'}`} />
                     <h2
                       id="bb-notification-center-title"
                       className="font-display text-sm sm:text-base font-bold truncate"
@@ -325,10 +325,12 @@ export function UnifiedNotificationCenter({
                     onClick={() => setFilter(t.id)}
                     className={`px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors whitespace-nowrap ${
                       filter === t.id
-                        ? 'bg-red-600 text-white'
+                        ? isLight
+                          ? 'bg-[#EA580C] text-white'
+                          : 'bg-red-600 text-white'
                         : isLight
-                          ? 'text-zinc-600 hover:bg-zinc-900/5'
-                          : 'text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-200'
+                          ? 'text-[#737373] hover:bg-[#FFF7ED] hover:text-[#171717]'
+                          : 'text-zinc-400 hover:bg-white/[0.08] hover:text-zinc-200'
                     }`}
                   >
                     {t.label}
@@ -516,7 +518,9 @@ export function UnifiedNotificationCenter({
                                 closeDrawer();
                                 onReviewAttendance();
                               }}
-                              className="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                              className={`px-2.5 py-1.5 rounded-lg text-white text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer transition-colors ${
+                                isLight ? 'bg-[#EA580C] hover:bg-[#C2410C]' : 'bg-red-600 hover:bg-red-500'
+                              }`}
                             >
                               <span>Review Attendance</span>
                               <ExternalLink className="w-3 h-3" />
@@ -614,7 +618,9 @@ export function UnifiedNotificationCenter({
                                   closeDrawer();
                                   onNavigateCategory(n.category);
                                 }}
-                                className="text-[11px] font-semibold text-red-500 hover:underline cursor-pointer"
+                                className={`text-[11px] font-medium hover:underline cursor-pointer ${
+                                  isLight ? 'text-[#EA580C]' : 'text-red-400'
+                                }`}
                               >
                                 Open {n.category}
                               </button>
@@ -699,7 +705,11 @@ export function UnifiedNotificationCenter({
         <Bell className="w-4 h-4" />
         <span className="hidden xl:inline">Alerts</span>
         {totalUnread > 0 && (
-          <span className="min-w-[18px] h-[18px] px-1 rounded-md bg-red-600 text-white font-mono text-[10px] font-bold inline-flex items-center justify-center">
+          <span
+            className={`min-w-[18px] h-[18px] px-1 rounded-md text-white font-mono text-[10px] font-semibold inline-flex items-center justify-center ${
+              isLight ? 'bg-[#EA580C]' : 'bg-red-600'
+            }`}
+          >
             {totalUnread > 9 ? '9+' : totalUnread}
           </span>
         )}

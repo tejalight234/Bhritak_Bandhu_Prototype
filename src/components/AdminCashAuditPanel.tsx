@@ -43,7 +43,7 @@ function statusPillClass(status: CashPaymentStatus): string {
     case 'LOCKED':
       return 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/35';
     case 'CODE_VERIFIED_AWAITING_PAYER_CONFIRMATION':
-      return 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/35';
+      return 'bg-[#FFF7ED] dark:bg-red-500/15 text-[#9A3412] dark:text-red-300 border-[#FED7AA] dark:border-red-500/35';
     case 'REVERSED':
     case 'DISPUTED':
       return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35';
@@ -139,14 +139,14 @@ export function AdminCashAuditPanel() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-red-400">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EA580C] dark:text-red-400">
             <ShieldAlert className="w-3.5 h-3.5" />
             <span>Admin Cash Verification &amp; Reversal Oversight</span>
           </div>
-          <h2 className="font-display text-xl font-bold text-zinc-900 dark:text-white mt-0.5">
+          <h2 className="font-display text-xl font-semibold text-[#171717] dark:text-white mt-0.5">
             Cash Payment Audit Portal
           </h2>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-[#737373] dark:text-zinc-400 mt-0.5">
             Monitor all Builder and Contractor cash transactions, handover code verifications,
             explicit payer confirmations, two-hour reversal windows, locks, disputes, and immutable
             audit logs.
@@ -156,7 +156,7 @@ export function AdminCashAuditPanel() {
           type="button"
           onClick={() => void loadAdminData()}
           disabled={loading}
-          className="px-3.5 py-2 rounded-lg border border-zinc-300 dark:border-white/15 bg-zinc-100 dark:bg-white/[0.05] hover:bg-white/[0.1] text-xs font-semibold text-zinc-800 dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer self-start"
+          className="px-3.5 py-2 rounded-lg border border-[#E5E7EB] dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-[#F3F4F6] dark:hover:bg-zinc-800 text-xs font-medium text-[#171717] dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer self-start transition-colors"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh Audit</span>
@@ -166,16 +166,16 @@ export function AdminCashAuditPanel() {
       {feedback && (
         <div
           role="status"
-          className={`p-3.5 rounded-xl border text-xs flex items-start gap-2.5 ${
+          className={`p-3.5 rounded-lg border text-xs flex items-start gap-2.5 ${
             feedback.type === 'ok'
-              ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-200'
-              : 'bg-rose-500/10 border-rose-500/35 text-rose-200'
+              ? 'bg-[#F0FDF4] dark:bg-emerald-500/10 border-[#BBF7D0] dark:border-emerald-500/35 text-[#15803D] dark:text-emerald-200'
+              : 'bg-[#FEF2F2] dark:bg-red-500/10 border-[#FECACA] dark:border-red-500/35 text-[#B91C1C] dark:text-red-200'
           }`}
         >
           {feedback.type === 'ok' ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
           ) : (
-            <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
           )}
           <span>{feedback.text}</span>
         </div>
@@ -222,8 +222,8 @@ export function AdminCashAuditPanel() {
             onClick={() => setStatusFilter(item.id)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
               statusFilter === item.id
-                ? 'bg-red-600 text-white'
-                : 'text-zinc-400 hover:text-white'
+                ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white'
             }`}
           >
             {item.label}
@@ -232,16 +232,16 @@ export function AdminCashAuditPanel() {
       </div>
 
       {/* Transactions Table */}
-      <section className="p-6 rounded-2xl bb-glass-dark border border-zinc-200 dark:border-white/10 space-y-4">
+      <section className="p-6 rounded-xl bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.1] space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="font-display text-base font-bold text-zinc-900 dark:text-white">
+          <h3 className="font-display text-base font-semibold text-[#171717] dark:text-white">
             Cash Payment Ledger ({transactions.length})
           </h3>
           {selectedTxId && (
             <button
               type="button"
               onClick={() => setSelectedTxId(null)}
-              className="text-xs text-red-400 hover:text-red-300 underline cursor-pointer"
+              className="text-xs text-[#EA580C] dark:text-red-400 hover:underline cursor-pointer"
             >
               Show all audit logs
             </button>
@@ -249,8 +249,8 @@ export function AdminCashAuditPanel() {
         </div>
 
         {loading ? (
-          <div className="py-8 flex items-center justify-center gap-2 text-xs text-zinc-400">
-            <Loader2 className="w-4 h-4 animate-spin text-red-500" />
+          <div className="py-8 flex items-center justify-center gap-2 text-xs text-[#737373] dark:text-zinc-400">
+            <Loader2 className="w-4 h-4 animate-spin text-[#EA580C] dark:text-red-400" />
             <span>Loading admin cash verification records...</span>
           </div>
         ) : transactions.length === 0 ? (

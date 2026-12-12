@@ -409,7 +409,7 @@ export function DotMatrixHero({
       // Subtle architectural dot-grid background matrix
       const dark = isDarkRef.current;
       const gridGap = 36;
-      ctx.fillStyle = dark ? 'rgba(255, 255, 255, 0.032)' : 'rgba(99, 102, 241, 0.1)';
+      ctx.fillStyle = dark ? 'rgba(255, 255, 255, 0.032)' : 'rgba(234, 88, 12, 0.11)';
       for (let gx = 18; gx < width; gx += gridGap) {
         for (let gy = 18; gy < height; gy += gridGap) {
           ctx.fillRect(gx, gy, 1.3, 1.3);
@@ -418,21 +418,21 @@ export function DotMatrixHero({
 
       const ptr = pointerRef.current;
       const lightGroupHexMap: Record<DotMatrixFeatureGroup['id'], string> = {
-        workforce: '#4f46e5',
-        attendance: '#0891b2',
-        payments: '#9333ea',
-        operations: '#ec4899',
-        intelligence: '#2563eb',
+        workforce: '#ea580c',
+        attendance: '#f97316',
+        payments: '#c2410c',
+        operations: '#ea580c',
+        intelligence: '#fb923c',
       };
       const accentHex = dark
         ? activeGroupRef.current.accentHex
         : lightGroupHexMap[activeGroupRef.current.id];
       const lightSecondaryPalette = [
-        'rgba(6, 182, 212, 0.56)',
-        'rgba(59, 130, 246, 0.52)',
-        'rgba(139, 92, 246, 0.52)',
-        'rgba(236, 72, 153, 0.48)',
-        'rgba(251, 146, 60, 0.48)',
+        'rgba(234, 88, 12, 0.46)',
+        'rgba(249, 115, 22, 0.42)',
+        'rgba(251, 146, 60, 0.44)',
+        'rgba(194, 65, 12, 0.36)',
+        'rgba(120, 113, 108, 0.34)',
       ];
       const boost = hoveredFeatureRef.current ? 1.35 : 1;
       const particles = particlesRef.current;
@@ -492,7 +492,7 @@ export function DotMatrixHero({
             const opacity = (1 - Math.sqrt(d2) / 93) * (dark ? 0.24 : 0.22) * boost;
             ctx.strokeStyle = dark
               ? `rgba(239, 68, 68, ${opacity.toFixed(3)})`
-              : `rgba(99, 102, 241, ${opacity.toFixed(3)})`;
+              : `rgba(234, 88, 12, ${opacity.toFixed(3)})`;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
@@ -542,15 +542,16 @@ export function DotMatrixHero({
   return (
     <section
       id="hero"
+      data-agnes-topic="dot-matrix-hero"
       ref={containerRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative min-h-[calc(100svh-4rem)] flex flex-col justify-between overflow-hidden border-b border-indigo-200/60 dark:border-white/[0.08] bb-light-aurora-canvas dark:bg-[#06060A] transition-colors duration-200"
+      className="relative min-h-[calc(100svh-4rem)] flex flex-col justify-between overflow-hidden border-b border-[#E7E5E4] dark:border-white/[0.08] bb-light-aurora-canvas dark:bg-[#06060A] transition-colors duration-200"
     >
       {/* Atmospheric Radial Depth & Live Dot-Matrix Particle Field */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(56%_48%_at_64%_34%,rgba(6,182,212,0.18),transparent_66%),radial-gradient(46%_42%_at_20%_22%,rgba(139,92,246,0.15),transparent_68%),radial-gradient(44%_38%_at_82%_76%,rgba(236,72,153,0.13),transparent_70%),radial-gradient(40%_36%_at_16%_82%,rgba(251,146,60,0.12),transparent_72%)] dark:bg-[radial-gradient(58%_48%_at_62%_38%,rgba(220,38,38,0.16),transparent_68%),radial-gradient(40%_36%_at_18%_78%,rgba(239,68,68,0.08),transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(56%_48%_at_64%_34%,rgba(234,88,12,0.14),transparent_66%),radial-gradient(46%_42%_at_20%_22%,rgba(249,115,22,0.11),transparent_68%),radial-gradient(44%_38%_at_82%_76%,rgba(251,146,60,0.10),transparent_70%),radial-gradient(40%_36%_at_16%_82%,rgba(253,186,116,0.12),transparent_72%)] dark:bg-[radial-gradient(58%_48%_at_62%_38%,rgba(220,38,38,0.16),transparent_68%),radial-gradient(40%_36%_at_18%_78%,rgba(239,68,68,0.08),transparent_72%)]"
       />
       <canvas
         ref={canvasRef}
@@ -569,20 +570,20 @@ export function DotMatrixHero({
               transition={{ duration: 0.5, ease: BB_EASE }}
               className="space-y-4"
             >
-              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 dark:text-zinc-400">
-                <span className="font-mono text-indigo-700 dark:text-red-400 font-semibold">Bhritak Bandhu</span>
+              <div className="flex flex-wrap items-center gap-2 text-xs text-[#737373] dark:text-zinc-400">
+                <span className="font-mono text-[#EA580C] dark:text-red-400 font-semibold">Bhritak Bandhu</span>
                 <span aria-hidden="true">·</span>
                 <span>Connected Workforce Intelligence</span>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums text-cyan-800 dark:text-zinc-400">{totalFeaturesCount} Ecosystem Capabilities</span>
+                <span className="font-mono tabular-nums text-[#C2410C] dark:text-zinc-400">{totalFeaturesCount} Ecosystem Capabilities</span>
               </div>
 
-              <h1 className="font-display text-[clamp(2.35rem,4.6vw,4rem)] font-extrabold tracking-[-0.035em] leading-[1.03] text-slate-950 dark:text-white max-w-2xl">
+              <h1 className="font-display text-[clamp(2.35rem,4.6vw,4rem)] font-extrabold tracking-[-0.035em] leading-[1.03] text-[#171717] dark:text-white max-w-2xl">
                 Transparent attendance, verified wages,{' '}
                 <span className="bb-crimson-text-gradient">one connected workforce.</span>
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-[#737373] dark:text-zinc-300 leading-relaxed max-w-xl">
                 Uniting Workers, Labourers, Builders, and Contractors through shift-bound SMS
                 attendance OTPs, worker-generated cash handover codes with two-hour payer decision
                 windows, digital receipts, and Agnes AI guidance.
@@ -604,18 +605,18 @@ export function DotMatrixHero({
               <button
                 type="button"
                 onClick={onPhoneOtp}
-                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-white/90 dark:bg-[#0F1018]/90 hover:bg-indigo-50/90 dark:hover:bg-[#171824] border border-indigo-200/80 dark:border-white/[0.14] text-slate-900 dark:text-zinc-100 text-sm font-semibold inline-flex items-center gap-2 shadow-[0_8px_24px_-12px_rgba(79,70,229,0.22)] dark:shadow-none transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[46px] px-5 py-2.5 rounded-xl bg-white/92 dark:bg-[#0F1018]/90 hover:bg-[#FFF7ED] dark:hover:bg-[#171824] border border-[#E7E5E4] hover:border-[#FED7AA] dark:border-white/[0.14] text-[#171717] dark:text-zinc-100 text-sm font-semibold inline-flex items-center gap-2 shadow-[0_8px_24px_-12px_rgba(234,88,12,0.2)] dark:shadow-none transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Smartphone className="w-4 h-4 text-violet-600 dark:text-red-400" />
+                <Smartphone className="w-4 h-4 text-[#EA580C] dark:text-red-400" />
                 <span>Phone OTP Login</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onOpenAgnesTour('overview')}
-                className="min-h-[46px] px-4 py-2.5 rounded-xl text-indigo-800 dark:text-zinc-300 hover:text-indigo-950 dark:hover:text-white hover:bg-violet-100/70 dark:hover:bg-white/[0.06] text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+                className="min-h-[46px] px-4 py-2.5 rounded-xl text-[#9A3412] dark:text-zinc-300 hover:text-[#171717] dark:hover:text-white hover:bg-[#FFF7ED] dark:hover:bg-white/[0.06] text-sm font-medium inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
               >
-                <Compass className="w-4 h-4 text-cyan-600 dark:text-red-400" />
+                <Compass className="w-4 h-4 text-[#EA580C] dark:text-red-400" />
                 <span>Guided Tour with Agnes</span>
               </button>
             </div>
@@ -627,7 +628,7 @@ export function DotMatrixHero({
               initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.1, ease: BB_EASE }}
-              className="w-full max-w-sm rounded-2xl bg-gradient-to-br from-white/94 via-[#F8FAFF]/92 to-[#FDF4FF]/90 dark:from-[#0B0C13]/92 dark:via-[#0B0C13]/92 dark:to-[#0B0C13]/92 backdrop-blur-xl border border-indigo-200/75 dark:border-white/[0.11] p-5 space-y-4 shadow-[0_24px_54px_-22px_rgba(79,70,229,0.25),0_10px_24px_-14px_rgba(6,182,212,0.18)] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]"
+              className="w-full max-w-sm rounded-2xl bg-gradient-to-br from-white/95 via-[#FFFBF7]/94 to-[#FFF7ED]/92 dark:from-[#0B0C13]/92 dark:via-[#0B0C13]/92 dark:to-[#0B0C13]/92 backdrop-blur-xl border border-[#E7E5E4] dark:border-white/[0.11] p-5 space-y-4 shadow-[0_24px_54px_-22px_rgba(234,88,12,0.2),0_10px_24px_-14px_rgba(249,115,22,0.14)] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)]"
             >
               <div className="flex items-center gap-4">
                 <AgnesMascot
@@ -639,18 +640,18 @@ export function DotMatrixHero({
                   ariaLabel="Click Agnes to launch the interactive guided platform tour"
                 />
                 <div className="min-w-0 space-y-1">
-                  <div className="text-xs font-mono font-semibold text-violet-700 dark:text-red-400">Agnes · AI Worksite Guide</div>
-                  <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
-                    Exploring <strong className="text-slate-950 dark:text-white">{activeGroup.title}</strong>. Click
+                  <div className="text-xs font-mono font-semibold text-[#EA580C] dark:text-red-400">Agnes · AI Worksite Guide</div>
+                  <p className="text-xs text-[#737373] dark:text-zinc-300 leading-relaxed">
+                    Exploring <strong className="text-[#171717] dark:text-white">{activeGroup.title}</strong>. Click
                     me to launch a guided tour or inspect any simulation.
                   </p>
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-2 pt-3 border-t border-indigo-100 dark:border-white/[0.08] text-xs">
+              <div className="flex items-center justify-between gap-2 pt-3 border-t border-[#E7E5E4] dark:border-white/[0.08] text-xs">
                 <button
                   type="button"
                   onClick={() => onOpenAgnesTour(activeGroup.id)}
-                  className="font-semibold text-indigo-700 dark:text-red-400 hover:text-pink-600 dark:hover:text-red-300 inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  className="font-semibold text-[#EA580C] dark:text-red-400 hover:text-[#C2410C] dark:hover:text-red-300 inline-flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <span>Ask Agnes about {activeGroup.title.split(' ')[0]}</span>
                   <ChevronRight className="w-3.5 h-3.5" />
@@ -658,7 +659,7 @@ export function DotMatrixHero({
                 <button
                   type="button"
                   onClick={onReplayIntro}
-                  className="text-slate-500 dark:text-zinc-500 hover:text-indigo-900 dark:hover:text-zinc-200 inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[#737373] dark:text-zinc-500 hover:text-[#171717] dark:hover:text-zinc-200 inline-flex items-center gap-1 cursor-pointer"
                   aria-label="Replay cinematic introduction"
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -670,9 +671,9 @@ export function DotMatrixHero({
         </div>
 
         {/* Bottom Matrix Reveal Dock: Interactive 5-Group Feature Choreography */}
-        <div className="rounded-2xl bg-gradient-to-br from-white/92 via-[#F9FAFF]/90 to-[#FFF6FC]/88 dark:from-[#0A0B11]/92 dark:via-[#0A0B11]/92 dark:to-[#0A0B11]/92 backdrop-blur-xl border border-indigo-200/75 dark:border-white/[0.1] p-4 sm:p-6 space-y-5 shadow-[0_24px_56px_-26px_rgba(79,70,229,0.22),0_10px_28px_-16px_rgba(6,182,212,0.14)] dark:shadow-none">
+        <div className="rounded-2xl bg-gradient-to-br from-white/95 via-[#FFFCF9]/92 to-[#FFF7ED]/90 dark:from-[#0A0B11]/92 dark:via-[#0A0B11]/92 dark:to-[#0A0B11]/92 backdrop-blur-xl border border-[#E7E5E4] dark:border-white/[0.1] p-4 sm:p-6 space-y-5 shadow-[0_24px_56px_-26px_rgba(234,88,12,0.18),0_10px_28px_-16px_rgba(249,115,22,0.12)] dark:shadow-none">
           {/* Group Selector Strip + Autoplay Controls */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-indigo-100 dark:border-white/[0.08]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-[#E7E5E4] dark:border-white/[0.08]">
             <div
               role="tablist"
               aria-label="Dot-matrix feature categories"
@@ -696,8 +697,8 @@ export function DotMatrixHero({
                     }}
                     className={`px-3 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-2 ${
                       isActive
-                        ? 'bg-gradient-to-r from-cyan-500 via-indigo-600 to-violet-600 dark:from-red-600 dark:via-red-600 dark:to-red-600 text-white shadow-[0_8px_20px_-8px_rgba(79,70,229,0.55)] dark:shadow-none'
-                        : 'bg-indigo-50/75 dark:bg-white/[0.04] text-slate-700 dark:text-zinc-400 hover:text-indigo-950 dark:hover:text-white hover:bg-violet-100/80 dark:hover:bg-white/[0.08]'
+                        ? 'bg-gradient-to-r from-[#EA580C] to-[#F97316] dark:from-red-600 dark:via-red-600 dark:to-red-600 text-white shadow-[0_8px_20px_-8px_rgba(234,88,12,0.5)] dark:shadow-none'
+                        : 'bg-[#F5F5F4] dark:bg-white/[0.04] text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#FFF7ED] dark:hover:bg-white/[0.08]'
                     }`}
                   >
                     <span className="font-mono opacity-80">{group.index}</span>
@@ -711,7 +712,7 @@ export function DotMatrixHero({
               <button
                 type="button"
                 onClick={() => setAutoPlay((p) => !p)}
-                className="px-3 py-1.5 rounded-lg border border-indigo-200/80 dark:border-white/[0.1] bg-white/85 dark:bg-white/[0.03] hover:bg-indigo-50 dark:hover:bg-white/[0.08] text-xs font-medium text-indigo-800 dark:text-zinc-300 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 rounded-lg border border-[#E7E5E4] dark:border-white/[0.1] bg-white/90 dark:bg-white/[0.03] hover:bg-[#FFF7ED] hover:border-[#FED7AA] dark:hover:bg-white/[0.08] text-xs font-medium text-[#9A3412] dark:text-zinc-300 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
                 <span>{autoPlay ? 'Pause Sequence' : 'Resume Sequence'}</span>
@@ -722,13 +723,13 @@ export function DotMatrixHero({
           {/* Progressive Feature Labels for Active Formation */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
             <div className="lg:col-span-4 space-y-1.5">
-              <div className="text-xs font-mono font-semibold text-cyan-700 dark:text-red-400">
+              <div className="text-xs font-mono font-semibold text-[#EA580C] dark:text-red-400">
                 Formation {activeGroup.index} of 05
               </div>
-              <h2 className="font-display text-lg sm:text-xl font-bold text-slate-950 dark:text-white">
+              <h2 className="font-display text-lg sm:text-xl font-bold text-[#171717] dark:text-white">
                 {activeGroup.title}
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#737373] dark:text-zinc-400 leading-relaxed">
                 {activeGroup.subtitle}
               </p>
             </div>
@@ -753,15 +754,15 @@ export function DotMatrixHero({
                     onClick={() => onJumpToSection(feat.targetSectionId)}
                     className={`px-3.5 py-2 rounded-lg text-xs font-medium border transition-all cursor-pointer inline-flex items-center gap-2 whitespace-nowrap ${
                       isHovered
-                        ? 'bg-gradient-to-r from-cyan-50 via-indigo-50 to-pink-50 dark:from-red-600/20 dark:via-red-600/20 dark:to-red-600/20 border-violet-400 dark:border-red-500/60 text-indigo-950 dark:text-white shadow-xs'
-                        : 'bg-white/85 dark:bg-white/[0.04] border-indigo-200/75 dark:border-white/[0.1] text-slate-800 dark:text-zinc-200 hover:border-violet-400 dark:hover:border-white/25 hover:text-indigo-950 dark:hover:text-white'
+                        ? 'bg-[#FFF7ED] dark:bg-red-600/20 border-[#F97316] dark:border-red-500/60 text-[#9A3412] dark:text-white shadow-xs'
+                        : 'bg-white/90 dark:bg-white/[0.04] border-[#E7E5E4] dark:border-white/[0.1] text-[#171717] dark:text-zinc-200 hover:border-[#FED7AA] dark:hover:border-white/25 hover:bg-[#FFF7ED]/70 dark:hover:text-white'
                     }`}
                   >
                     <span>{feat.label}</span>
                     {feat.simulated && (
-                      <span className="font-mono text-[10px] font-semibold text-pink-600 dark:text-amber-300">Demo</span>
+                      <span className="font-mono text-[10px] font-semibold text-[#EA580C] dark:text-amber-300">Demo</span>
                     )}
-                    <ArrowRight className="w-3 h-3 text-violet-600 dark:text-red-400" />
+                    <ArrowRight className="w-3 h-3 text-[#EA580C] dark:text-red-400" />
                   </motion.button>
                 );
               })}

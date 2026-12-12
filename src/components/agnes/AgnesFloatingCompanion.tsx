@@ -319,78 +319,71 @@ export function AgnesFloatingCompanion({
   const displayState: AgnesState =
     effectiveState === 'idle' && (initialGreeting || popoverOpen) ? 'greeting' : effectiveState;
 
-  const activeToastMessage =
-    alertText || (initialGreeting && !isTipDismissed ? greetingText : null);
-  const showLiveContextCard = Boolean(!popoverOpen && (liveHover || liveValidation));
+  const activeToastMessage = alertText || null;
+  const showLiveContextCard = Boolean(!popoverOpen && liveValidation);
   const showMiniToast = Boolean(
     !showLiveContextCard && activeToastMessage && !popoverOpen && !isTipDismissed,
   );
 
   const isLight = theme === 'light';
 
-  const statusLine = liveHover
-    ? 'Explaining'
-    : liveValidation
-      ? liveValidation.state === 'error'
-        ? 'Fix input'
-        : liveValidation.state === 'warning'
-          ? 'Check value'
-          : liveValidation.state === 'success'
-            ? 'Looks good'
-            : 'Guiding input'
-      : state === 'warning'
-        ? 'Review advised'
-        : state === 'error'
-          ? 'Needs attention'
-          : state === 'success'
-            ? 'Verified'
-            : popoverOpen
-              ? 'Guide open'
-              : 'Site Guide';
+  const statusLine = liveValidation
+    ? liveValidation.state === 'error'
+      ? 'Check input'
+      : liveValidation.state === 'warning'
+        ? 'Review value'
+        : 'Validated'
+    : state === 'warning'
+      ? 'Review advised'
+      : state === 'error'
+        ? 'Attention'
+        : popoverOpen
+          ? 'Guide open'
+          : 'Assistant';
 
   const resolvedDrawerLabel =
     drawerActionLabel ||
-    (role === 'guest' ? 'Explore Agnes Capabilities' : 'Open Agnes Chat & Audit');
+    (role === 'guest' ? 'Open Platform Guide' : 'Open Agnes Assistant');
 
   return (
     <div
-      className={`fixed right-4 sm:right-6 ${bottomOffsetClass} z-40 flex flex-col items-end gap-2.5 pointer-events-none`}
+      className={`fixed right-4 sm:right-6 ${bottomOffsetClass} z-40 flex flex-col items-end gap-2 pointer-events-none`}
     >
-      {/* Contextual Expandable Tip Popover */}
+      {/* Contextual Expandable Guide Popover */}
       <AnimatePresence>
         {popoverOpen && (
           <motion.div
             id={popoverId}
             role="dialog"
             aria-label={`Agnes guide: ${tip.heading}`}
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.97 }}
-            transition={{ duration: prefersReduced ? 0.1 : 0.2, ease: AGNES_EASE }}
-            className={`pointer-events-auto w-[min(92vw,340px)] rounded-2xl p-4 border shadow-2xl space-y-3 ${
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6 }}
+            transition={{ duration: 0.16, ease: AGNES_EASE }}
+            className={`pointer-events-auto w-[min(92vw,340px)] rounded-xl p-4 border shadow-[0_12px_32px_-12px_rgba(0,0,0,0.16)] space-y-3 ${
               isLight
-                ? 'bg-white border-zinc-900/15 text-zinc-900'
-                : 'bb-glass-dark-elevated border-white/[0.15] text-zinc-100'
+                ? 'bg-white border-[#E7E5E4] text-[#171717]'
+                : 'bg-[#0D0E14]/95 backdrop-blur-xl border-white/[0.12] text-zinc-100 shadow-[0_18px_40px_rgba(0,0,0,0.7)]'
             }`}
           >
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <Info
                   className={`w-4 h-4 shrink-0 ${
-                    isLight ? 'text-red-700' : 'text-red-400'
+                    isLight ? 'text-[#EA580C]' : 'text-red-400'
                   }`}
                 />
                 <div className="min-w-0">
                   <div
-                    className={`text-[11px] font-mono uppercase tracking-wider ${
-                      isLight ? 'text-red-700' : 'text-red-400'
+                    className={`text-[11px] font-medium ${
+                      isLight ? 'text-[#EA580C]' : 'text-red-400'
                     }`}
                   >
-                    Agnes · Contextual Guide
+                    Agnes Operational Guide
                   </div>
                   <h3
-                    className={`font-display text-sm font-bold leading-snug ${
-                      isLight ? 'text-zinc-950' : 'text-white'
+                    className={`text-sm font-semibold leading-snug ${
+                      isLight ? 'text-[#171717]' : 'text-white'
                     }`}
                   >
                     {tip.heading}
@@ -401,10 +394,10 @@ export function AgnesFloatingCompanion({
                 type="button"
                 onClick={() => setPopoverOpen(false)}
                 aria-label="Close Agnes tip"
-                className={`p-1.5 rounded-lg shrink-0 transition-colors cursor-pointer ${
+                className={`p-1 rounded-md shrink-0 transition-colors cursor-pointer ${
                   isLight
-                    ? 'text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/10'
+                    ? 'text-[#737373] hover:text-[#171717] hover:bg-[#F5F5F4]'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.08]'
                 }`}
               >
                 <X className="w-4 h-4" />
@@ -413,10 +406,10 @@ export function AgnesFloatingCompanion({
 
             {alertText && (
               <div
-                className={`p-2.5 rounded-xl text-xs border ${
+                className={`p-2.5 rounded-lg text-xs border ${
                   isLight
-                    ? 'bg-amber-50 border-amber-200 text-amber-900'
-                    : 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                    ? 'bg-amber-50 border-amber-200 text-[#B45309]'
+                    : 'bg-amber-950/40 border-amber-800/60 text-amber-300'
                 }`}
               >
                 {alertText}
@@ -425,7 +418,7 @@ export function AgnesFloatingCompanion({
 
             <p
               className={`text-xs leading-relaxed ${
-                isLight ? 'text-zinc-700' : 'text-zinc-300'
+                isLight ? 'text-[#737373]' : 'text-zinc-400'
               }`}
             >
               {tip.summary}
@@ -436,12 +429,12 @@ export function AgnesFloatingCompanion({
                 <li
                   key={item}
                   className={`flex items-start gap-2 text-xs leading-relaxed ${
-                    isLight ? 'text-zinc-600' : 'text-zinc-400'
+                    isLight ? 'text-[#737373]' : 'text-zinc-400'
                   }`}
                 >
                   <CheckCircle2
                     className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                      isLight ? 'text-emerald-600' : 'text-emerald-400'
+                      isLight ? 'text-[#15803D]' : 'text-emerald-400'
                     }`}
                   />
                   <span>{item}</span>
@@ -452,25 +445,24 @@ export function AgnesFloatingCompanion({
             <p
               className={`text-[11px] pt-2 border-t leading-relaxed ${
                 isLight
-                  ? 'border-zinc-900/10 text-zinc-500'
-                  : 'border-white/10 text-zinc-500'
+                  ? 'border-[#E7E5E4] text-[#737373]'
+                  : 'border-white/[0.08] text-zinc-500'
               }`}
             >
-              Neutral guide only — never accesses other users&apos; private records or makes
-              automated wage, attendance, or dispute decisions.
+              Advisory only — never accesses unauthorized records or overrides human decisions.
             </p>
 
             <div className="flex items-center justify-between gap-2 pt-0.5">
               <button
                 type="button"
                 onClick={handleDismissCurrentTip}
-                className={`text-xs px-2.5 py-2 rounded-lg transition-colors cursor-pointer ${
+                className={`text-xs px-2.5 py-1.5 rounded-md transition-colors cursor-pointer ${
                   isLight
-                    ? 'text-zinc-600 hover:text-zinc-900 hover:bg-zinc-100'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
+                    ? 'text-[#737373] hover:text-[#171717] hover:bg-[#F5F5F4]'
+                    : 'text-zinc-400 hover:text-white hover:bg-white/[0.08]'
                 }`}
               >
-                Dismiss tip
+                Dismiss
               </button>
               {onOpen && (
                 <button
@@ -479,10 +471,10 @@ export function AgnesFloatingCompanion({
                     setPopoverOpen(false);
                     onOpen();
                   }}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-white transition-colors cursor-pointer whitespace-nowrap ${
                     isLight
-                      ? 'bg-red-700 hover:bg-red-800 text-white'
-                      : 'bg-red-600 hover:bg-red-500 text-white'
+                      ? 'bg-[#EA580C] hover:bg-[#C2410C]'
+                      : 'bg-red-600 hover:bg-red-500 shadow-[0_6px_18px_rgba(220,38,38,0.28)]'
                   }`}
                 >
                   <span>{resolvedDrawerLabel}</span>
@@ -494,90 +486,61 @@ export function AgnesFloatingCompanion({
         )}
       </AnimatePresence>
 
-      {/* Live System-Wide Hover Explanation or Real-Time Validation Reaction Card */}
+      {/* Form Validation Reaction Note (Only when actively validating an input) */}
       <AnimatePresence mode="wait">
-        {showLiveContextCard && (
+        {showLiveContextCard && liveValidation && (
           <motion.div
-            key={liveHover ? `hover-${liveHover.id}` : `val-${liveValidation?.fieldId}`}
+            key={`val-${liveValidation.fieldId}`}
             aria-live="polite"
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 8, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6 }}
-            transition={{ duration: prefersReduced ? 0.08 : 0.18, ease: AGNES_EASE }}
-            className={`pointer-events-auto max-w-[300px] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed shadow-xl border ${
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.14, ease: AGNES_EASE }}
+            className={`pointer-events-auto max-w-[290px] rounded-lg px-3.5 py-2.5 text-xs leading-relaxed shadow-md border ${
               isLight
-                ? 'bg-white border-zinc-900/15 text-zinc-900'
-                : 'bb-glass-dark-elevated border-white/15 text-zinc-100'
+                ? 'bg-white border-[#E7E5E4] text-[#171717]'
+                : 'bg-[#0D0E14] border-white/[0.12] text-zinc-100'
             }`}
           >
-            {liveHover ? (
-              <div className="space-y-1">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`font-semibold text-[10px] font-mono uppercase tracking-wider ${
-                      isLight ? 'text-red-700' : 'text-red-400'
-                    }`}
-                  >
-                    Agnes · Hover Guide
-                  </span>
-                  <span
-                    className={`text-[10px] font-mono ${
-                      isLight ? 'text-zinc-500' : 'text-zinc-400'
-                    }`}
-                  >
-                    {role === 'guest' ? 'guest' : `${role} · ${activeSection}`}
-                  </span>
-                </div>
-                <div className={`font-semibold ${isLight ? 'text-zinc-950' : 'text-white'}`}>
-                  {liveHover.title}
-                </div>
-                <p className={isLight ? 'text-zinc-600' : 'text-zinc-300'}>{liveHover.detail}</p>
-              </div>
-            ) : liveValidation ? (
-              <div className="space-y-1">
-                <span
-                  className={`font-semibold block text-[10px] font-mono uppercase tracking-wider ${
-                    liveValidation.state === 'error'
+            <div className="space-y-0.5">
+              <span
+                className={`font-medium block text-[11px] ${
+                  liveValidation.state === 'error'
+                    ? isLight
+                      ? 'text-[#B91C1C]'
+                      : 'text-red-400'
+                    : liveValidation.state === 'warning'
                       ? isLight
-                        ? 'text-rose-700'
-                        : 'text-rose-400'
-                      : liveValidation.state === 'warning'
-                        ? isLight
-                          ? 'text-amber-700'
-                          : 'text-amber-300'
-                        : liveValidation.state === 'success'
-                          ? isLight
-                            ? 'text-emerald-700'
-                            : 'text-emerald-400'
-                          : isLight
-                            ? 'text-red-700'
-                            : 'text-red-400'
-                  }`}
-                >
-                  Agnes · Smart Check
-                </span>
-                <p className={isLight ? 'text-zinc-700' : 'text-zinc-200'}>
-                  {liveValidation.message}
-                </p>
-              </div>
-            ) : null}
+                        ? 'text-[#B45309]'
+                        : 'text-amber-400'
+                      : isLight
+                        ? 'text-[#15803D]'
+                        : 'text-emerald-400'
+                }`}
+              >
+                Validation check
+              </span>
+              <p className={isLight ? 'text-[#737373]' : 'text-zinc-300'}>
+                {liveValidation.message}
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Brief Non-Intrusive Auto-Greeting Bubble (Respects Persistent Dismissal) */}
+      {/* Alert Banner (Only when a real workspace alert exists) */}
       <AnimatePresence>
         {showMiniToast && (
           <motion.div
             aria-live="polite"
-            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
+            initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: prefersReduced ? 0.1 : 0.22, ease: AGNES_EASE }}
-            className={`pointer-events-auto max-w-[276px] rounded-xl px-3.5 py-2.5 text-xs leading-relaxed shadow-xl flex items-start gap-2.5 border ${
+            transition={{ duration: 0.14, ease: AGNES_EASE }}
+            className={`pointer-events-auto max-w-[276px] rounded-lg px-3.5 py-2.5 text-xs leading-relaxed shadow-md flex items-start gap-2.5 border ${
               isLight
-                ? 'bg-white border-zinc-900/12 text-zinc-900'
-                : 'bb-glass-dark-elevated border-white/15 text-zinc-100'
+                ? 'bg-white border-[#E7E5E4] text-[#171717]'
+                : 'bg-[#0D0E14] border-white/[0.12] text-zinc-100'
             }`}
           >
             <button
@@ -586,13 +549,15 @@ export function AgnesFloatingCompanion({
               className="text-left flex-1 hover:opacity-90 cursor-pointer"
             >
               <span
-                className={`font-semibold block text-[11px] mb-0.5 ${
-                  isLight ? 'text-red-700' : 'text-red-400'
+                className={`font-medium block text-[11px] mb-0.5 ${
+                  isLight ? 'text-[#B45309]' : 'text-amber-400'
                 }`}
               >
-                Agnes · Site Guide
+                Workspace Notice
               </span>
-              {activeToastMessage}
+              <span className={isLight ? 'text-[#737373]' : 'text-zinc-300'}>
+                {activeToastMessage}
+              </span>
             </button>
             <button
               type="button"
@@ -600,7 +565,7 @@ export function AgnesFloatingCompanion({
               aria-label="Dismiss Agnes note"
               className={`p-1 shrink-0 cursor-pointer ${
                 isLight
-                  ? 'text-zinc-500 hover:text-zinc-900'
+                  ? 'text-[#737373] hover:text-[#171717]'
                   : 'text-zinc-400 hover:text-white'
               }`}
             >
@@ -610,48 +575,43 @@ export function AgnesFloatingCompanion({
         )}
       </AnimatePresence>
 
-      {/* Compact Floating Launcher Button */}
-      <motion.button
+      {/* Discreet Single-Line Assistant Trigger */}
+      <button
         type="button"
         onClick={() => setPopoverOpen((prev) => !prev)}
-        whileHover={prefersReduced ? undefined : { scale: 1.03 }}
-        whileTap={prefersReduced ? undefined : { scale: 0.98 }}
-        transition={{ duration: 0.16, ease: AGNES_EASE }}
         aria-expanded={popoverOpen}
         aria-controls={popoverId}
-        aria-label={popoverOpen ? 'Close Agnes Worksite Guide' : 'Open Agnes Worksite Guide'}
-        className={`pointer-events-auto group relative flex items-center gap-2.5 pl-2.5 pr-4 py-2 rounded-2xl border shadow-[0_14px_34px_rgba(0,0,0,0.28)] transition-colors cursor-pointer min-h-[60px] ${
+        aria-label={popoverOpen ? 'Close Agnes Assistant' : 'Open Agnes Assistant'}
+        className={`pointer-events-auto flex items-center gap-2 pl-2 pr-3.5 py-1.5 rounded-lg border shadow-[0_4px_16px_-4px_rgba(0,0,0,0.12)] transition-colors cursor-pointer min-h-[42px] ${
           isLight
-            ? 'bg-white hover:bg-[#FAF9F6] border-zinc-900/15 text-zinc-950'
-            : 'bb-glass-dark-elevated hover:border-red-500/45 border-white/15 text-white'
+            ? 'bg-white hover:bg-[#FAFAF9] border-[#E7E5E4] text-[#171717]'
+            : 'bg-[#0D0E14]/92 backdrop-blur-xl hover:bg-[#131520] border-white/[0.12] text-white shadow-[0_10px_28px_rgba(0,0,0,0.6)]'
         }`}
       >
-        <AgnesMascot state={displayState} size="sm" theme={theme} interactive={false} />
-        <div className="text-left pr-1">
-          <div className="font-display text-sm font-bold leading-tight">Ask Agnes</div>
-          <div
-            className={`text-[11px] leading-tight mt-0.5 ${
+        <div className="w-6 h-6 rounded-md overflow-hidden flex items-center justify-center shrink-0">
+          <AgnesMascot state={displayState} size="xs" theme={theme} interactive={false} />
+        </div>
+        <div className="text-left flex items-center gap-1.5">
+          <span className="text-xs font-semibold">Agnes</span>
+          <span
+            className={`text-[11px] ${
               state === 'warning'
                 ? isLight
-                  ? 'text-amber-700'
-                  : 'text-amber-300'
+                  ? 'text-[#B45309]'
+                  : 'text-amber-400'
                 : state === 'error'
                   ? isLight
-                    ? 'text-rose-700'
-                    : 'text-rose-400'
-                  : state === 'success'
-                    ? isLight
-                      ? 'text-emerald-700'
-                      : 'text-emerald-400'
-                    : isLight
-                      ? 'text-zinc-600'
-                      : 'text-zinc-400'
+                    ? 'text-[#B91C1C]'
+                    : 'text-red-400'
+                  : isLight
+                    ? 'text-[#737373]'
+                    : 'text-zinc-400'
             }`}
           >
-            {statusLine}
-          </div>
+            · {statusLine}
+          </span>
         </div>
-      </motion.button>
+      </button>
     </div>
   );
 }

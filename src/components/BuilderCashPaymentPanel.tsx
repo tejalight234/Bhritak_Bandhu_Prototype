@@ -125,7 +125,7 @@ function statusPillClass(status: CashPaymentStatus): string {
     case 'LOCKED':
       return 'bg-sky-500/15 text-sky-700 dark:text-sky-300 border-sky-500/35';
     case 'CODE_VERIFIED_AWAITING_PAYER_CONFIRMATION':
-      return 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/35';
+      return 'bg-[#FFF7ED] dark:bg-red-500/15 text-[#9A3412] dark:text-red-300 border-[#FED7AA] dark:border-red-500/35';
     case 'REVERSED':
     case 'DISPUTED':
       return 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/35';
@@ -556,31 +556,31 @@ export function BuilderCashPaymentPanel({
       <section className="p-6 rounded-2xl bb-glass-dark border border-zinc-200 dark:border-white/10 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-red-400">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EA580C] dark:text-red-400">
               <Banknote className="w-3.5 h-3.5" />
               <span>{roleLabel} Cash Wage Handover · 4-Stage Payer-Controlled Lifecycle</span>
               {isDemoLedger && (
-                <span className="px-2 py-0.5 rounded bg-amber-500/20 border border-amber-400/40 text-amber-200 font-mono text-[10px]">
+                <span className="px-2 py-0.5 rounded bg-[#FFFBEB] dark:bg-amber-500/20 border border-[#FDE68A] dark:border-amber-400/40 text-[#B45309] dark:text-amber-200 font-mono text-[10px]">
                   DEMO ISOLATED
                 </span>
               )}
             </div>
-            <h3 className="font-display text-lg font-bold text-zinc-900 dark:text-white mt-0.5">
+            <h3 className="font-display text-lg font-semibold text-[#171717] dark:text-white mt-0.5">
               Pay by Cash ({roleLabel} Portal)
             </h3>
-            <p className="text-xs text-zinc-400 mt-1 max-w-3xl">
-              <strong className="text-zinc-800 dark:text-zinc-200">Stage 1:</strong> Initiate cash payment.{' '}
-              <strong className="text-zinc-800 dark:text-zinc-200">Stage 2:</strong> Worker generates a 6-digit cash handover code.{' '}
-              <strong className="text-zinc-800 dark:text-zinc-200">Stage 3:</strong> Verify the code (handover verification only — does not confirm payment).{' '}
-              <strong className="text-zinc-800 dark:text-zinc-200">Stage 4:</strong> Explicitly click{' '}
-              <strong className="text-zinc-800 dark:text-zinc-200">CONFIRM CASH PAYMENT</strong> to start a 2-hour reversible decision window before automatic lock.
+            <p className="text-xs text-[#737373] dark:text-zinc-400 mt-1 max-w-3xl">
+              <strong className="text-[#171717] dark:text-zinc-200">Stage 1:</strong> Initiate cash payment.{' '}
+              <strong className="text-[#171717] dark:text-zinc-200">Stage 2:</strong> Worker generates a 6-digit cash handover code.{' '}
+              <strong className="text-[#171717] dark:text-zinc-200">Stage 3:</strong> Verify the code (handover verification only — does not confirm payment).{' '}
+              <strong className="text-[#171717] dark:text-zinc-200">Stage 4:</strong> Explicitly click{' '}
+              <strong className="text-[#171717] dark:text-zinc-200">CONFIRM CASH PAYMENT</strong> to start a 2-hour reversible decision window before automatic lock.
             </p>
           </div>
           <button
             type="button"
             onClick={() => void loadPayerTransactions()}
             disabled={loadingTx}
-            className="px-3 py-2 rounded-lg border border-zinc-200 dark:border-white/10 bg-zinc-100/80 dark:bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-zinc-700 dark:text-zinc-300 inline-flex items-center gap-1.5 cursor-pointer self-start"
+            className="px-3 py-2 rounded-lg border border-[#E5E7EB] dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-[#F3F4F6] dark:hover:bg-zinc-800 text-xs font-medium text-[#171717] dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer self-start transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loadingTx ? 'animate-spin' : ''}`} />
             <span>Refresh Ledger</span>
@@ -590,16 +590,16 @@ export function BuilderCashPaymentPanel({
         {banner && (
           <div
             role="status"
-            className={`p-3.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 ${
+            className={`p-3.5 rounded-lg border text-xs sm:text-sm flex items-start gap-2.5 ${
               banner.type === 'ok'
-                ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-200'
-                : 'bg-rose-500/10 border-rose-500/35 text-rose-200'
+                ? 'bg-[#F0FDF4] dark:bg-emerald-500/10 border-[#BBF7D0] dark:border-emerald-500/35 text-[#15803D] dark:text-emerald-200'
+                : 'bg-[#FEF2F2] dark:bg-red-500/10 border-[#FECACA] dark:border-red-500/35 text-[#B91C1C] dark:text-red-200'
             }`}
           >
             {banner.type === 'ok' ? (
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
             ) : (
-              <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
             )}
             <span>{banner.text}</span>
           </div>
@@ -627,7 +627,7 @@ export function BuilderCashPaymentPanel({
                   setSiteNameOverride(found.siteName);
                 }
               }}
-              className="w-full px-3 py-2.5 bg-zinc-50 dark:bg-[#0B0B0F] border border-zinc-300 dark:border-white/15 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-red-500"
+              className="w-full px-3 py-2.5 bg-[#FAFAF9] dark:bg-[#0B0B0F] border border-[#E7E5E4] dark:border-white/15 rounded-xl text-sm text-[#171717] dark:text-white focus:outline-none focus:border-[#EA580C] dark:focus:border-red-500"
             >
               {workerChoices.map((w) => (
                 <option key={w.key} value={w.key}>
@@ -651,7 +651,7 @@ export function BuilderCashPaymentPanel({
               value={siteNameOverride}
               onChange={(e) => setSiteNameOverride(e.target.value)}
               placeholder="Horizon Heights Tower B"
-              className="w-full px-3 py-2.5 bg-zinc-50 dark:bg-[#0B0B0F] border border-zinc-300 dark:border-white/15 rounded-xl text-sm text-zinc-900 dark:text-white focus:outline-none focus:border-red-500"
+              className="w-full px-3 py-2.5 bg-[#FAFAF9] dark:bg-[#0B0B0F] border border-[#E7E5E4] dark:border-white/15 rounded-xl text-sm text-[#171717] dark:text-white focus:outline-none focus:border-[#EA580C] dark:focus:border-red-500"
             />
           </div>
 
@@ -671,7 +671,7 @@ export function BuilderCashPaymentPanel({
               required
               value={amountInput}
               onChange={(e) => setAmountInput(e.target.value)}
-              className="w-full px-3 py-2.5 bg-zinc-50 dark:bg-[#0B0B0F] border border-zinc-300 dark:border-white/15 rounded-xl text-sm font-mono text-zinc-900 dark:text-white focus:outline-none focus:border-red-500"
+              className="w-full px-3 py-2.5 bg-[#FAFAF9] dark:bg-[#0B0B0F] border border-[#E7E5E4] dark:border-white/15 rounded-xl text-sm font-mono text-[#171717] dark:text-white focus:outline-none focus:border-[#EA580C] dark:focus:border-red-500"
             />
           </div>
 
@@ -691,7 +691,7 @@ export function BuilderCashPaymentPanel({
             <button
               type="submit"
               disabled={creatingRequest}
-              className="px-5 py-2.5 bg-red-600 hover:bg-red-700 disabled:opacity-55 text-white text-sm font-semibold rounded-xl inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+              className="px-5 py-2.5 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 disabled:opacity-55 text-white text-sm font-medium rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
             >
               {creatingRequest ? (
                 <>
@@ -713,18 +713,18 @@ export function BuilderCashPaymentPanel({
       {awaitingExplicitConfirm.length > 0 && (
         <section
           data-testid="stage-4-payer-confirm-section"
-          className="p-6 rounded-2xl bb-glass-dark border-2 border-indigo-400/50 bg-indigo-950/20 space-y-4"
+          className="p-6 rounded-2xl bb-glass-dark border-2 border-[#FDBA74] dark:border-red-500/45 bg-[#FFF7ED]/70 dark:bg-red-950/20 space-y-4"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-indigo-700 dark:text-indigo-300">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EA580C] dark:text-red-300">
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>Stage 4 · Explicit {roleLabel} Confirmation Required</span>
               </div>
-              <h4 className="font-display text-base font-bold text-zinc-900 dark:text-white mt-0.5">
+              <h4 className="font-display text-base font-bold text-[#171717] dark:text-white mt-0.5">
                 Handover Code Verified — Confirm Cash Payment ({awaitingExplicitConfirm.length})
               </h4>
-              <p className="text-xs text-indigo-200/80 mt-0.5">
+              <p className="text-xs text-[#9A3412] dark:text-red-200/80 mt-0.5">
                 The worker&apos;s 6-digit cash handover code has been verified, but this payment is{' '}
                 <strong>NOT confirmed yet</strong>. Review the details below and click{' '}
                 <strong>CONFIRM CASH PAYMENT</strong> to start the two-hour decision window.
@@ -739,7 +739,7 @@ export function BuilderCashPaymentPanel({
                 <div
                   key={tx.id}
                   data-testid={`awaiting-payer-confirm-tx-${tx.id}`}
-                  className="p-5 rounded-xl bg-white dark:bg-[#0D0E14] border border-indigo-400/35 space-y-4"
+                  className="p-5 rounded-xl bg-white dark:bg-[#0D0E14] border border-[#FED7AA] dark:border-red-500/35 space-y-4"
                 >
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
                     <div className="p-3 rounded-lg bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08]">
@@ -777,7 +777,7 @@ export function BuilderCashPaymentPanel({
                         Code verified at:{' '}
                         <strong className="text-zinc-800 dark:text-zinc-200">{formatDateTime(tx.codeVerifiedAt)}</strong>
                       </div>
-                      <div className="text-indigo-700 dark:text-indigo-300">
+                      <div className="text-[#EA580C] dark:text-red-300">
                         Status: <span className="font-mono font-semibold">{tx.status}</span>
                       </div>
                     </div>
@@ -1028,7 +1028,7 @@ export function BuilderCashPaymentPanel({
                         data-testid={`verify-worker-code-btn-${tx.id}`}
                         disabled={isVerifying || isCancelling || codeValue.length !== 6}
                         onClick={() => void handleVerifyWorkerCode(tx)}
-                        className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-45 text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-2 cursor-pointer transition-colors"
+                        className="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 disabled:opacity-45 text-xs sm:text-sm font-semibold text-white inline-flex items-center gap-2 cursor-pointer transition-colors"
                       >
                         {isVerifying ? (
                           <>

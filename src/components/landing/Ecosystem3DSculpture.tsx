@@ -50,10 +50,10 @@ const PLANET_ROLES: PlanetRoleMeta[] = [
     accentSoftHex: '#E8A19A',
     surfaceDarkHex: '#231618',
     surfaceMidHex: '#462629',
-    accentTextClass: 'text-rose-600 dark:text-[#E3857C]',
-    badgeClass: 'border-rose-300 bg-rose-50 dark:border-[#D86F66]/35 dark:bg-[#D86F66]/10',
+    accentTextClass: 'text-[#EA580C] dark:text-[#E3857C]',
+    badgeClass: 'border-[#FED7AA] bg-[#FFF7ED] dark:border-[#D86F66]/35 dark:bg-[#D86F66]/10',
     tabActiveClass:
-      'bg-gradient-to-b from-rose-50 via-pink-50/70 to-white text-slate-950 border-t-2 border-t-rose-500 dark:bg-none dark:bg-[#D86F66]/14 dark:text-white dark:border-t-[#D86F66]',
+      'bg-gradient-to-b from-[#FFF7ED] via-[#FFFBF5] to-white text-[#171717] border-t-2 border-t-[#EA580C] dark:bg-none dark:bg-[#D86F66]/14 dark:text-white dark:border-t-[#D86F66]',
     headline: 'Establishes sites, daily wage baselines, and contractor accountability.',
     description:
       'Every project begins with a Builder-owned registry record. Builders authorize contractors, monitor locked attendance, initiate cash or digital payouts, and mediate disputes.',
@@ -75,7 +75,7 @@ const PLANET_ROLES: PlanetRoleMeta[] = [
     accentTextClass: 'text-emerald-700 dark:text-[#7EC9AC]',
     badgeClass: 'border-emerald-300 bg-emerald-50 dark:border-[#6AB89A]/35 dark:bg-[#6AB89A]/10',
     tabActiveClass:
-      'bg-gradient-to-b from-emerald-50 via-cyan-50/70 to-white text-slate-950 border-t-2 border-t-emerald-500 dark:bg-none dark:bg-[#6AB89A]/14 dark:text-white dark:border-t-[#6AB89A]',
+      'bg-gradient-to-b from-[#FFF7ED] via-[#FFFBF5] to-white text-[#171717] border-t-2 border-t-[#EA580C] dark:bg-none dark:bg-[#6AB89A]/14 dark:text-white dark:border-t-[#6AB89A]',
     headline: 'Coordinates site teams, runs shift OTPs, and executes verified payouts.',
     description:
       'Contractors onboard trade workers, run shift-bound 6-digit SMS Attendance OTP checks, submit daily work logs, and settle wages via Razorpay or worker-code cash handovers.',
@@ -94,10 +94,10 @@ const PLANET_ROLES: PlanetRoleMeta[] = [
     accentSoftHex: '#AED4EE',
     surfaceDarkHex: '#161F28',
     surfaceMidHex: '#273E52',
-    accentTextClass: 'text-sky-700 dark:text-[#92C2E4]',
-    badgeClass: 'border-sky-300 bg-sky-50 dark:border-[#7BB2D9]/35 dark:bg-[#7BB2D9]/10',
+    accentTextClass: 'text-[#C2410C] dark:text-[#92C2E4]',
+    badgeClass: 'border-[#FED7AA] bg-[#FFF7ED] dark:border-[#7BB2D9]/35 dark:bg-[#7BB2D9]/10',
     tabActiveClass:
-      'bg-gradient-to-b from-sky-50 via-indigo-50/70 to-white text-slate-950 border-t-2 border-t-sky-500 dark:bg-none dark:bg-[#7BB2D9]/14 dark:text-white dark:border-t-[#7BB2D9]',
+      'bg-gradient-to-b from-[#FFF7ED] via-[#FFFBF5] to-white text-[#171717] border-t-2 border-t-[#F97316] dark:bg-none dark:bg-[#7BB2D9]/14 dark:text-white dark:border-t-[#7BB2D9]',
     headline: 'Locks verified shifts and controls in-person 6-digit cash handover codes.',
     description:
       'Masons, electricians, bar benders, and site helpers use a bright, daylight-readable portal to lock daily attendance, generate cash handover codes, and inspect wage receipts.',
@@ -358,12 +358,12 @@ const BELT_PALETTE = [
 ] as const;
 
 const LIGHT_BELT_PALETTE = [
-  { hex: '#0891B2', rgb: '8, 145, 178' }, // electric cyan
-  { hex: '#2563EB', rgb: '37, 99, 235' }, // electric blue
-  { hex: '#4F46E5', rgb: '79, 70, 229' }, // vivid indigo
-  { hex: '#7C3AED', rgb: '124, 58, 237' }, // radiant violet
-  { hex: '#EC4899', rgb: '236, 72, 153' }, // energetic pink
-  { hex: '#F97316', rgb: '249, 115, 22' }, // luminous coral-peach
+  { hex: '#EA580C', rgb: '234, 88, 12' }, // primary orange
+  { hex: '#F97316', rgb: '249, 115, 22' }, // secondary orange
+  { hex: '#FB923C', rgb: '251, 146, 60' }, // warm tangerine
+  { hex: '#D97706', rgb: '217, 119, 6' }, // warm amber
+  { hex: '#C2410C', rgb: '194, 65, 12' }, // deep terracotta orange
+  { hex: '#FDBA74', rgb: '253, 186, 116' }, // luminous peach highlight
 ] as const;
 
 function createSeededRandom(seed: number): () => number {
@@ -660,13 +660,13 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
 
       beltCtx.beginPath();
       beltCtx.ellipse(CENTER.x, CENTER.y, 194, 93, 0, 0, Math.PI * 2);
-      beltCtx.strokeStyle = dark ? 'rgba(186, 230, 253, 0.055)' : 'rgba(6, 182, 212, 0.09)';
+      beltCtx.strokeStyle = dark ? 'rgba(186, 230, 253, 0.055)' : 'rgba(234, 88, 12, 0.09)';
       beltCtx.lineWidth = 14;
       beltCtx.stroke();
 
       beltCtx.beginPath();
       beltCtx.ellipse(CENTER.x, CENTER.y, 194, 93, 0, 0, Math.PI * 2);
-      beltCtx.strokeStyle = dark ? 'rgba(221, 214, 254, 0.045)' : 'rgba(139, 92, 246, 0.065)';
+      beltCtx.strokeStyle = dark ? 'rgba(221, 214, 254, 0.045)' : 'rgba(249, 115, 22, 0.065)';
       beltCtx.lineWidth = 28;
       beltCtx.stroke();
 
@@ -922,7 +922,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
     <section
       id="ecosystem"
       aria-labelledby="ecosystem-heading"
-      className="relative py-20 sm:py-28 border-t border-indigo-200/70 dark:border-white/[0.08] bg-[radial-gradient(60%_50%_at_18%_16%,rgba(6,182,212,0.14),transparent_62%),radial-gradient(56%_48%_at_84%_20%,rgba(139,92,246,0.14),transparent_62%),radial-gradient(52%_44%_at_50%_92%,rgba(236,72,153,0.09),transparent_62%),linear-gradient(180deg,#FAF9FF_0%,#FFFFFF_52%,#F4F6FF_100%)] dark:bg-none dark:bg-[#06060A]"
+      className="relative py-20 sm:py-28 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-[radial-gradient(60%_50%_at_18%_16%,rgba(234,88,12,0.09),transparent_62%),radial-gradient(56%_48%_at_84%_20%,rgba(249,115,22,0.09),transparent_62%),radial-gradient(52%_44%_at_50%_92%,rgba(253,186,116,0.11),transparent_62%),linear-gradient(180deg,#FAFAF9_0%,#FFFFFF_52%,#FAFAF9_100%)] dark:bg-none dark:bg-[#06060A]"
     >
       {/* Isolated component-scoped CSS for genuine GPU 3D tilt, multi-layer parallax & idle sprite animations */}
       <style>{`
@@ -1007,23 +1007,23 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-8 space-y-3">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-600 dark:text-red-400 font-semibold">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EA580C] dark:text-red-400 font-semibold">
                 02 · THE ECOSYSTEM
               </span>
               <span
-                className="h-px flex-1 max-w-[96px] bg-gradient-to-r from-cyan-500 via-indigo-500 to-pink-500 dark:bg-none dark:bg-red-500/40"
+                className="h-px flex-1 max-w-[96px] bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#FB923C] dark:bg-none dark:bg-red-500/40"
                 aria-hidden="true"
               />
             </div>
             <h2
               id="ecosystem-heading"
-              className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.04] text-slate-950 dark:text-white"
+              className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.04] text-[#171717] dark:text-white"
             >
               ONE WORKFORCE.{' '}
               <span className="bb-crimson-text-gradient">ONE CONNECTED PLATFORM.</span>
             </h2>
           </div>
-          <p className="lg:col-span-4 text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+          <p className="lg:col-span-4 text-sm sm:text-base text-[#737373] dark:text-zinc-400 leading-relaxed">
             Every site connects Builders, Contractors, and Workers around a single verification
             ledger — linking attendance locks, handover codes, and wage accountability in real time.
           </p>
@@ -1032,17 +1032,17 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
         {/* Planetary Visualisation Box + Synchronized Role Story */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* LEFT: THREE-PLANET SCIENTIFIC PIXEL-ART VISUALISATION BOX WITH FULL 3D HOVER PHYSICS */}
-          <div className="lg:col-span-7 flex flex-col rounded-2xl border border-indigo-200/85 dark:border-white/[0.09] bg-white/95 dark:bg-[#07080C] shadow-[0_24px_60px_-28px_rgba(79,70,229,0.24)] dark:shadow-none overflow-hidden">
+          <div className="lg:col-span-7 flex flex-col rounded-2xl border border-[#E7E5E4] dark:border-white/[0.09] bg-white/95 dark:bg-[#07080C] shadow-[0_24px_60px_-28px_rgba(234,88,12,0.18)] dark:shadow-none overflow-hidden">
             <div
               ref={stageRef}
               onPointerMove={handleStagePointerMove}
               onPointerLeave={handleStagePointerLeave}
-              className="relative w-full h-[360px] sm:h-[430px] bg-[radial-gradient(62%_56%_at_50%_46%,rgba(255,255,255,0.96)_0%,rgba(238,244,255,0.92)_46%,rgba(246,242,255,0.95)_76%,rgba(255,244,250,0.96)_100%)] dark:bg-none dark:bg-[#07080C] select-none flex items-center justify-center p-2"
+              className="relative w-full h-[360px] sm:h-[430px] bg-[radial-gradient(62%_56%_at_50%_46%,rgba(255,255,255,0.98)_0%,rgba(255,247,237,0.92)_52%,rgba(250,250,249,0.96)_100%)] dark:bg-none dark:bg-[#07080C] select-none flex items-center justify-center p-2"
             >
-              {/* Subtle radial depth vignette (Light luminous observatory aura / Dark deep space vignette) */}
+              {/* Subtle radial depth vignette (Light warm orange observatory aura / Dark deep space vignette) */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_42%_at_24%_22%,rgba(6,182,212,0.14),transparent_65%),radial-gradient(46%_42%_at_78%_28%,rgba(139,92,246,0.13),transparent_65%),radial-gradient(46%_40%_at_52%_82%,rgba(236,72,153,0.10),transparent_65%)] dark:bg-[radial-gradient(64%_58%_at_50%_52%,rgba(255,255,255,0.03),rgba(7,8,12,0.96)_76%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(48%_42%_at_24%_22%,rgba(234,88,12,0.10),transparent_65%),radial-gradient(46%_42%_at_78%_28%,rgba(249,115,22,0.10),transparent_65%),radial-gradient(46%_40%_at_52%_82%,rgba(253,186,116,0.12),transparent_65%)] dark:bg-[radial-gradient(64%_58%_at_50%_52%,rgba(255,255,255,0.03),rgba(7,8,12,0.96)_76%)]"
               />
 
               {/* Aspect-locked 640x400 3D Orbital Stage (SVG conduits + 3 independent GPU-3D planets share exact coordinates) */}
@@ -1064,7 +1064,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                       y1={CENTER.y}
                       x2="584"
                       y2={CENTER.y}
-                      stroke={isDark ? 'rgba(255,255,255,0.045)' : 'rgba(79,70,229,0.14)'}
+                      stroke={isDark ? 'rgba(255,255,255,0.045)' : 'rgba(234,88,12,0.16)'}
                       strokeWidth="0.75"
                       strokeDasharray="3 6"
                     />
@@ -1073,7 +1073,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                       y1="44"
                       x2={CENTER.x}
                       y2="372"
-                      stroke={isDark ? 'rgba(255,255,255,0.045)' : 'rgba(79,70,229,0.14)'}
+                      stroke={isDark ? 'rgba(255,255,255,0.045)' : 'rgba(234,88,12,0.16)'}
                       strokeWidth="0.75"
                       strokeDasharray="3 6"
                     />
@@ -1084,7 +1084,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                       rx="244"
                       ry="120"
                       fill="none"
-                      stroke={isDark ? 'rgba(255,255,255,0.055)' : 'rgba(99,102,241,0.18)'}
+                      stroke={isDark ? 'rgba(255,255,255,0.055)' : 'rgba(234,88,12,0.2)'}
                       strokeWidth="0.8"
                       strokeDasharray="2 7"
                     />
@@ -1097,7 +1097,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                             y1={pt.y}
                             x2={pt.x + pt.size}
                             y2={pt.y}
-                            stroke={isDark ? '#E4E7EE' : '#6366F1'}
+                            stroke={isDark ? '#E4E7EE' : '#EA580C'}
                             strokeWidth="0.8"
                           />
                           <line
@@ -1105,7 +1105,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                             y1={pt.y - pt.size}
                             x2={pt.x}
                             y2={pt.y + pt.size}
-                            stroke={isDark ? '#E4E7EE' : '#6366F1'}
+                            stroke={isDark ? '#E4E7EE' : '#EA580C'}
                             strokeWidth="0.8"
                           />
                         </g>
@@ -1116,7 +1116,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                           y={pt.y}
                           width={pt.size}
                           height={pt.size}
-                          fill={isDark ? '#D4D8E2' : i % 2 === 0 ? '#06B6D4' : '#8B5CF6'}
+                          fill={isDark ? '#D4D8E2' : i % 2 === 0 ? '#EA580C' : '#F97316'}
                           opacity={isDark ? pt.opacity : pt.opacity + 0.2}
                           shapeRendering="crispEdges"
                         />
@@ -1141,7 +1141,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                               ? planet.accentHex
                               : isDark
                                 ? 'rgba(255,255,255,0.14)'
-                                : 'rgba(79,70,229,0.22)'
+                                : 'rgba(234,88,12,0.24)'
                           }
                           strokeOpacity={isFocused ? (isDark ? 0.52 : 0.85) : 1}
                           strokeWidth={isFocused ? 1.25 : 0.8}
@@ -1176,7 +1176,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                                 ? planet.accentHex
                                 : isDark
                                   ? 'rgba(255,255,255,0.16)'
-                                  : 'rgba(79,70,229,0.24)'
+                                  : 'rgba(234,88,12,0.28)'
                             }
                             strokeOpacity={isFocused ? (isDark ? 0.68 : 0.9) : 0.65}
                             strokeWidth={isFocused ? 1.35 : 0.85}
@@ -1198,7 +1198,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                                   : planet.accentHex
                                 : isDark
                                   ? '#D4D8E2'
-                                  : '#6366F1'
+                                  : '#EA580C'
                             }
                             opacity={isFocused ? 0.95 : 0.65}
                             transform={`rotate(45 ${initPx} ${initPy})`}
@@ -1233,48 +1233,48 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                         cy={CENTER.y}
                         r="42"
                         fill="none"
-                        stroke={isDark ? 'rgba(255,255,255,0.16)' : 'rgba(79,70,229,0.34)'}
+                        stroke={isDark ? 'rgba(255,255,255,0.16)' : 'rgba(234,88,12,0.34)'}
                         strokeWidth="0.9"
                         strokeDasharray="2 5"
                       />
-                      <line x1={CENTER.x} y1={CENTER.y - 46} x2={CENTER.x} y2={CENTER.y - 39} stroke={isDark ? 'rgba(255,255,255,0.4)' : 'rgba(6,182,212,0.75)'} strokeWidth="1.1" />
-                      <line x1={CENTER.x} y1={CENTER.y + 39} x2={CENTER.x} y2={CENTER.y + 46} stroke={isDark ? 'rgba(255,255,255,0.4)' : 'rgba(6,182,212,0.75)'} strokeWidth="1.1" />
-                      <line x1={CENTER.x - 46} y1={CENTER.y} x2={CENTER.x - 39} y2={CENTER.y} stroke={isDark ? 'rgba(255,255,255,0.4)' : 'rgba(139,92,246,0.75)'} strokeWidth="1.1" />
-                      <line x1={CENTER.x + 39} y1={CENTER.y} x2={CENTER.x + 46} y2={CENTER.y} stroke={isDark ? 'rgba(255,255,255,0.4)' : 'rgba(139,92,246,0.75)'} strokeWidth="1.1" />
+                      <line x1={CENTER.x} y1={CENTER.y - 46} x2={CENTER.x} y2={CENTER.y - 39} stroke={isDark ? 'rgba(255,255,255,0.4)' : 'rgba(234,88,12,0.75)'} strokeWidth="1.1" />
+                      <line x1={CENTER.x} y1={CENTER.y + 39} x2={CENTER.x} y2={CENTER.y + 46} stroke={isDark ? 'rgba(255,255,255,0.4)' : 'rgba(234,88,12,0.75)'} strokeWidth="1.1" />
+                      <line x1={CENTER.x - 46} y1={CENTER.y} x2={CENTER.x - 39} y2={CENTER.y} stroke={isDark ? 'rgba(255,255,255,0.4)' : 'rgba(249,115,22,0.75)'} strokeWidth="1.1" />
+                      <line x1={CENTER.x + 39} y1={CENTER.y} x2={CENTER.x + 46} y2={CENTER.y} stroke={isDark ? 'rgba(255,255,255,0.4)' : 'rgba(249,115,22,0.75)'} strokeWidth="1.1" />
                     </g>
 
                     <g className="bb-core-ccw">
                       <polygon
                         points={`${CENTER.x},${CENTER.y - 30} ${CENTER.x + 26},${CENTER.y - 15} ${CENTER.x + 26},${CENTER.y + 15} ${CENTER.x},${CENTER.y + 30} ${CENTER.x - 26},${CENTER.y + 15} ${CENTER.x - 26},${CENTER.y - 15}`}
                         fill={isDark ? '#0B0D14' : '#FFFFFF'}
-                        fillOpacity={isDark ? '0.92' : '0.94'}
-                        stroke={isDark ? 'rgba(255,255,255,0.34)' : 'rgba(79,70,229,0.52)'}
+                        fillOpacity={isDark ? '0.92' : '0.96'}
+                        stroke={isDark ? 'rgba(255,255,255,0.34)' : 'rgba(234,88,12,0.52)'}
                         strokeWidth="1"
                       />
-                      <line x1={CENTER.x} y1={CENTER.y - 30} x2={CENTER.x} y2={CENTER.y + 30} stroke={isDark ? 'rgba(255,255,255,0.14)' : 'rgba(99,102,241,0.25)'} strokeWidth="0.7" />
-                      <line x1={CENTER.x - 26} y1={CENTER.y - 15} x2={CENTER.x + 26} y2={CENTER.y + 15} stroke={isDark ? 'rgba(255,255,255,0.14)' : 'rgba(99,102,241,0.25)'} strokeWidth="0.7" />
-                      <line x1={CENTER.x + 26} y1={CENTER.y - 15} x2={CENTER.x - 26} y2={CENTER.y + 15} stroke={isDark ? 'rgba(255,255,255,0.14)' : 'rgba(99,102,241,0.25)'} strokeWidth="0.7" />
+                      <line x1={CENTER.x} y1={CENTER.y - 30} x2={CENTER.x} y2={CENTER.y + 30} stroke={isDark ? 'rgba(255,255,255,0.14)' : 'rgba(234,88,12,0.24)'} strokeWidth="0.7" />
+                      <line x1={CENTER.x - 26} y1={CENTER.y - 15} x2={CENTER.x + 26} y2={CENTER.y + 15} stroke={isDark ? 'rgba(255,255,255,0.14)' : 'rgba(234,88,12,0.24)'} strokeWidth="0.7" />
+                      <line x1={CENTER.x + 26} y1={CENTER.y - 15} x2={CENTER.x - 26} y2={CENTER.y + 15} stroke={isDark ? 'rgba(255,255,255,0.14)' : 'rgba(234,88,12,0.24)'} strokeWidth="0.7" />
                     </g>
 
                     <polygon
                       points={`${CENTER.x},${CENTER.y - 17} ${CENTER.x + 17},${CENTER.y} ${CENTER.x},${CENTER.y + 17} ${CENTER.x - 17},${CENTER.y}`}
-                      fill={isDark ? '#12141E' : '#EEF2FF'}
-                      stroke={isDark ? '#D15652' : '#4F46E5'}
+                      fill={isDark ? '#12141E' : '#FFF7ED'}
+                      stroke={isDark ? '#D15652' : '#EA580C'}
                       strokeWidth="1.25"
                     />
                     <polygon
                       points={`${CENTER.x},${CENTER.y - 9} ${CENTER.x + 9},${CENTER.y} ${CENTER.x},${CENTER.y + 9} ${CENTER.x - 9},${CENTER.y}`}
-                      fill={isDark ? '#C94B47' : '#EC4899'}
-                      fillOpacity={isDark ? '0.22' : '0.26'}
-                      stroke={isDark ? '#F1F3F8' : '#7C3AED'}
+                      fill={isDark ? '#C94B47' : '#F97316'}
+                      fillOpacity={isDark ? '0.22' : '0.28'}
+                      stroke={isDark ? '#F1F3F8' : '#C2410C'}
                       strokeWidth="0.9"
                     />
 
-                    <rect x={CENTER.x - 2} y={CENTER.y - 19} width="4" height="4" fill={isDark ? '#F1F3F8' : '#06B6D4'} shapeRendering="crispEdges" />
-                    <rect x={CENTER.x - 2} y={CENTER.y + 15} width="4" height="4" fill={isDark ? '#F1F3F8' : '#06B6D4'} shapeRendering="crispEdges" />
-                    <rect x={CENTER.x - 19} y={CENTER.y - 2} width="4" height="4" fill={isDark ? '#D86F66' : '#EC4899'} shapeRendering="crispEdges" />
-                    <rect x={CENTER.x + 15} y={CENTER.y - 2} width="4" height="4" fill={isDark ? '#D86F66' : '#EC4899'} shapeRendering="crispEdges" />
-                    <rect x={CENTER.x - 2} y={CENTER.y - 2} width="4" height="4" fill={isDark ? '#D86F66' : '#4F46E5'} shapeRendering="crispEdges" />
+                    <rect x={CENTER.x - 2} y={CENTER.y - 19} width="4" height="4" fill={isDark ? '#F1F3F8' : '#EA580C'} shapeRendering="crispEdges" />
+                    <rect x={CENTER.x - 2} y={CENTER.y + 15} width="4" height="4" fill={isDark ? '#F1F3F8' : '#EA580C'} shapeRendering="crispEdges" />
+                    <rect x={CENTER.x - 19} y={CENTER.y - 2} width="4" height="4" fill={isDark ? '#D86F66' : '#F97316'} shapeRendering="crispEdges" />
+                    <rect x={CENTER.x + 15} y={CENTER.y - 2} width="4" height="4" fill={isDark ? '#D86F66' : '#F97316'} shapeRendering="crispEdges" />
+                    <rect x={CENTER.x - 2} y={CENTER.y - 2} width="4" height="4" fill={isDark ? '#D86F66' : '#C2410C'} shapeRendering="crispEdges" />
                   </g>
                 </svg>
 
@@ -1366,7 +1366,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                                 : planet.accentHex
                               : isDark
                                 ? 'rgba(255,255,255,0.18)'
-                                : 'rgba(79,70,229,0.28)'
+                                : 'rgba(234,88,12,0.28)'
                           }
                           strokeOpacity={isActive ? 0.65 : 0.38}
                           strokeWidth="0.9"
@@ -1384,7 +1384,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                               ? planet.accentHex
                               : isDark
                                 ? 'rgba(255,255,255,0.22)'
-                                : 'rgba(79,70,229,0.34)'
+                                : 'rgba(234,88,12,0.34)'
                           }
                           strokeWidth={isActive ? 1.3 : 0.9}
                         />
@@ -1478,11 +1478,11 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
               </div>
 
               {/* Preserved Box HUD Labels */}
-              <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between gap-2 text-[11px] font-mono text-slate-600 dark:text-zinc-400">
-                <span className="px-2.5 py-1 rounded-md bg-white/90 border border-indigo-200/85 text-indigo-900 font-semibold shadow-xs dark:shadow-none dark:bg-[#0B0D14]/95 dark:border-white/10 dark:text-zinc-200 tracking-wide">
+              <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between gap-2 text-[11px] font-mono text-[#737373] dark:text-zinc-400">
+                <span className="px-2.5 py-1 rounded-md bg-white/92 border border-[#FED7AA] text-[#9A3412] font-semibold shadow-xs dark:shadow-none dark:bg-[#0B0D14]/95 dark:border-white/10 dark:text-zinc-200 tracking-wide">
                   VERIFICATION LEDGER CORE
                 </span>
-                <span className="hidden sm:inline px-2.5 py-1 rounded-md bg-white/90 border border-indigo-200/80 text-slate-600 shadow-xs dark:shadow-none dark:bg-[#0B0D14]/95 dark:border-white/10 dark:text-zinc-400">
+                <span className="hidden sm:inline px-2.5 py-1 rounded-md bg-white/92 border border-[#E7E5E4] text-[#737373] shadow-xs dark:shadow-none dark:bg-[#0B0D14]/95 dark:border-white/10 dark:text-zinc-400">
                   Hover to tilt · Select a planet or role below
                 </span>
               </div>
@@ -1492,7 +1492,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
             <div
               role="tablist"
               aria-label="Inspect ecosystem participant node"
-              className="grid grid-cols-3 border-t border-indigo-100 dark:border-white/[0.08] bg-white/95 dark:bg-[#0B0C13]"
+              className="grid grid-cols-3 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-white/95 dark:bg-[#0B0C13]"
             >
               {PLANET_ROLES.map((planet) => {
                 const Icon = ROLE_ICONS[planet.id];
@@ -1507,17 +1507,17 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                     onClick={() => setSelectedRole(planet.id)}
                     onMouseEnter={() => handlePlanetFocus(planet.id)}
                     onMouseLeave={() => handlePlanetPointerLeave(planet.id)}
-                    className={`px-4 py-3.5 text-left transition-colors cursor-pointer border-r last:border-r-0 border-indigo-100 dark:border-white/[0.06] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-indigo-400 dark:focus-visible:ring-white/40 ${
+                    className={`px-4 py-3.5 text-left transition-colors cursor-pointer border-r last:border-r-0 border-[#E7E5E4] dark:border-white/[0.06] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#EA580C] dark:focus-visible:ring-white/40 ${
                       isSelected
                         ? planet.tabActiveClass
-                        : 'text-slate-600 hover:text-slate-950 hover:bg-indigo-50/50 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-white/[0.03] border-t-2 border-t-transparent'
+                        : 'text-[#737373] hover:text-[#171717] hover:bg-[#FFF7ED]/60 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-white/[0.03] border-t-2 border-t-transparent'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <Icon
-                        className={`w-4 h-4 ${isSelected ? planet.accentTextClass : 'text-slate-400 dark:text-zinc-500'}`}
+                        className={`w-4 h-4 ${isSelected ? planet.accentTextClass : 'text-[#737373] dark:text-zinc-500'}`}
                       />
-                      <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-slate-500 dark:text-zinc-500">
+                      <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wider text-[#737373] dark:text-zinc-500">
                         {planet.tag}
                       </span>
                     </div>
@@ -1531,7 +1531,7 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
           </div>
 
           {/* RIGHT: Synchronized Participant Architecture Readout (Preserved Structure) */}
-          <div className="lg:col-span-5 rounded-2xl border border-indigo-200/85 dark:border-white/[0.09] bg-white/92 dark:bg-[#0B0C12] backdrop-blur-sm shadow-[0_22px_54px_-28px_rgba(79,70,229,0.22)] dark:shadow-none p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 rounded-2xl border border-[#E7E5E4] dark:border-white/[0.09] bg-white/94 dark:bg-[#0B0C12] backdrop-blur-sm shadow-[0_22px_54px_-28px_rgba(234,88,12,0.16)] dark:shadow-none p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <div
@@ -1542,48 +1542,48 @@ export function Ecosystem3DSculpture({ onExploreRole }: Ecosystem3DSculptureProp
                     {activeMeta.label} · {activeMeta.tag}
                   </span>
                 </div>
-                <Layers className="w-4 h-4 text-indigo-400 dark:text-zinc-600" />
+                <Layers className="w-4 h-4 text-[#F97316] dark:text-zinc-600" />
               </div>
 
               <div className="space-y-3">
-                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-slate-950 dark:text-white leading-snug">
+                <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#171717] dark:text-white leading-snug">
                   {activeMeta.headline}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+                <p className="text-sm text-[#737373] dark:text-zinc-300 leading-relaxed">
                   {activeMeta.description}
                 </p>
               </div>
 
               {/* Connection Flow Matrix */}
-              <div className="rounded-xl border border-indigo-100 dark:border-white/[0.08] bg-gradient-to-br from-cyan-50/55 via-indigo-50/45 to-violet-50/55 dark:bg-none dark:bg-[#07080D] p-4 space-y-3">
-                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-indigo-600 dark:text-zinc-500 font-semibold">
+              <div className="rounded-xl border border-[#E7E5E4] dark:border-white/[0.08] bg-gradient-to-br from-[#FFF7ED]/75 via-[#FAFAF9] to-white dark:bg-none dark:bg-[#07080D] p-4 space-y-3">
+                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#EA580C] dark:text-zinc-500 font-semibold">
                   Connected Data Path
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="space-y-1">
-                    <div className="text-slate-500 dark:text-zinc-500">Receives / Anchors</div>
-                    <div className="font-semibold text-slate-950 dark:text-zinc-100">
+                    <div className="text-[#737373] dark:text-zinc-500">Receives / Anchors</div>
+                    <div className="font-semibold text-[#171717] dark:text-zinc-100">
                       {activeMeta.connectionFrom}
                     </div>
                   </div>
                   <div className="space-y-1">
-                    <div className="text-slate-500 dark:text-zinc-500">Propagates To</div>
-                    <div className="font-semibold text-slate-950 dark:text-zinc-100">
+                    <div className="text-[#737373] dark:text-zinc-500">Propagates To</div>
+                    <div className="font-semibold text-[#171717] dark:text-zinc-100">
                       {activeMeta.connectionTo}
                     </div>
                   </div>
                 </div>
-                <div className="pt-2.5 border-t border-indigo-200/60 dark:border-white/[0.07] flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                <div className="pt-2.5 border-t border-[#E7E5E4] dark:border-white/[0.07] flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                   <ShieldCheck className="w-4 h-4 shrink-0" />
                   <span>{activeMeta.verifiedSignal}</span>
                 </div>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-indigo-100 dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
-              <div className="text-xs text-slate-600 dark:text-zinc-400">
+            <div className="pt-4 border-t border-[#E7E5E4] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+              <div className="text-xs text-[#737373] dark:text-zinc-400">
                 Inspect full interactive workflows for{' '}
-                <span className="text-slate-950 dark:text-white font-semibold">{activeMeta.label}</span>
+                <span className="text-[#171717] dark:text-white font-semibold">{activeMeta.label}</span>
               </div>
               <button
                 type="button"

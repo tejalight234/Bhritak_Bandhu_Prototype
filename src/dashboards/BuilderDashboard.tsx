@@ -725,24 +725,29 @@ export function BuilderDashboard() {
 
   return (
     <div
-      className="min-h-screen bb-light-aurora-canvas dark:bg-[#07070B] text-slate-900 dark:text-zinc-100 flex relative overflow-x-clip transition-colors duration-200"
+      className="min-h-screen bg-[#FAFAF9] dark:bg-[#07070B] text-[#171717] dark:text-[#F5F5F5] flex relative overflow-x-clip transition-colors duration-200"
     >
       <ScrollProgressBar tone={theme} />
       <GlassAmbientBackdrop theme={theme} />
 
       {/* Builder Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 bg-white/86 dark:bg-[#0D0E14]/92 backdrop-blur-xl border-r border-indigo-200/70 dark:border-white/[0.1] flex-col justify-between relative z-20 transition-colors">
-        <div className="p-5 space-y-6">
-          <div className="space-y-1">
-            <div className="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Bhritak <span className="bb-crimson-text-gradient">Bandhu</span>
+      <aside className="hidden lg:flex w-60 shrink-0 bg-white dark:bg-[#0D0E14] border-r border-[#E7E5E4] dark:border-white/[0.08] flex-col justify-between relative z-20 transition-colors">
+        <div className="p-4 space-y-5">
+          <div className="px-2 pt-1 space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-[#171717] dark:bg-white text-white dark:text-[#171717] font-mono text-[11px] font-semibold inline-flex items-center justify-center shrink-0">
+                B
+              </span>
+              <span className="font-display text-[15px] font-semibold tracking-tight text-[#171717] dark:text-white">
+                Brithak Bandhu
+              </span>
             </div>
-            <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">
-              Builder Command · {account?.organization || account?.displayName}
+            <div className="text-[11px] text-[#737373] dark:text-zinc-400 truncate pl-8">
+              Builder · {account?.organization || account?.displayName}
             </div>
           </div>
 
-          <nav className="space-y-1">
+          <nav className="space-y-0.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id && !inspectProjectId;
@@ -763,18 +768,18 @@ export function BuilderDashboard() {
                     })
                   }
                   onMouseLeave={() => hoverCtx?.clearHoverExplanation(`builder-nav-${item.id}`)}
-                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     active
-                      ? 'bg-gradient-to-r from-cyan-500/12 via-indigo-500/12 to-violet-500/12 dark:bg-none dark:bg-red-600/18 text-indigo-700 dark:text-white border border-indigo-300/80 dark:border-red-500/40 shadow-[0_6px_16px_rgba(79,70,229,0.08)] dark:shadow-none'
-                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white hover:bg-indigo-50/75 dark:hover:bg-white/[0.06] border border-transparent'
+                      ? 'bg-[#FFF7ED] text-[#9A3412] dark:bg-red-500/15 dark:text-red-300'
+                      : 'text-[#525252] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#F5F5F4] dark:hover:bg-white/[0.05]'
                   }`}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
-                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-indigo-600 dark:text-red-400' : ''}`} />
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#EA580C] dark:text-red-400' : 'text-[#737373] dark:text-zinc-500'}`} />
                     <span className="truncate">{item.label}</span>
                   </span>
                   {typeof item.count === 'number' && item.count > 0 && (
-                    <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
+                    <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-[#9A3412] dark:text-red-300' : 'text-[#737373] dark:text-zinc-500'}`}>
                       {item.count}
                     </span>
                   )}
@@ -785,22 +790,22 @@ export function BuilderDashboard() {
 
           {/* Quick Project Jump List */}
           {projects.length > 0 && (
-            <div className="pt-4 border-t border-indigo-200/60 dark:border-white/[0.07] space-y-2">
-              <div className="text-[11px] font-medium text-slate-500 dark:text-zinc-500 px-2">Active Sites</div>
-              <div className="space-y-1">
+            <div className="pt-4 border-t border-[#E7E5E4] dark:border-white/[0.08] space-y-1.5">
+              <div className="text-[11px] font-medium text-[#737373] dark:text-zinc-500 px-3">Active Sites</div>
+              <div className="space-y-0.5">
                 {projects.slice(0, 5).map((p) => (
                   <button
                     key={p.id}
                     type="button"
                     onClick={() => openProjectDetail(p.id)}
-                    className={`w-full text-left px-2.5 py-2 rounded-lg text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
+                    className={`w-full text-left px-3 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                       inspectProjectId === p.id
-                        ? 'bg-gradient-to-r from-cyan-500/12 to-violet-500/12 dark:bg-none dark:bg-red-600/20 text-indigo-700 dark:text-white border border-indigo-300/75 dark:border-red-500/35'
-                        : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white hover:bg-indigo-50/75 dark:hover:bg-white/[0.04]'
+                        ? 'bg-[#FFF7ED] text-[#9A3412] dark:bg-red-500/15 dark:text-red-300 font-medium'
+                        : 'text-[#525252] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#F5F5F4] dark:hover:bg-white/[0.05]'
                     }`}
                   >
                     <span className="truncate">{p.name}</span>
-                    <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-500 tabular-nums shrink-0">
+                    <span className="font-mono text-[11px] text-[#737373] dark:text-zinc-500 tabular-nums shrink-0">
                       {p.progressPercent}%
                     </span>
                   </button>
@@ -810,20 +815,20 @@ export function BuilderDashboard() {
           )}
         </div>
 
-        <div className="p-5 border-t border-indigo-200/65 dark:border-white/[0.09] space-y-3">
+        <div className="p-4 border-t border-[#E7E5E4] dark:border-white/[0.08] space-y-2.5">
           <ThemeToggle compact />
           <MagneticButton
             type="button"
             onClick={() => setAgnesOpen(true)}
-            className="w-full py-2.5 px-3 bb-vibrant-cta text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full py-2 px-3 bg-[#171717] hover:bg-zinc-800 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] dark:border dark:border-white/[0.1] text-white text-xs font-medium rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <AgnesMascot state={agnesSystemState} size="xs" theme="dark" interactive={false} />
-            <span>Agnes Guide</span>
+            <span>Agnes Assistant</span>
           </MagneticButton>
           <button
             type="button"
             onClick={logout}
-            className="w-full py-2 px-3 text-xs text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white flex items-center justify-center gap-2 rounded-xl hover:bg-indigo-50/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="w-full py-1.5 px-3 text-xs text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white flex items-center justify-center gap-2 rounded-lg hover:bg-[#F5F5F4] dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -833,50 +838,50 @@ export function BuilderDashboard() {
 
       {/* Main Command Workspace */}
       <div className="flex-1 min-w-0 flex flex-col relative z-10">
-        {/* Elevated Frosted-Glass Command Header */}
-        <header className="sticky top-0 z-20 bg-white/82 dark:bg-[#08080D]/72 backdrop-blur-2xl border-b border-indigo-200/65 dark:border-white/[0.1] px-4 sm:px-6 lg:px-8 transition-colors">
-          <div className="h-16 flex items-center justify-between gap-4 max-w-[1600px] mx-auto">
+        {/* Command Header */}
+        <header className="sticky top-0 z-20 bg-white/95 dark:bg-[#07070B]/90 backdrop-blur-md border-b border-[#E7E5E4] dark:border-white/[0.08] px-4 sm:px-6 lg:px-8 transition-colors">
+          <div className="h-14 flex items-center justify-between gap-4 max-w-[1600px] mx-auto">
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">Builder</span>
-              <span className="text-indigo-300 dark:text-zinc-600 hidden sm:inline">/</span>
+              <span className="text-[#737373] dark:text-zinc-400 hidden sm:inline">Builder</span>
+              <span className="text-[#D1D5DB] dark:text-zinc-700 hidden sm:inline">/</span>
               {inspectedProject ? (
                 <div className="flex items-center gap-2 min-w-0">
                   <button
                     type="button"
                     onClick={() => setInspectProjectId(null)}
-                    className="text-slate-500 dark:text-zinc-400 hover:text-indigo-700 dark:hover:text-white text-xs inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
+                    className="text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white text-xs inline-flex items-center gap-1 whitespace-nowrap cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Projects</span>
                   </button>
-                  <span className="text-indigo-300 dark:text-zinc-600">/</span>
-                  <span className="font-display font-bold text-slate-900 dark:text-white truncate">
+                  <span className="text-[#D1D5DB] dark:text-zinc-700">/</span>
+                  <span className="font-display font-semibold text-[#171717] dark:text-white truncate">
                     {inspectedProject.name}
                   </span>
                 </div>
               ) : (
-                <span className="font-display font-bold text-slate-900 dark:text-white truncate">
+                <span className="font-display font-semibold text-[#171717] dark:text-white truncate">
                   {navItems.find((n) => n.id === tab)?.label}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {/* Global Site Scope Filter */}
               {!inspectProjectId && projects.length > 0 && (
-                <div className="hidden md:flex items-center gap-1.5 bg-white/88 dark:bg-white/[0.05] backdrop-blur-md border border-indigo-200/75 dark:border-white/[0.11] rounded-xl px-2.5 h-9 shadow-[0_4px_12px_rgba(79,70,229,0.06)] dark:shadow-none">
-                  <Filter className="w-3.5 h-3.5 text-indigo-500 dark:text-zinc-400 shrink-0" />
+                <div className="hidden md:flex items-center gap-1.5 bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.1] rounded-lg px-2.5 h-8">
+                  <Filter className="w-3.5 h-3.5 text-[#737373] dark:text-zinc-400 shrink-0" />
                   <select
                     aria-label="Filter by construction site"
                     value={selectedProjectId}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
-                    className="bg-transparent text-xs text-slate-900 dark:text-zinc-100 focus:outline-none max-w-[180px]"
+                    className="bg-transparent text-xs text-[#171717] dark:text-zinc-100 focus:outline-none max-w-[180px]"
                   >
-                    <option value="all" className="bg-white dark:bg-[#121218] text-slate-900 dark:text-zinc-100">
+                    <option value="all" className="bg-white dark:bg-zinc-900 text-[#171717] dark:text-zinc-100">
                       All Sites ({projects.length})
                     </option>
                     {projects.map((p) => (
-                      <option key={p.id} value={p.id} className="bg-white dark:bg-[#121218] text-slate-900 dark:text-zinc-100">
+                      <option key={p.id} value={p.id} className="bg-white dark:bg-zinc-900 text-[#171717] dark:text-zinc-100">
                         {p.siteCode} · {p.name}
                       </option>
                     ))}
@@ -934,7 +939,7 @@ export function BuilderDashboard() {
                 <MagneticButton
                   type="button"
                   onClick={() => setCreateModal('project')}
-                  className="min-h-[36px] px-3.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                  className="h-8 px-3 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium rounded-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>New Project</span>
@@ -945,7 +950,7 @@ export function BuilderDashboard() {
                 type="button"
                 onClick={() => void loadData()}
                 aria-label="Sync Firestore records"
-                className="min-h-[36px] px-2.5 rounded-xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.11] hover:bg-zinc-200/80 dark:hover:bg-white/[0.09] text-xs text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="h-8 px-2.5 rounded-lg bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.1] hover:bg-[#F5F5F4] dark:hover:bg-white/[0.06] text-xs text-[#525252] dark:text-zinc-300 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
               </button>
@@ -953,7 +958,7 @@ export function BuilderDashboard() {
               <button
                 type="button"
                 onClick={() => setAgnesOpen(true)}
-                className="lg:hidden min-h-[36px] pl-2 pr-3 rounded-xl bg-zinc-100 dark:bg-white/[0.09] border border-zinc-200 dark:border-white/[0.12] text-zinc-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="lg:hidden h-8 pl-2 pr-2.5 rounded-lg bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.1] text-[#171717] dark:text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <AgnesMascot state={agnesSystemState} size="xs" theme={theme} interactive={false} />
                 <span>Agnes</span>
@@ -961,7 +966,7 @@ export function BuilderDashboard() {
             </div>
           </div>
           {canSwitchDemoPersonas && (
-            <div className="md:hidden pb-2.5 pt-1 border-t border-zinc-200 dark:border-white/[0.06] flex items-center justify-center max-w-[1600px] mx-auto">
+            <div className="md:hidden pb-2.5 pt-1 border-t border-[#E7E5E4] dark:border-white/[0.08] flex items-center justify-center max-w-[1600px] mx-auto">
               <DemoPersonaSwitcher
                 activeRole={activeRole}
                 onSelectRole={(role) => void switchDashboardRole(role)}
@@ -974,7 +979,7 @@ export function BuilderDashboard() {
         </header>
 
         {/* Mobile Tab Strip */}
-        <div className="lg:hidden border-b border-zinc-200 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.02] backdrop-blur-xl px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+        <div className="lg:hidden border-b border-[#E7E5E4] dark:border-white/[0.08] bg-white dark:bg-[#0D0E14] px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
           {navItems.map((item) => (
             <button
               key={item.id}
@@ -983,10 +988,10 @@ export function BuilderDashboard() {
                 setInspectProjectId(null);
                 setTab(item.id);
               }}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 tab === item.id && !inspectProjectId
-                  ? 'bg-red-600 text-white'
-                  : 'bg-zinc-100 dark:bg-white/[0.05] text-zinc-600 dark:text-zinc-400'
+                  ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                  : 'bg-[#F5F5F4] dark:bg-white/[0.05] text-[#525252] dark:text-zinc-400'
               }`}
             >
               {item.label}
@@ -1041,62 +1046,62 @@ export function BuilderDashboard() {
             )}
           </AnimatePresence>
 
-          {/* High-Density 6-Metric Frosted-Glass Command Strip */}
-          <DotMatrixSurface theme={theme} accent="crimson" className="rounded-2xl bb-glass-dark">
-            <section className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-zinc-200 dark:divide-white/[0.08]">
-            <div className="p-4 sm:p-5 space-y-1">
-              <div className="text-xs text-zinc-500 dark:text-zinc-400">Active Projects</div>
-              <div className="font-mono text-2xl font-bold text-zinc-900 dark:text-white tabular-nums">
-                {kpis.activeProjects}
-                <span className="text-xs font-normal text-zinc-500 ml-1.5">
-                  / {scopedProjects.length} total
-                </span>
+          {/* 6-Metric Enterprise KPI Strip */}
+          <div className="rounded-xl bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.08]">
+            <section className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 divide-y md:divide-y-0 md:divide-x divide-[#E7E5E4] dark:divide-white/[0.08]">
+              <div className="p-4 sm:p-5 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Active Projects</div>
+                <div className="font-mono text-2xl font-semibold text-[#171717] dark:text-white tabular-nums">
+                  {kpis.activeProjects}
+                  <span className="text-xs font-normal text-[#737373] dark:text-zinc-500 ml-1.5">
+                    / {scopedProjects.length} total
+                  </span>
+                </div>
               </div>
-            </div>
-            <div className="p-4 sm:p-5 space-y-1">
-              <div className="text-xs text-zinc-500 dark:text-zinc-400">Active Contractors</div>
-              <div className="font-mono text-2xl font-bold text-zinc-900 dark:text-white tabular-nums">
-                {kpis.activeContractors}
+              <div className="p-4 sm:p-5 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Active Contractors</div>
+                <div className="font-mono text-2xl font-semibold text-[#171717] dark:text-white tabular-nums">
+                  {kpis.activeContractors}
+                </div>
               </div>
-            </div>
-            <div className="p-4 sm:p-5 space-y-1">
-              <div className="text-xs text-zinc-400">Assigned Workforce</div>
-              <div className="font-mono text-2xl font-bold text-zinc-900 dark:text-white tabular-nums">
-                {kpis.totalAssignedWorkforce}
+              <div className="p-4 sm:p-5 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Assigned Workforce</div>
+                <div className="font-mono text-2xl font-semibold text-[#171717] dark:text-white tabular-nums">
+                  {kpis.totalAssignedWorkforce}
+                </div>
               </div>
-            </div>
-            <div className="p-4 sm:p-5 space-y-1">
-              <div className="text-xs text-zinc-400">Pending Approvals</div>
-              <div
-                className={`font-mono text-2xl font-bold tabular-nums ${
-                  kpis.pendingApprovals > 0 ? 'text-amber-400' : 'text-zinc-900 dark:text-white'
-                }`}
-              >
-                {kpis.pendingApprovals}
+              <div className="p-4 sm:p-5 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Pending Approvals</div>
+                <div
+                  className={`font-mono text-2xl font-semibold tabular-nums ${
+                    kpis.pendingApprovals > 0 ? 'text-[#B45309] dark:text-amber-400' : 'text-[#171717] dark:text-white'
+                  }`}
+                >
+                  {kpis.pendingApprovals}
+                </div>
               </div>
-            </div>
-            <div className="p-4 sm:p-5 space-y-1">
-              <div className="text-xs text-zinc-400">Verified Wage Spend</div>
-              <div className="font-mono text-2xl font-bold text-emerald-400 tabular-nums">
-                ₹{kpis.verifiedWageExpenditure.toLocaleString('en-IN')}
+              <div className="p-4 sm:p-5 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Verified Wage Spend</div>
+                <div className="font-mono text-2xl font-semibold text-[#15803D] dark:text-emerald-400 tabular-nums">
+                  ₹{kpis.verifiedWageExpenditure.toLocaleString('en-IN')}
+                </div>
               </div>
-            </div>
-            <div className="p-4 sm:p-5 space-y-1">
-              <div className="text-xs text-zinc-400">Dispute Alerts</div>
-              <div
-                className={`font-mono text-2xl font-bold tabular-nums ${
-                  kpis.openDisputes > 0 ? 'text-rose-400' : 'text-zinc-700 dark:text-zinc-300'
-                }`}
-              >
-                {kpis.openDisputes}
+              <div className="p-4 sm:p-5 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Dispute Alerts</div>
+                <div
+                  className={`font-mono text-2xl font-semibold tabular-nums ${
+                    kpis.openDisputes > 0 ? 'text-[#B91C1C] dark:text-red-400' : 'text-[#525252] dark:text-zinc-300'
+                  }`}
+                >
+                  {kpis.openDisputes}
+                </div>
               </div>
-            </div>
             </section>
-          </DotMatrixSurface>
+          </div>
 
           {loading ? (
-            <div className="py-24 flex flex-col items-center justify-center gap-3 text-zinc-400">
-              <Loader2 className="w-6 h-6 animate-spin text-red-400" />
+            <div className="py-24 flex flex-col items-center justify-center gap-3 text-[#737373] dark:text-zinc-400">
+              <Loader2 className="w-5 h-5 animate-spin text-[#EA580C] dark:text-red-400" />
               <span className="text-sm">Synchronizing site command data from Firestore...</span>
             </div>
           ) : inspectedProject ? (
@@ -1105,23 +1110,16 @@ export function BuilderDashboard() {
             /* -------------------------------------------------------------- */
             <motion.div
               key={`builder-project-${inspectedProject.id}`}
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, ease: BB_EASE }}
+              transition={{ duration: 0.2, ease: BB_EASE }}
               className="space-y-6"
             >
-              <div className="p-6 rounded-2xl bb-glass-dark-crimson relative overflow-hidden">
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background:
-                      'radial-gradient(60% 100% at 100% 0%, rgba(192, 38, 211, 0.14) 0%, rgba(17, 17, 22, 0) 70%)',
-                  }}
-                />
-                <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-                  <div className="space-y-2">
-                    <div className="flex flex-wrap items-center gap-2.5 text-xs text-zinc-400">
-                      <span className="font-mono text-red-400 font-semibold">
+              <div className="p-6 rounded-xl bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.08]">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-[#737373] dark:text-zinc-400">
+                      <span className="font-mono text-[#EA580C] dark:text-red-400 font-semibold">
                         {inspectedProject.siteCode}
                       </span>
                       <span aria-hidden="true">·</span>
@@ -1132,14 +1130,14 @@ export function BuilderDashboard() {
                       {inspectedProject.siteCode === 'CR-HTB-26' && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span className="text-amber-400">Sample Data</span>
+                          <span className="text-[#B45309] dark:text-amber-400">Sample Data</span>
                         </>
                       )}
                     </div>
-                    <h2 className="font-display text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-white">
+                    <h2 className="font-display text-2xl font-semibold text-[#171717] dark:text-white tracking-tight">
                       {inspectedProject.name}
                     </h2>
-                    <div className="flex flex-wrap items-center gap-4 text-xs text-zinc-400 font-mono tabular-nums">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[#737373] dark:text-zinc-400 font-mono tabular-nums">
                       <span>Budget: ₹{inspectedProject.budgetInr.toLocaleString('en-IN')}</span>
                       <span>·</span>
                       <span>{inspectedProject.contractorIds.length} contractor(s)</span>
@@ -1148,7 +1146,7 @@ export function BuilderDashboard() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <select
                       aria-label="Update project status"
                       value={inspectedProject.status}
@@ -1158,7 +1156,7 @@ export function BuilderDashboard() {
                           e.target.value as ProjectRecord['status'],
                         )
                       }
-                      className="h-9 bg-[#181820] border border-zinc-300 dark:border-white/15 rounded-lg px-3 text-xs text-zinc-900 dark:text-white"
+                      className="h-9 bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.12] rounded-lg px-3 text-xs text-[#171717] dark:text-white focus:outline-none focus:border-[#EA580C] dark:focus:border-red-500"
                     >
                       <option value="Active">Active</option>
                       <option value="On Hold">On Hold</option>
@@ -1169,7 +1167,7 @@ export function BuilderDashboard() {
                       onClick={() =>
                         handleUpdateProgress(inspectedProject, inspectedProject.progressPercent + 5)
                       }
-                      className="h-9 px-3.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs font-medium text-zinc-900 dark:text-white"
+                      className="h-9 px-3.5 rounded-lg bg-[#F5F5F4] hover:bg-[#E7E5E4] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] border border-[#E7E5E4] dark:border-white/[0.1] text-xs font-medium text-[#171717] dark:text-white cursor-pointer transition-colors"
                     >
                       +5% Progress
                     </button>
@@ -1179,24 +1177,24 @@ export function BuilderDashboard() {
                         setLinkProjectId(inspectedProject.id);
                         setCreateModal('contractor');
                       }}
-                      className="h-9 px-3.5 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white transition-colors cursor-pointer"
+                      className="h-9 px-3.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-xs font-medium text-white transition-colors cursor-pointer"
                     >
                       + Associate Contractor
                     </button>
                   </div>
                 </div>
 
-                <div className="relative mt-6 space-y-1.5">
+                <div className="mt-5 space-y-1.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-zinc-400">Structural &amp; Execution Progress</span>
-                    <span className="font-mono font-bold text-zinc-900 dark:text-white tabular-nums">
+                    <span className="text-[#737373] dark:text-zinc-400">Structural &amp; Execution Progress</span>
+                    <span className="font-mono font-semibold text-[#171717] dark:text-white tabular-nums">
                       {inspectedProject.progressPercent}%
                     </span>
                   </div>
-                  <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-[#F5F5F4] dark:bg-white/[0.08] rounded-full overflow-hidden">
                     <div
                       style={{ width: `${inspectedProject.progressPercent}%` }}
-                      className="h-full bg-gradient-to-r from-red-700 via-red-500 to-rose-400 transition-all duration-300"
+                      className="h-full bg-[#EA580C] dark:bg-red-500 transition-all duration-300"
                     />
                   </div>
                 </div>
@@ -1307,7 +1305,7 @@ export function BuilderDashboard() {
                         <button
                           type="button"
                           onClick={() => setCreateModal('project')}
-                          className="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                          className="px-4 py-2 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium rounded-lg inline-flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors"
                         >
                           <Plus className="w-4 h-4" />
                           <span>Create Project</span>
@@ -1412,7 +1410,7 @@ export function BuilderDashboard() {
                                   <div className="h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
                                     <div
                                       style={{ width: `${p.progressPercent}%` }}
-                                      className="h-full bg-gradient-to-r from-red-700 via-red-500 to-rose-400 rounded-full transition-all"
+                                      className="h-full bg-[#EA580C] dark:bg-red-500 rounded-full transition-all"
                                     />
                                   </div>
                                 </div>
@@ -1523,7 +1521,7 @@ export function BuilderDashboard() {
                                   <button
                                     type="button"
                                     onClick={() => handleReviewWork(wr.id, 'Flagged')}
-                                    className="px-2.5 py-1 rounded bg-red-600/20 hover:bg-red-600/30 text-red-300 text-[11px] font-medium"
+                                    className="px-2.5 py-1 rounded bg-[#FEF2F2] hover:bg-[#FEE2E2] dark:bg-red-950/40 dark:hover:bg-red-900/50 text-[#B91C1C] dark:text-red-300 border border-[#FECACA] dark:border-red-900/50 text-[11px] font-medium cursor-pointer transition-colors"
                                   >
                                     Flag
                                   </button>
@@ -1562,7 +1560,7 @@ export function BuilderDashboard() {
                                   <button
                                     type="button"
                                     onClick={() => handleVerifyAttendance(att.id, 'Flagged')}
-                                    className="px-2.5 py-1 rounded bg-red-600/20 hover:bg-red-600/30 text-red-300 text-[11px] font-medium"
+                                    className="px-2.5 py-1 rounded bg-[#FEF2F2] hover:bg-[#FEE2E2] dark:bg-red-950/40 dark:hover:bg-red-900/50 text-[#B91C1C] dark:text-red-300 border border-[#FECACA] dark:border-red-900/50 text-[11px] font-medium cursor-pointer transition-colors"
                                   >
                                     Flag
                                   </button>
@@ -1658,7 +1656,7 @@ export function BuilderDashboard() {
                       <button
                         type="button"
                         onClick={() => setCreateModal('project')}
-                        className="px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-xs font-medium text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>New Project</span>
@@ -1674,7 +1672,7 @@ export function BuilderDashboard() {
                           <button
                             type="button"
                             onClick={() => setCreateModal('project')}
-                            className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-lg cursor-pointer"
+                            className="px-4 py-2 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium rounded-lg cursor-pointer transition-colors"
                           >
                             Create First Project
                           </button>
@@ -1719,7 +1717,7 @@ export function BuilderDashboard() {
                                 </div>
                                 <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                                   <div
-                                    className="h-full bg-gradient-to-r from-red-700 via-red-500 to-rose-400 transition-all"
+                                    className="h-full bg-[#EA580C] dark:bg-red-500 transition-all"
                                     style={{ width: `${p.progressPercent}%` }}
                                   />
                                 </div>
@@ -1741,7 +1739,7 @@ export function BuilderDashboard() {
                                   <button
                                     type="button"
                                     onClick={() => openProjectDetail(p.id)}
-                                    className="px-3 py-1.5 rounded-lg bg-red-600/15 hover:bg-red-600/25 border border-red-500/35 text-red-400 font-medium inline-flex items-center gap-1 cursor-pointer"
+                                    className="px-3 py-1.5 rounded-lg bg-[#FFF7ED] hover:bg-[#FFEDD5] dark:bg-red-500/15 dark:hover:bg-red-500/25 border border-[#FED7AA] dark:border-red-500/30 text-[#9A3412] dark:text-red-300 font-medium inline-flex items-center gap-1 cursor-pointer transition-colors"
                                   >
                                     <span>Inspect Site</span>
                                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1823,8 +1821,8 @@ export function BuilderDashboard() {
                           onClick={() => setAuditStatusFilter(st)}
                           className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                             auditStatusFilter === st
-                              ? 'bg-red-600 text-white'
-                              : 'text-zinc-400 hover:text-white'
+                              ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                              : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white'
                           }`}
                         >
                           {st === 'all' ? 'All Shifts' : st}
@@ -1958,7 +1956,7 @@ export function BuilderDashboard() {
                                       <button
                                         type="button"
                                         onClick={() => handleVerifyAttendance(rec.id, 'Flagged')}
-                                        className="px-2.5 py-1 rounded bg-red-600/20 hover:bg-red-600/30 text-red-300 text-xs font-medium"
+                                        className="px-2.5 py-1 rounded bg-[#FEF2F2] hover:bg-[#FEE2E2] dark:bg-red-950/40 dark:hover:bg-red-900/50 text-[#B91C1C] dark:text-red-300 border border-[#FECACA] dark:border-red-900/50 text-xs font-medium cursor-pointer transition-colors"
                                       >
                                         Flag
                                       </button>
@@ -2009,7 +2007,7 @@ export function BuilderDashboard() {
                               <button
                                 type="button"
                                 onClick={() => handleReviewWork(wr.id, 'Flagged')}
-                                className="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 text-xs font-medium inline-flex items-center gap-1"
+                                className="px-3 py-1.5 rounded-lg bg-[#FEF2F2] hover:bg-[#FEE2E2] dark:bg-red-950/40 dark:hover:bg-red-900/50 text-[#B91C1C] dark:text-red-300 border border-[#FECACA] dark:border-red-900/50 text-xs font-medium inline-flex items-center gap-1 cursor-pointer transition-colors"
                               >
                                 <Flag className="w-3.5 h-3.5" />
                                 <span>Flag Discrepancy</span>
@@ -2107,8 +2105,8 @@ export function BuilderDashboard() {
                             onClick={() => setPaymentStatusFilter(st)}
                             className={`px-3 py-1.5 text-xs font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
                               paymentStatusFilter === st
-                                ? 'bg-red-600 text-white'
-                                : 'text-zinc-400 hover:text-white'
+                                ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                                : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white'
                             }`}
                           >
                             {st === 'all' ? 'All' : st}
@@ -2254,7 +2252,7 @@ export function BuilderDashboard() {
                                 <button
                                   type="button"
                                   onClick={() => handleMediateOrResolveDispute(d, 'mediate')}
-                                  className="px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 text-xs font-medium cursor-pointer"
+                                  className="px-3 py-1.5 rounded-lg bg-[#FFF7ED] hover:bg-[#FFEDD5] dark:bg-red-500/15 dark:hover:bg-red-500/25 text-[#9A3412] dark:text-red-300 text-xs font-medium cursor-pointer transition-colors"
                                 >
                                   Run Agnes Mediation
                                 </button>
@@ -2386,7 +2384,7 @@ export function BuilderDashboard() {
                     />
                     <button
                       type="submit"
-                      className="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                      className="w-full py-2.5 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
                     >
                       Send Directive
                     </button>
@@ -2620,7 +2618,7 @@ export function BuilderDashboard() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                    className="px-5 py-2.5 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
                   >
                     Create Project
                   </button>
@@ -2677,7 +2675,7 @@ export function BuilderDashboard() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                    className="px-5 py-2.5 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium rounded-lg transition-colors cursor-pointer"
                   >
                     Associate Contractor
                   </button>

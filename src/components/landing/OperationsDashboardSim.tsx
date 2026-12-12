@@ -194,37 +194,38 @@ export function OperationsDashboardSim() {
       {/* SECTION 07 — LIVE PLATFORM SIMULATION (SIMULATION D) */}
       <section
         id="live-simulation"
+        data-agnes-topic="operations-sim"
         aria-labelledby="live-sim-heading"
-        className="relative py-20 sm:py-28 border-t border-indigo-200/70 dark:border-white/[0.08] bg-[radial-gradient(60%_50%_at_16%_14%,rgba(6,182,212,0.12),transparent_62%),radial-gradient(56%_48%_at_86%_22%,rgba(139,92,246,0.12),transparent_62%),radial-gradient(48%_44%_at_50%_94%,rgba(236,72,153,0.08),transparent_60%),linear-gradient(180deg,#FAF9FF_0%,#FFFFFF_52%,#F4F7FF_100%)] dark:bg-none dark:bg-[#06060A]"
+        className="relative py-20 sm:py-28 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-[radial-gradient(60%_50%_at_16%_14%,rgba(234,88,12,0.09),transparent_62%),radial-gradient(56%_48%_at_86%_22%,rgba(249,115,22,0.09),transparent_62%),radial-gradient(48%_44%_at_50%_94%,rgba(251,146,60,0.08),transparent_60%),linear-gradient(180deg,#FAFAF9_0%,#FFFFFF_52%,#FFF7ED_100%)] dark:bg-none dark:bg-[#06060A]"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
             <div className="lg:col-span-8 space-y-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-700 dark:text-red-400 font-semibold">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EA580C] dark:text-red-400 font-semibold">
                 07 · LIVE PLATFORM SIMULATION · INTERACTIVE SIMULATION D
               </span>
               <h2
                 id="live-sim-heading"
-                className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-slate-950 dark:text-white"
+                className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-[#171717] dark:text-white"
               >
                 Command multi-site operations in one unified view.
               </h2>
             </div>
             <div className="lg:col-span-4 space-y-1.5">
-              <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-sm text-[#737373] dark:text-zinc-400 leading-relaxed">
                 Filter sample construction sites, inspect pending 2-hour cash confirmation windows,
                 and toggle Agnes&apos;s neutral discrepancy scan.
               </p>
-              <div className="font-mono text-[11px] font-semibold text-orange-600 dark:text-amber-300">
+              <div className="font-mono text-[11px] font-semibold text-[#EA580C] dark:text-amber-300">
                 Sample Illustrative Data · Not Live Business Metrics
               </div>
             </div>
           </div>
 
           {/* Interactive Dashboard Frame */}
-          <div className="rounded-2xl border border-indigo-200/80 dark:border-white/[0.1] bg-white/90 dark:bg-[#0B0C13] shadow-[0_24px_60px_-28px_rgba(37,99,235,0.22)] dark:shadow-none backdrop-blur-sm overflow-hidden">
+          <div className="rounded-2xl border border-[#E7E5E4] dark:border-white/[0.1] bg-white/95 dark:bg-[#0B0C13] shadow-[0_24px_60px_-28px_rgba(234,88,12,0.16)] dark:shadow-none backdrop-blur-sm overflow-hidden">
             {/* Toolbar: Site Filter + Agnes Scan Toggle */}
-            <div className="px-5 sm:px-7 py-4 border-b border-indigo-100 dark:border-white/[0.08] bg-gradient-to-r from-cyan-50/80 via-indigo-50/70 to-violet-50/75 dark:bg-none dark:bg-[#0E1018] flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div className="px-5 sm:px-7 py-4 border-b border-[#E7E5E4] dark:border-white/[0.08] bg-gradient-to-r from-[#FFF7ED] via-white to-[#FAFAF9] dark:bg-none dark:bg-[#0E1018] flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex flex-wrap items-center gap-1.5">
                 <button
                   type="button"
@@ -232,7 +233,7 @@ export function OperationsDashboardSim() {
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                     siteFilter === 'all'
                       ? 'bb-vibrant-cta text-white'
-                      : 'bg-white/90 border border-indigo-200/80 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50 dark:border-transparent dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.08]'
+                      : 'bg-white border border-[#E7E5E4] text-[#737373] hover:border-[#FDBA74] hover:bg-[#FFF7ED] hover:text-[#171717] dark:border-transparent dark:bg-white/[0.04] dark:text-zinc-300 dark:hover:bg-white/[0.08]'
                   }`}
                 >
                   All Sample Sites (3)
@@ -245,7 +246,7 @@ export function OperationsDashboardSim() {
                     className={`px-3 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all cursor-pointer ${
                       siteFilter === site.id
                         ? 'bb-vibrant-cta text-white'
-                        : 'bg-white/90 border border-indigo-200/80 text-slate-600 hover:text-indigo-950 hover:bg-indigo-50 dark:border-transparent dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.08]'
+                        : 'bg-white border border-[#E7E5E4] text-[#737373] hover:text-[#171717] hover:bg-[#FFF7ED] dark:border-transparent dark:bg-white/[0.04] dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.08]'
                     }`}
                   >
                     {site.code}
@@ -259,7 +260,7 @@ export function OperationsDashboardSim() {
                 className={`px-3.5 py-2 rounded-xl border text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer self-start md:self-auto ${
                   anomalyScanOn
                     ? 'bg-amber-100 border-amber-400 text-amber-900 dark:bg-amber-500/20 dark:border-amber-400/50 dark:text-amber-200'
-                    : 'bg-white/95 border-indigo-200 text-indigo-800 hover:bg-indigo-50 dark:bg-white/[0.04] dark:border-white/15 dark:text-zinc-200 dark:hover:bg-white/[0.08]'
+                    : 'bg-white border-[#FED7AA] text-[#9A3412] hover:bg-[#FFF7ED] dark:bg-white/[0.04] dark:border-white/15 dark:text-zinc-200 dark:hover:bg-white/[0.08]'
                 }`}
               >
                 <ScanSearch className="w-4 h-4" />
@@ -270,15 +271,15 @@ export function OperationsDashboardSim() {
             </div>
 
             {/* 4 Sample KPI Strip */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-indigo-100 dark:border-white/[0.08] bg-gradient-to-r from-white via-indigo-50/35 to-cyan-50/35 dark:bg-none dark:bg-[#090A10]">
+            <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-[#E7E5E4] dark:border-white/[0.08] bg-gradient-to-r from-white via-[#FFF7ED]/35 to-[#FAFAF9] dark:bg-none dark:bg-[#090A10]">
               {[
                 {
                   label: 'Sample Active Crew',
                   value: String(aggregate.workers),
                   sub: `${visibleSites.length} sample site${visibleSites.length === 1 ? '' : 's'}`,
                   icon: Users,
-                  accent: 'text-indigo-950 dark:text-white',
-                  iconTint: 'text-indigo-500 dark:text-zinc-600',
+                  accent: 'text-[#171717] dark:text-white',
+                  iconTint: 'text-[#EA580C] dark:text-zinc-600',
                 },
                 {
                   label: 'Verified Attendance',
@@ -293,32 +294,32 @@ export function OperationsDashboardSim() {
                   value: String(aggregate.pending),
                   sub: 'Active 2h windows / drafts',
                   icon: Clock,
-                  accent: 'text-orange-600 dark:text-amber-400',
-                  iconTint: 'text-orange-500 dark:text-zinc-600',
+                  accent: 'text-[#EA580C] dark:text-amber-400',
+                  iconTint: 'text-[#F97316] dark:text-zinc-600',
                 },
                 {
                   label: 'Sample Daily Settlement',
                   value: `INR ${aggregate.disbursed.toLocaleString('en-IN')}`,
                   sub: 'Cash + Razorpay combined',
                   icon: TrendingUp,
-                  accent: 'text-fuchsia-600 dark:text-red-400',
-                  iconTint: 'text-fuchsia-500 dark:text-zinc-600',
+                  accent: 'text-[#C2410C] dark:text-red-400',
+                  iconTint: 'text-[#EA580C] dark:text-zinc-600',
                 },
               ].map((stat, idx) => {
                 const Icon = stat.icon;
                 return (
                   <div
                     key={stat.label}
-                    className={`p-5 space-y-1.5 ${idx < 3 ? 'border-b lg:border-b-0 border-r border-indigo-100 dark:border-white/[0.07]' : ''}`}
+                    className={`p-5 space-y-1.5 ${idx < 3 ? 'border-b lg:border-b-0 border-r border-[#E7E5E4] dark:border-white/[0.07]' : ''}`}
                   >
-                    <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 dark:text-zinc-500">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[#737373] dark:text-zinc-500">
                       <span>{stat.label}</span>
                       <Icon className={`w-3.5 h-3.5 ${stat.iconTint}`} />
                     </div>
                     <div className={`font-display text-2xl sm:text-3xl font-extrabold tabular-nums ${stat.accent}`}>
                       {stat.value}
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-zinc-500">{stat.sub}</div>
+                    <div className="text-[11px] text-[#737373] dark:text-zinc-500">{stat.sub}</div>
                   </div>
                 );
               })}
@@ -327,12 +328,12 @@ export function OperationsDashboardSim() {
             {/* Split Operations Body: Attendance Trend Chart + Pending Confirmations Inspector */}
             <div className="grid grid-cols-1 lg:grid-cols-12">
               {/* Left 5 Cols: Weekly Verified Shift Rate SVG Chart */}
-              <div className="lg:col-span-5 p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-indigo-100 dark:border-white/[0.08] flex flex-col justify-between gap-6">
+              <div className="lg:col-span-5 p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-[#E7E5E4] dark:border-white/[0.08] flex flex-col justify-between gap-6">
                 <div className="space-y-1">
-                  <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-700 dark:text-zinc-400 font-semibold">
+                  <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#EA580C] dark:text-zinc-400 font-semibold">
                     6-Day Verified Shift Trend (Sample)
                   </div>
-                  <div className="text-xs text-slate-500 dark:text-zinc-500">
+                  <div className="text-xs text-[#737373] dark:text-zinc-500">
                     Percentage of daily shifts locked via shift-bound 6-digit OTP
                   </div>
                 </div>
@@ -345,13 +346,13 @@ export function OperationsDashboardSim() {
                 >
                   <defs>
                     <linearGradient id="bbOpsBarLatestLight" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#06B6D4" />
-                      <stop offset="52%" stopColor="#4F46E5" />
-                      <stop offset="100%" stopColor="#EC4899" />
+                      <stop offset="0%" stopColor="#EA580C" />
+                      <stop offset="55%" stopColor="#F97316" />
+                      <stop offset="100%" stopColor="#FB923C" />
                     </linearGradient>
                     <linearGradient id="bbOpsBarSoftLight" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.65" />
-                      <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.52" />
+                      <stop offset="0%" stopColor="#F97316" stopOpacity="0.6" />
+                      <stop offset="100%" stopColor="#FDBA74" stopOpacity="0.55" />
                     </linearGradient>
                   </defs>
                   {[25, 50, 75, 100].map((tick) => {
@@ -363,7 +364,7 @@ export function OperationsDashboardSim() {
                           y1={y}
                           x2="308"
                           y2={y}
-                          stroke={isDark ? 'rgba(255,255,255,0.06)' : 'rgba(99,102,241,0.16)'}
+                          stroke={isDark ? 'rgba(255,255,255,0.06)' : 'rgba(234,88,12,0.16)'}
                           strokeDasharray="3 4"
                         />
                         <text
@@ -371,7 +372,7 @@ export function OperationsDashboardSim() {
                           y={y + 3}
                           fontSize="8"
                           fontFamily="monospace"
-                          fill={isDark ? '#71717a' : '#64748b'}
+                          fill={isDark ? '#71717a' : '#737373'}
                         >
                           {tick}%
                         </text>
@@ -414,8 +415,8 @@ export function OperationsDashboardSim() {
                                 ? '#ffffff'
                                 : '#a1a1aa'
                               : isLatest
-                                ? '#1e1b4b'
-                                : '#475569'
+                                ? '#9A3412'
+                                : '#737373'
                           }
                         >
                           {val}%
@@ -426,7 +427,7 @@ export function OperationsDashboardSim() {
                           textAnchor="middle"
                           fontSize="8.5"
                           fontFamily="monospace"
-                          fill={isDark ? '#71717a' : '#64748b'}
+                          fill={isDark ? '#71717a' : '#737373'}
                         >
                           D0{i + 1}
                         </text>
@@ -435,10 +436,10 @@ export function OperationsDashboardSim() {
                   })}
                 </svg>
 
-                <div className="rounded-xl border border-indigo-100 dark:border-white/[0.08] bg-indigo-50/50 dark:bg-[#08090F] p-3.5 text-xs text-slate-600 dark:text-zinc-400 flex items-center justify-between gap-2">
+                <div className="rounded-xl border border-[#E7E5E4] dark:border-white/[0.08] bg-[#FFF7ED]/65 dark:bg-[#08090F] p-3.5 text-xs text-[#737373] dark:text-zinc-400 flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2">
-                    <Building2 className="w-4 h-4 text-indigo-600 dark:text-red-400" />
-                    <span className="font-medium text-slate-800 dark:text-zinc-300">Site Ledger Sync</span>
+                    <Building2 className="w-4 h-4 text-[#EA580C] dark:text-red-400" />
+                    <span className="font-medium text-[#171717] dark:text-zinc-300">Site Ledger Sync</span>
                   </span>
                   <span className="font-mono text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                     APPEND-ONLY SAMPLE
@@ -450,12 +451,12 @@ export function OperationsDashboardSim() {
               <div className="lg:col-span-7 p-5 sm:p-7 space-y-4">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <Bell className="w-4 h-4 text-violet-600 dark:text-red-400" />
-                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-800 dark:text-zinc-300 font-semibold">
+                    <Bell className="w-4 h-4 text-[#EA580C] dark:text-red-400" />
+                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A3412] dark:text-zinc-300 font-semibold">
                       Pending Confirmations &amp; Alerts Queue (Click Row to Inspect)
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-500">
+                  <span className="font-mono text-[11px] text-[#737373] dark:text-zinc-500">
                     {visibleQueue.length} sample item{visibleQueue.length === 1 ? '' : 's'}
                   </span>
                 </div>
@@ -473,16 +474,16 @@ export function OperationsDashboardSim() {
                           highlightAnomaly
                             ? 'bg-amber-50 border-amber-400 dark:bg-amber-500/15 dark:border-amber-400/60'
                             : selected
-                              ? 'bg-gradient-to-r from-cyan-50/90 via-indigo-50/85 to-violet-50/90 border-indigo-400 shadow-xs dark:bg-none dark:bg-red-600/15 dark:border-red-500/50 dark:shadow-none'
-                              : 'bg-white/95 border-indigo-100 hover:border-indigo-300 dark:bg-[#08090F] dark:border-white/[0.07] dark:hover:border-white/20'
+                              ? 'bg-gradient-to-r from-[#FFF7ED] via-white to-[#FFEDD5]/60 border-[#EA580C] shadow-xs dark:bg-none dark:bg-red-600/15 dark:border-red-500/50 dark:shadow-none'
+                              : 'bg-white border-[#E7E5E4] hover:border-[#FDBA74] dark:bg-[#08090F] dark:border-white/[0.07] dark:hover:border-white/20'
                         }`}
                       >
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-sm font-semibold text-slate-950 dark:text-white">
+                            <span className="text-sm font-semibold text-[#171717] dark:text-white">
                               {item.worker}
                             </span>
-                            <span className="text-xs text-slate-500 dark:text-zinc-400">{item.role}</span>
+                            <span className="text-xs text-[#737373] dark:text-zinc-400">{item.role}</span>
                             {item.isAnomaly && (
                               <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-400/40">
                                 <AlertTriangle className="w-3 h-3" />
@@ -490,15 +491,15 @@ export function OperationsDashboardSim() {
                               </span>
                             )}
                           </div>
-                          <div className="text-xs text-slate-600 dark:text-zinc-400 mt-0.5 truncate">
+                          <div className="text-xs text-[#737373] dark:text-zinc-400 mt-0.5 truncate">
                             {item.detail}
                           </div>
                         </div>
                         <div className="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">
-                          <span className="font-mono text-xs font-bold text-slate-950 dark:text-white tabular-nums">
+                          <span className="font-mono text-xs font-bold text-[#171717] dark:text-white tabular-nums">
                             INR {item.amountInr}
                           </span>
-                          <span className="font-mono text-[10px] text-indigo-600 dark:text-zinc-400 font-medium">
+                          <span className="font-mono text-[10px] text-[#EA580C] dark:text-zinc-400 font-medium">
                             {item.status}
                           </span>
                         </div>
@@ -509,17 +510,17 @@ export function OperationsDashboardSim() {
 
                 {/* Selected Item Inspector */}
                 {activeQueueItem && (
-                  <div className="rounded-xl border border-indigo-200/80 dark:border-white/[0.09] bg-gradient-to-r from-indigo-50/60 via-white to-fuchsia-50/45 dark:bg-none dark:bg-[#08090F] p-4 space-y-1.5">
+                  <div className="rounded-xl border border-[#FED7AA] dark:border-white/[0.09] bg-gradient-to-r from-[#FFF7ED]/80 via-white to-[#FAFAF9] dark:bg-none dark:bg-[#08090F] p-4 space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-indigo-700 dark:text-red-400 font-semibold">
+                      <span className="text-[#EA580C] dark:text-red-400 font-semibold">
                         INSPECTED RECORD · {activeQueueItem.siteId.toUpperCase()}
                       </span>
-                      <span className="text-slate-500 dark:text-zinc-400">{activeQueueItem.status}</span>
+                      <span className="text-[#737373] dark:text-zinc-400">{activeQueueItem.status}</span>
                     </div>
-                    <div className="text-sm font-semibold text-slate-950 dark:text-white">
+                    <div className="text-sm font-semibold text-[#171717] dark:text-white">
                       {activeQueueItem.worker} ({activeQueueItem.role}) — INR {activeQueueItem.amountInr}
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
+                    <p className="text-xs text-[#737373] dark:text-zinc-300 leading-relaxed">
                       {activeQueueItem.detail}
                     </p>
                   </div>
@@ -535,7 +536,7 @@ export function OperationsDashboardSim() {
         id="impact"
         data-agnes-topic="security-impact"
         aria-labelledby="impact-heading"
-        className="relative py-20 sm:py-28 border-t border-indigo-200/70 dark:border-white/[0.08] bg-[radial-gradient(60%_50%_at_84%_12%,rgba(16,185,129,0.11),transparent_62%),radial-gradient(58%_48%_at_14%_20%,rgba(99,102,241,0.11),transparent_62%),radial-gradient(50%_46%_at_52%_90%,rgba(6,182,212,0.10),transparent_62%),linear-gradient(180deg,#F5F7FF_0%,#FFFFFF_52%,#FAF9FF_100%)] dark:bg-none dark:bg-[#07080D]"
+        className="relative py-20 sm:py-28 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-[radial-gradient(60%_50%_at_84%_12%,rgba(16,185,129,0.08),transparent_62%),radial-gradient(58%_48%_at_14%_20%,rgba(234,88,12,0.09),transparent_62%),radial-gradient(50%_46%_at_52%_90%,rgba(249,115,22,0.08),transparent_62%),linear-gradient(180deg,#FFF7ED_0%,#FFFFFF_52%,#FAFAF9_100%)] dark:bg-none dark:bg-[#07080D]"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
@@ -545,12 +546,12 @@ export function OperationsDashboardSim() {
               </span>
               <h2
                 id="impact-heading"
-                className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-slate-950 dark:text-white"
+                className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-[#171717] dark:text-white"
               >
                 Built for operational integrity — verified in code, not hype.
               </h2>
             </div>
-            <p className="lg:col-span-4 text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <p className="lg:col-span-4 text-sm text-[#737373] dark:text-zinc-400 leading-relaxed">
               Sample operational benchmarks below illustrate how structured verification reduces
               site disputes, backed by six real security invariants enforced on our server and
               database.
@@ -558,12 +559,12 @@ export function OperationsDashboardSim() {
           </div>
 
           {/* Honest Sample Operational Design Benchmarks */}
-          <div className="rounded-2xl border border-indigo-200/80 dark:border-white/[0.09] bg-white/90 dark:bg-[#0B0C13] shadow-[0_22px_54px_-28px_rgba(79,70,229,0.2)] dark:shadow-none backdrop-blur-sm p-5 sm:p-7 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-indigo-100 dark:border-white/[0.08]">
-              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-800 dark:text-zinc-300 font-semibold">
+          <div className="rounded-2xl border border-[#E7E5E4] dark:border-white/[0.09] bg-white/95 dark:bg-[#0B0C13] shadow-[0_22px_54px_-28px_rgba(234,88,12,0.16)] dark:shadow-none backdrop-blur-sm p-5 sm:p-7 space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E7E5E4] dark:border-white/[0.08]">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A3412] dark:text-zinc-300 font-semibold">
                 Platform Design Guarantees &amp; Illustrative Benchmarks
               </span>
-              <span className="font-mono text-[11px] font-semibold text-orange-600 dark:text-amber-300">
+              <span className="font-mono text-[11px] font-semibold text-[#EA580C] dark:text-amber-300">
                 Architectural Specs (Not Claimed Live Traction Metrics)
               </span>
             </div>
@@ -573,28 +574,28 @@ export function OperationsDashboardSim() {
                   metric: '6-Digit',
                   title: 'Handover & Attendance Codes',
                   desc: 'Leading-zero-preserving codes hashed server-side with single-use expiry and attempt caps.',
-                  cardBg: 'from-cyan-50/75 via-white to-blue-50/60 border-cyan-200/85',
-                  titleColor: 'text-cyan-700 dark:text-red-400',
+                  cardBg: 'from-[#FFF7ED] via-white to-[#FAFAF9] border-[#FED7AA]',
+                  titleColor: 'text-[#EA580C] dark:text-red-400',
                 },
                 {
                   metric: '2 Hours',
                   title: 'Cash Reversal Window',
                   desc: 'Mandatory payer decision buffer after explicit confirmation before irreversible ledger lock.',
-                  cardBg: 'from-violet-50/75 via-white to-fuchsia-50/60 border-violet-200/85',
-                  titleColor: 'text-violet-700 dark:text-red-400',
+                  cardBg: 'from-[#FFF7ED]/80 via-white to-[#FFEDD5]/55 border-[#FDBA74]',
+                  titleColor: 'text-[#C2410C] dark:text-red-400',
                 },
                 {
                   metric: '4 Roles',
                   title: 'Isolated Workspaces',
                   desc: 'Purpose-built Builder, Contractor, Worker/Labourer, and Admin views with strict RBAC.',
-                  cardBg: 'from-pink-50/75 via-white to-orange-50/60 border-pink-200/85',
-                  titleColor: 'text-pink-700 dark:text-red-400',
+                  cardBg: 'from-amber-50/75 via-white to-[#FFF7ED] border-amber-200/85',
+                  titleColor: 'text-[#9A3412] dark:text-red-400',
                 },
                 {
                   metric: '0 Raw IDs',
                   title: 'Masked KYC Enforcement',
                   desc: 'Database rules reject raw Aadhaar strings and plaintext OTPs before a write can succeed.',
-                  cardBg: 'from-emerald-50/75 via-white to-cyan-50/60 border-emerald-200/85',
+                  cardBg: 'from-emerald-50/75 via-white to-[#FAFAF9] border-emerald-200/85',
                   titleColor: 'text-emerald-700 dark:text-red-400',
                 },
               ].map((item) => (
@@ -602,11 +603,11 @@ export function OperationsDashboardSim() {
                   key={item.title}
                   className={`rounded-xl border bg-gradient-to-br ${item.cardBg} dark:bg-none dark:border-white/[0.07] dark:bg-[#08090F] p-4 space-y-2`}
                 >
-                  <div className="font-display text-3xl font-extrabold text-slate-950 dark:text-white tabular-nums">
+                  <div className="font-display text-3xl font-extrabold text-[#171717] dark:text-white tabular-nums">
                     {item.metric}
                   </div>
                   <div className={`text-sm font-bold ${item.titleColor}`}>{item.title}</div>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">{item.desc}</p>
+                  <p className="text-xs text-[#737373] dark:text-zinc-400 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -617,21 +618,21 @@ export function OperationsDashboardSim() {
             {SECURITY_INVARIANTS.map((inv) => (
               <div
                 key={inv.title}
-                className="rounded-xl border border-indigo-200/75 dark:border-white/[0.08] bg-white/90 dark:bg-[#0B0C13] p-5 space-y-2 shadow-[0_12px_30px_-22px_rgba(79,70,229,0.2)] dark:shadow-none"
+                className="rounded-xl border border-[#E7E5E4] dark:border-white/[0.08] bg-white/95 dark:bg-[#0B0C13] p-5 space-y-2 shadow-[0_12px_30px_-22px_rgba(234,88,12,0.14)] dark:shadow-none"
               >
-                <div className="flex items-center gap-2 text-sm font-bold text-slate-950 dark:text-white">
+                <div className="flex items-center gap-2 text-sm font-bold text-[#171717] dark:text-white">
                   <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                   <span>{inv.title}</span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">{inv.body}</p>
+                <p className="text-xs text-[#737373] dark:text-zinc-400 leading-relaxed">{inv.body}</p>
               </div>
             ))}
           </div>
 
-          <div className="rounded-xl border border-indigo-200/80 dark:border-white/[0.08] bg-gradient-to-r from-indigo-50/75 via-white to-cyan-50/75 dark:bg-none dark:bg-[#0B0C13] p-4 sm:p-5 flex items-start gap-3 text-xs text-slate-600 dark:text-zinc-400">
-            <Lock className="w-4 h-4 text-indigo-600 dark:text-zinc-400 shrink-0 mt-0.5" />
+          <div className="rounded-xl border border-[#FED7AA] dark:border-white/[0.08] bg-gradient-to-r from-[#FFF7ED] via-white to-[#FAFAF9] dark:bg-none dark:bg-[#0B0C13] p-4 sm:p-5 flex items-start gap-3 text-xs text-[#737373] dark:text-zinc-400">
+            <Lock className="w-4 h-4 text-[#EA580C] dark:text-zinc-400 shrink-0 mt-0.5" />
             <p className="leading-relaxed">
-              <span className="text-slate-950 dark:text-zinc-200 font-semibold">Live service transparency:</span>{' '}
+              <span className="text-[#171717] dark:text-zinc-200 font-semibold">Live service transparency:</span>{' '}
               Live SMS OTP delivery runs through configured Twilio credentials, digital settlements
               run through Razorpay, and live streaming Agnes AI conversations run through
               server-side Gemini inside authenticated workspaces.

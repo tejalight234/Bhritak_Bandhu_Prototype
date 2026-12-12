@@ -172,30 +172,30 @@ export function AttendanceTrendChart({
                   <div className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-900 dark:group-hover:text-white transition-colors tabular-nums">
                     {total > 0 ? total : '–'}
                   </div>
-                  <div className="w-full max-w-[36px] h-28 bg-zinc-100 dark:bg-white/[0.035] rounded-lg flex flex-col justify-end overflow-hidden border border-zinc-200 dark:border-white/[0.08] group-hover:border-zinc-400 dark:group-hover:border-white/25 transition-colors">
+                  <div className="w-full max-w-[32px] h-28 bg-[#F5F5F4] dark:bg-white/[0.04] rounded-md flex flex-col justify-end overflow-hidden border border-[#E7E5E4] dark:border-white/[0.08] transition-colors">
                     {total > 0 ? (
                       <motion.div
                         initial={{ height: 0 }}
                         whileInView={{ height: `${totalPct}%` }}
                         viewport={{ once: true, amount: 0.2 }}
-                        transition={{ duration: 0.55, delay: idx * 0.04, ease: BB_EASE }}
+                        transition={{ duration: 0.35, delay: idx * 0.03, ease: BB_EASE }}
                         className="w-full flex flex-col justify-end"
                       >
                         {flagPct > 0 && (
-                          <div style={{ height: `${flagPct}%` }} className="w-full bg-rose-500" />
+                          <div style={{ height: `${flagPct}%` }} className="w-full bg-[#B91C1C] dark:bg-red-500" />
                         )}
                         {markPct > 0 && (
-                          <div style={{ height: `${markPct}%` }} className="w-full bg-zinc-400" />
+                          <div style={{ height: `${markPct}%` }} className="w-full bg-zinc-400 dark:bg-zinc-500" />
                         )}
                         {verPct > 0 && (
                           <div
                             style={{ height: `${verPct}%` }}
-                            className="w-full bg-gradient-to-t from-emerald-700 to-emerald-400"
+                            className="w-full bg-[#15803D] dark:bg-emerald-500"
                           />
                         )}
                       </motion.div>
                     ) : (
-                      <div className="w-full h-1 bg-zinc-200 dark:bg-white/[0.08]" />
+                      <div className="w-full h-1 bg-[#E7E5E4] dark:bg-white/[0.08]" />
                     )}
                   </div>
                   <div className="font-mono text-[10px] text-zinc-500 tabular-nums">{shortDate}</div>
@@ -284,29 +284,29 @@ export function WorkforceDistributionChart({
                 >
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <div className="min-w-0">
-                      <span className="font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors truncate block">
+                      <span className="font-medium text-[#171717] dark:text-zinc-100 group-hover:text-[#EA580C] dark:group-hover:text-red-400 transition-colors truncate block">
                         {slice.label}
                       </span>
-                      <span className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate block">
+                      <span className="text-[11px] text-[#737373] dark:text-zinc-400 truncate block">
                         {slice.sublabel}
                       </span>
                     </div>
                     <div className="text-right shrink-0 font-mono tabular-nums">
-                      <div className="text-zinc-900 dark:text-white font-semibold">
+                      <div className="text-[#171717] dark:text-white font-semibold">
                         {slice.count} {slice.count === 1 ? 'worker' : 'workers'}
                       </div>
-                      <div className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                      <div className="text-[11px] text-[#737373] dark:text-zinc-400">
                         ₹{slice.dailyRunRateInr.toLocaleString('en-IN')}/day
                       </div>
                     </div>
                   </div>
-                  <div className="h-2 bg-zinc-200/80 dark:bg-white/[0.07] rounded-full overflow-hidden border border-zinc-200 dark:border-white/[0.05]">
+                  <div className="h-1.5 bg-[#F5F5F4] dark:bg-white/[0.06] rounded-full overflow-hidden">
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{ width: `${widthPct}%` }}
                       viewport={{ once: true, amount: 0.2 }}
-                      transition={{ duration: 0.6, delay: idx * 0.05, ease: BB_EASE }}
-                      className="h-full bg-gradient-to-r from-red-700 via-red-500 to-rose-400 rounded-full"
+                      transition={{ duration: 0.4, delay: idx * 0.03, ease: BB_EASE }}
+                      className="h-full bg-[#EA580C] dark:bg-gradient-to-r dark:from-red-700 dark:via-red-500 dark:to-rose-400 rounded-full"
                     />
                   </div>
                 </Wrapper>
@@ -612,8 +612,8 @@ export function SiteActivityTimeline({
                   className="w-full py-3 flex items-start justify-between gap-3 text-left hover:bg-zinc-100/80 dark:hover:bg-white/[0.04] -mx-2 px-2 rounded-xl transition-colors group cursor-pointer"
                 >
                   <div className="flex items-start gap-3 min-w-0">
-                    <div className="w-7 h-7 rounded-lg bg-zinc-100 dark:bg-white/[0.05] border border-zinc-200 dark:border-white/[0.11] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-red-500/45 transition-colors">
-                      <Icon className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-300 group-hover:text-red-600 dark:group-hover:text-red-400 transition-colors" />
+                    <div className="w-7 h-7 rounded-lg bg-[#F5F5F4] dark:bg-white/[0.04] border border-[#E7E5E4] dark:border-white/[0.08] flex items-center justify-center shrink-0 mt-0.5 group-hover:border-[#FED7AA] dark:group-hover:border-red-500/45 transition-colors">
+                      <Icon className="w-3.5 h-3.5 text-[#737373] dark:text-zinc-400 group-hover:text-[#EA580C] dark:group-hover:text-red-400 transition-colors" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-sm font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-zinc-950 dark:group-hover:text-white truncate">
@@ -792,39 +792,40 @@ export function AgnesContextualPanel({
     <DotMatrixSurface
       theme={theme}
       accent="crimson"
-      className="p-6 rounded-2xl bb-glass-dark-crimson flex flex-col justify-between gap-5"
+      className="p-6 rounded-xl bg-white dark:bb-glass-dark-crimson border border-[#E7E5E4] dark:border-red-500/30 flex flex-col justify-between gap-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
     >
       <div className="space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <AgnesMascot
-              state={panelAgnesState}
-              size="sm"
-              theme={theme}
-              interactive
-              onClick={onOpenAgnesDrawer}
-              ariaLabel="Open Agnes Live Oversight Assistant"
-            />
+            <div className="w-8 h-8 rounded-lg bg-[#FFF7ED] dark:bg-red-600/20 border border-[#FED7AA] dark:border-red-500/35 flex items-center justify-center overflow-hidden shrink-0">
+              <AgnesMascot
+                state={panelAgnesState}
+                size="xs"
+                theme={theme}
+                interactive={false}
+                ariaLabel="Agnes Operations Assistant"
+              />
+            </div>
             <div>
-              <h3 className="font-display text-base font-bold text-zinc-900 dark:text-white">Agnes Worksite Guide</h3>
-              <p className="text-[11px] text-zinc-600 dark:text-zinc-300">
-                Neutral record guide · Advisory only, never automated decisions
+              <h3 className="text-sm font-semibold text-[#171717] dark:text-white">Agnes Operations Assistant</h3>
+              <p className="text-[11px] text-[#737373] dark:text-zinc-400">
+                Advisory analysis only · Human-in-the-loop authority
               </p>
             </div>
           </div>
-          <span className="font-mono text-xs text-zinc-600 dark:text-zinc-300 tabular-nums pt-1">
+          <span className="font-mono text-xs text-[#737373] dark:text-zinc-400 tabular-nums pt-0.5">
             {alerts.length} active
           </span>
         </div>
 
         {alerts.length === 0 ? (
-          <div className="p-4 rounded-xl bg-white/80 dark:bg-black/30 border border-zinc-200 dark:border-white/[0.08] flex items-start gap-3">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-lg bg-[#FAFAF9] dark:bg-[#0D0E14]/80 border border-[#E7E5E4] dark:border-white/[0.08] flex items-start gap-3">
+            <CheckCircle2 className="w-4 h-4 text-[#15803D] dark:text-emerald-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <div className="text-xs font-semibold text-zinc-900 dark:text-white">No Active Discrepancies</div>
-              <p className="text-xs text-zinc-600 dark:text-zinc-300 leading-relaxed">
+              <div className="text-xs font-semibold text-[#171717] dark:text-white">No Active Discrepancies</div>
+              <p className="text-xs text-[#737373] dark:text-zinc-400 leading-relaxed">
                 Attendance records, payment trails, and disputes show no unresolved conflicts. Open
-                Agnes anytime for neutral guidance and structured record summaries.
+                Agnes anytime for structured record summaries.
               </p>
             </div>
           </div>
@@ -833,20 +834,20 @@ export function AgnesContextualPanel({
             {alerts.map((alert) => (
               <div
                 key={alert.id}
-                className="p-3.5 rounded-xl bg-white/85 dark:bg-black/35 border border-zinc-200 dark:border-white/[0.09] hover:border-zinc-300 dark:hover:border-white/20 transition-colors space-y-2"
+                className="p-3.5 rounded-lg bg-[#FAFAF9] dark:bg-[#0D0E14]/85 border border-[#E7E5E4] dark:border-white/[0.08] hover:border-[#D6D3D1] dark:hover:border-red-500/35 transition-colors space-y-1.5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">{alert.category}</span>
+                  <span className="text-[11px] font-medium text-[#737373] dark:text-zinc-400">{alert.category}</span>
                   <StatusText status={alert.severity} theme={theme} />
                 </div>
-                <div className="text-xs font-semibold text-zinc-900 dark:text-white leading-snug">
+                <div className="text-xs font-semibold text-[#171717] dark:text-white leading-snug">
                   {alert.headline}
                 </div>
-                <p className="text-[11px] text-zinc-600 dark:text-zinc-300 leading-relaxed">{alert.recommendation}</p>
+                <p className="text-[11px] text-[#737373] dark:text-zinc-400 leading-relaxed">{alert.recommendation}</p>
                 <button
                   type="button"
                   onClick={() => onNavigateTab(alert.targetTab)}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#EA580C] dark:text-red-400 hover:text-[#C2410C] dark:hover:text-red-300 transition-colors cursor-pointer"
                 >
                   <span>{alert.actionLabel}</span>
                   <ArrowUpRight className="w-3 h-3" />
@@ -857,17 +858,17 @@ export function AgnesContextualPanel({
         )}
       </div>
 
-      <div className="pt-3 border-t border-zinc-200 dark:border-white/[0.1] flex items-center justify-between gap-3">
-        <span className="text-[11px] text-zinc-600 dark:text-zinc-300 flex items-center gap-1.5">
-          <ShieldAlert className="w-3.5 h-3.5 text-red-600 dark:text-red-400" />
+      <div className="pt-3 border-t border-[#E7E5E4] dark:border-white/[0.08] flex items-center justify-between gap-3">
+        <span className="text-[11px] text-[#737373] dark:text-zinc-400 flex items-center gap-1.5">
+          <ShieldAlert className="w-3.5 h-3.5 text-[#737373] dark:text-zinc-400" />
           <span>Humans decide wages, disputes &amp; eligibility</span>
         </span>
         <button
           type="button"
           onClick={onOpenAgnesDrawer}
-          className="px-3.5 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="px-3.5 py-2 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 dark:shadow-[0_6px_18px_rgba(220,38,38,0.28)] text-white text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Ask Agnes Guide
+          Open Agnes
         </button>
       </div>
     </DotMatrixSurface>

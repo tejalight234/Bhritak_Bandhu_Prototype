@@ -169,7 +169,7 @@ export function FeedbackDashboardPanel({
           <div className="min-w-0 space-y-1">
             <div
               className={`text-[11px] font-mono uppercase tracking-wider ${
-                isLight ? 'text-red-700' : 'text-red-400'
+                isLight ? 'text-[#EA580C]' : 'text-red-400'
               }`}
             >
               Rating-Driven Mood
@@ -251,7 +251,7 @@ export function FeedbackDashboardPanel({
         {/* Feedback Submission Form */}
         <form onSubmit={handleSubmit} className={`lg:col-span-5 rounded-2xl p-5 space-y-4 ${cardClass}`}>
           <div className="flex items-center gap-2">
-            <MessageSquareHeart className={`w-4 h-4 ${isLight ? 'text-red-700' : 'text-red-400'}`} />
+            <MessageSquareHeart className={`w-4 h-4 ${isLight ? 'text-[#EA580C]' : 'text-red-400'}`} />
             <h3 className={`font-display text-base font-bold ${headingText}`}>
               Submit Site &amp; Agnes Feedback
             </h3>
@@ -398,10 +398,8 @@ export function FeedbackDashboardPanel({
           <button
             type="submit"
             disabled={submitting || !validation.valid}
-            className={`w-full min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed ${
-              isLight
-                ? 'bg-red-700 hover:bg-red-800 text-white'
-                : 'bg-red-600 hover:bg-red-500 text-white'
+            className={`w-full min-h-[42px] px-4 py-2.5 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed text-white ${
+              isLight ? 'bg-[#EA580C] hover:bg-[#C2410C]' : 'bg-red-600 hover:bg-red-500'
             }`}
           >
             {submitting ? (

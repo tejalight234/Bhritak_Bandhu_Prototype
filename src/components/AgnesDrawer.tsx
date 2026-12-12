@@ -708,62 +708,61 @@ export function AgnesDrawer({
           }`}
         >
           <motion.div
-            initial={{ x: 48, opacity: 0.85 }}
+            initial={{ x: 32, opacity: 0.9 }}
             animate={{ x: 0, opacity: 1 }}
-            exit={{ x: 48, opacity: 0 }}
-            transition={{ duration: 0.28, ease: AGNES_EASE }}
-            className={`w-full max-w-xl h-full flex flex-col border-l ${
+            exit={{ x: 32, opacity: 0 }}
+            transition={{ duration: 0.2, ease: AGNES_EASE }}
+            className={`w-full max-w-xl h-full flex flex-col border-l shadow-xl ${
               isLight
-                ? 'bb-glass-light-elevated text-zinc-900 border-zinc-900/10'
-                : 'bb-glass-dark-elevated text-zinc-100 border-white/[0.12]'
+                ? 'bg-[#FAFAF9] text-[#171717] border-[#E7E5E4]'
+                : 'bg-[#08090F] text-zinc-100 border-white/[0.1]'
             }`}
           >
-            {/* Animated Mascot Assistant Header */}
+            {/* Assistant Header */}
             <div
-              className={`px-6 py-4 border-b flex items-center justify-between gap-4 relative overflow-hidden ${
-                isLight ? 'border-zinc-900/10' : 'border-white/10'
+              className={`px-6 py-4 border-b flex items-center justify-between gap-4 ${
+                isLight ? 'bg-white border-[#E7E5E4]' : 'bg-[#0D0E14] border-white/[0.08]'
               }`}
             >
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: isLight
-                    ? 'radial-gradient(60% 100% at 12% 0%, rgba(220, 38, 38, 0.08) 0%, rgba(255, 255, 255, 0) 100%)'
-                    : 'radial-gradient(60% 100% at 12% 0%, rgba(220, 38, 38, 0.22) 0%, rgba(12, 12, 18, 0) 100%)',
-                }}
-              />
-              <div className="relative flex items-center gap-3.5 min-w-0">
-                <div className="shrink-0">
+              <div className="flex items-center gap-3 min-w-0">
+                <div
+                  className={`w-8 h-8 rounded-lg border flex items-center justify-center overflow-hidden shrink-0 ${
+                    isLight
+                      ? 'bg-[#FFF7ED] border-[#FED7AA]'
+                      : 'bg-red-600/15 border-red-500/35'
+                  }`}
+                >
                   <AgnesMascot
                     state={activeMascotState}
-                    size="sm"
+                    size="xs"
                     theme={theme}
-                    interactive
+                    interactive={false}
                     ariaLabel={`Agnes status: ${stateMeta.label}`}
                   />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <h2
-                      className={`font-display text-base font-bold truncate ${
-                        isLight ? 'text-zinc-950' : 'text-white'
+                      className={`text-sm font-semibold truncate ${
+                        isLight ? 'text-[#171717]' : 'text-white'
                       }`}
                     >
-                      Agnes Worksite Guide
+                      Agnes Operations Assistant
                     </h2>
                     <span
-                      className="text-[11px] font-semibold shrink-0"
-                      style={{ color: stateMeta.accentHex }}
+                      className={`text-[11px] font-medium shrink-0 ${
+                        isLight ? 'text-[#737373]' : 'text-zinc-400'
+                      }`}
                     >
                       · {stateMeta.label}
                     </span>
                   </div>
                   <p
                     className={`text-xs truncate mt-0.5 ${
-                      isLight ? 'text-zinc-600' : 'text-zinc-400'
+                      isLight ? 'text-[#737373]' : 'text-zinc-400'
                     }`}
                   >
-                    {stateMeta.shortNote} · {role.charAt(0).toUpperCase() + role.slice(1)} View
+                    {stateMeta.shortNote} · {role.charAt(0).toUpperCase() + role.slice(1)} Scope
                   </p>
                 </div>
               </div>
@@ -771,23 +770,29 @@ export function AgnesDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close Agnes panel"
-                className={`relative min-w-[40px] min-h-[40px] rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
+                className={`min-w-[36px] min-h-[36px] rounded-lg flex items-center justify-center transition-colors cursor-pointer ${
                   isLight
-                    ? 'hover:bg-zinc-900/5 text-zinc-600 hover:text-zinc-950'
-                    : 'hover:bg-white/10 text-zinc-400 hover:text-white'
+                    ? 'hover:bg-[#F5F5F4] text-[#737373] hover:text-[#171717]'
+                    : 'hover:bg-white/[0.08] text-zinc-400 hover:text-white'
                 }`}
               >
-                <X className="w-5 h-5" />
+                <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Mode Tabs */}
             <div
-              className={`px-6 py-3 border-b flex items-center justify-between gap-2 ${
-                isLight ? 'border-zinc-900/10 bg-[#FAF9F6]' : 'border-white/10 bg-[#0B0C12]'
+              className={`px-6 py-2.5 border-b flex items-center justify-between gap-2 ${
+                isLight ? 'border-[#E7E5E4] bg-[#FAFAF9]' : 'border-white/[0.08] bg-[#08090F]'
               }`}
             >
-              <div className="flex items-center gap-2 overflow-x-auto">
+              <div
+                className={`inline-flex items-center p-0.5 rounded-lg border overflow-x-auto ${
+                  isLight
+                    ? 'bg-[#F5F5F4] border-[#E7E5E4]'
+                    : 'bg-white/[0.04] border-white/[0.1]'
+                }`}
+              >
                 {(
                   [
                     { id: 'assist' as const, label: 'Assistant' },
@@ -799,14 +804,14 @@ export function AgnesDrawer({
                     key={item.id}
                     type="button"
                     onClick={() => setTab(item.id)}
-                    className={`px-3.5 py-2 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                       tab === item.id
                         ? isLight
-                          ? 'bg-red-700 text-white'
-                          : 'bg-red-600 text-white'
+                          ? 'bg-white text-[#EA580C] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                          : 'bg-red-600/20 text-white border border-red-500/40'
                         : isLight
-                          ? 'bg-white text-zinc-600 hover:text-zinc-950 border border-zinc-900/10'
-                          : 'bg-white/[0.05] text-zinc-300 hover:text-white hover:bg-white/[0.09]'
+                          ? 'text-[#737373] hover:text-[#171717]'
+                          : 'text-zinc-400 hover:text-zinc-100'
                     }`}
                   >
                     {item.label}
@@ -821,14 +826,14 @@ export function AgnesDrawer({
                     onClick={() => setShowHistoryPanel((v) => !v)}
                     aria-label="Toggle Agnes conversation history"
                     aria-expanded={showHistoryPanel}
-                    className={`px-2.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer border ${
                       showHistoryPanel
                         ? isLight
-                          ? 'bg-zinc-900 text-white'
-                          : 'bg-white/15 text-white'
+                          ? 'bg-[#EA580C] border-[#EA580C] text-white'
+                          : 'bg-red-600/25 border-red-500/40 text-white'
                         : isLight
-                          ? 'bg-white text-zinc-700 hover:text-zinc-950 border border-zinc-900/12'
-                          : 'bg-white/[0.05] text-zinc-300 hover:text-white hover:bg-white/10'
+                          ? 'bg-white text-[#737373] hover:text-[#171717] border-[#E7E5E4]'
+                          : 'bg-white/[0.04] text-zinc-300 hover:text-white border-white/[0.1]'
                     }`}
                   >
                     <History className="w-3.5 h-3.5" />
@@ -840,10 +845,10 @@ export function AgnesDrawer({
                     type="button"
                     onClick={handleStartNewChat}
                     aria-label="Start new Agnes conversation"
-                    className={`px-2.5 py-2 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer border ${
                       isLight
-                        ? 'bg-white text-zinc-700 hover:text-zinc-950 border border-zinc-900/12'
-                        : 'bg-white/[0.05] text-zinc-300 hover:text-white hover:bg-white/10'
+                        ? 'bg-white text-[#737373] hover:text-[#171717] border-[#E7E5E4]'
+                        : 'bg-white/[0.04] text-zinc-300 hover:text-white border-white/[0.1]'
                     }`}
                   >
                     <MessageSquarePlus className="w-3.5 h-3.5" />
@@ -858,27 +863,27 @@ export function AgnesDrawer({
               <div
                 className={`px-6 py-3 border-b max-h-60 overflow-y-auto space-y-2 ${
                   isLight
-                    ? 'border-zinc-900/10 bg-[#F4F2EC]'
-                    : 'border-white/10 bg-[#090A10]'
+                    ? 'border-[#E7E5E4] bg-[#F5F5F4]/70'
+                    : 'border-white/[0.08] bg-[#07070B]'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <span
-                    className={`text-[11px] font-semibold uppercase tracking-wider ${
-                      isLight ? 'text-zinc-600' : 'text-zinc-400'
+                    className={`text-[11px] font-medium ${
+                      isLight ? 'text-[#737373]' : 'text-zinc-400'
                     }`}
                   >
                     Saved Conversations
                   </span>
                   {loadingConversations && (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-red-500" />
+                    <Loader2 className={`w-3.5 h-3.5 animate-spin ${isLight ? 'text-[#EA580C]' : 'text-red-400'}`} />
                   )}
                 </div>
 
                 {conversations.length === 0 && !loadingConversations ? (
                   <p
                     className={`text-xs py-2 ${
-                      isLight ? 'text-zinc-600' : 'text-zinc-400'
+                      isLight ? 'text-[#737373]' : 'text-zinc-400'
                     }`}
                   >
                     No saved conversations yet. Send a message to start your persistent thread.
@@ -902,11 +907,11 @@ export function AgnesDrawer({
                           className={`group flex items-start justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors cursor-pointer border ${
                             isActive
                               ? isLight
-                                ? 'bg-white border-red-600/50 text-zinc-950'
-                                : 'bg-red-600/15 border-red-500/50 text-white'
+                                ? 'bg-[#FFF7ED] border-[#FED7AA] text-[#171717]'
+                                : 'bg-red-600/18 border-red-500/40 text-white'
                               : isLight
-                                ? 'bg-white/70 border-zinc-900/8 hover:bg-white text-zinc-800'
-                                : 'bg-white/[0.03] border-white/[0.06] hover:bg-white/[0.07] text-zinc-200'
+                                ? 'bg-white border-[#E7E5E4] hover:border-[#D6D3D1] text-[#171717]'
+                                : 'bg-[#0D0E14] border-white/[0.08] hover:border-white/[0.16] text-zinc-200'
                           }`}
                         >
                           <div className="min-w-0 flex-1">
@@ -1103,8 +1108,8 @@ export function AgnesDrawer({
                   disabled={modLoading}
                   className={`w-full py-2.5 px-4 rounded-lg disabled:opacity-50 text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     isLight
-                      ? 'bg-red-700 hover:bg-red-800 text-white'
-                      : 'bg-red-600 hover:bg-red-500 text-white'
+                      ? 'bg-[#EA580C] hover:bg-[#C2410C] text-white'
+                      : 'bg-red-600 hover:bg-red-500 text-white shadow-[0_8px_22px_rgba(220,38,38,0.28)]'
                   }`}
                 >
                   {modLoading ? (
@@ -1209,7 +1214,7 @@ export function AgnesDrawer({
                       isLight ? 'text-zinc-950' : 'text-white'
                     }`}
                   >
-                    <Eye className={`w-4 h-4 ${isLight ? 'text-red-700' : 'text-red-400'}`} />
+                    <Eye className={`w-4 h-4 ${isLight ? 'text-[#EA580C]' : 'text-red-400'}`} />
                     <span>Agnes Vision Inspection</span>
                   </h3>
                   <p
@@ -1238,10 +1243,10 @@ export function AgnesDrawer({
                       className={`px-3 py-2.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                         visionType === 'work_proof'
                           ? isLight
-                            ? 'bg-red-50 border-red-700 text-red-800 font-semibold'
+                            ? 'bg-[#FFF7ED] border-[#EA580C] text-[#9A3412] font-semibold'
                             : 'bg-red-600/15 border-red-500 text-red-300 font-semibold'
                           : isLight
-                            ? 'bg-white border-zinc-900/12 text-zinc-600 hover:text-zinc-950'
+                            ? 'bg-white border-[#E7E5E4] text-zinc-600 hover:text-zinc-950'
                             : 'bg-white/[0.04] border-white/10 text-zinc-400 hover:text-white'
                       }`}
                     >
@@ -1253,10 +1258,10 @@ export function AgnesDrawer({
                       className={`px-3 py-2.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
                         visionType === 'identity_document_assist'
                           ? isLight
-                            ? 'bg-red-50 border-red-700 text-red-800 font-semibold'
+                            ? 'bg-[#FFF7ED] border-[#EA580C] text-[#9A3412] font-semibold'
                             : 'bg-red-600/15 border-red-500 text-red-300 font-semibold'
                           : isLight
-                            ? 'bg-white border-zinc-900/12 text-zinc-600 hover:text-zinc-950'
+                            ? 'bg-white border-[#E7E5E4] text-zinc-600 hover:text-zinc-950'
                             : 'bg-white/[0.04] border-white/10 text-zinc-400 hover:text-white'
                       }`}
                     >
@@ -1290,7 +1295,7 @@ export function AgnesDrawer({
                 <label
                   className={`block border border-dashed rounded-xl p-6 text-center cursor-pointer transition-colors ${
                     isLight
-                      ? 'border-zinc-900/20 hover:border-red-700 bg-[#FAF9F6]'
+                      ? 'border-[#D6D3D1] hover:border-[#EA580C] bg-[#FAFAF9]'
                       : 'border-white/20 hover:border-red-500 bg-white/[0.03]'
                   }`}
                 >
@@ -1326,8 +1331,8 @@ export function AgnesDrawer({
                   disabled={visionLoading || !visionFile}
                   className={`w-full py-2.5 px-4 rounded-lg disabled:opacity-50 text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     isLight
-                      ? 'bg-red-700 hover:bg-red-800 text-white'
-                      : 'bg-red-600 hover:bg-red-500 text-white'
+                      ? 'bg-[#EA580C] hover:bg-[#C2410C] text-white'
+                      : 'bg-red-600 hover:bg-red-500 text-white shadow-[0_8px_22px_rgba(220,38,38,0.28)]'
                   }`}
                 >
                   {visionLoading ? (

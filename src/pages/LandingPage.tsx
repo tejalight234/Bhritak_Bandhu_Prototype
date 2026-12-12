@@ -1,75 +1,88 @@
-import React, { Suspense, lazy, useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useReducedMotion } from 'motion/react';
 import {
   ArrowRight,
+  KeyRound,
   Loader2,
   Menu,
-  RotateCcw,
   ShieldCheck,
   Smartphone,
+  Sparkles,
   X,
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 import { ThemeToggle } from '../components/ThemeToggle';
+import { OpeningIntro } from '../components/OpeningIntro';
 import { PhoneOtpModal } from '../components/PhoneOtpModal';
-import { AgnesMascot, type AgnesState } from '../components/agnes';
-import { ScrollProgressBar } from '../components/ui/MotionPrimitives';
+import { GlassAmbientBackdrop, ScrollProgressBar } from '../components/ui/MotionPrimitives';
 import { DotMatrixHero } from '../components/landing/DotMatrixHero';
-import type { EcosystemRoleId } from '../components/landing/Ecosystem3DSculpture';
+import {
+  Ecosystem3DSculpture,
+  type EcosystemRoleId,
+} from '../components/landing/Ecosystem3DSculpture';
 import { RoleExplorerSection } from '../components/landing/RoleExplorerSection';
 import { CapabilitiesAndAttendanceSim } from '../components/landing/CapabilitiesAndAttendanceSim';
 import { CashPaymentSimulation } from '../components/landing/CashPaymentSimulation';
-import { OperationsDashboardSim } from '../components/landing/OperationsDashboardSim';
-import { HomeAgnesGuideDrawer } from '../components/landing/HomeAgnesGuideDrawer';
 import { MeetAgnesSection } from '../components/landing/MeetAgnesSection';
+import { OperationsDashboardSim } from '../components/landing/OperationsDashboardSim';
 import {
   AgnesContextualGuide,
   type AgnesContextualTopic,
 } from '../components/landing/AgnesContextualGuide';
+import { HomeAgnesGuideDrawer } from '../components/landing/HomeAgnesGuideDrawer';
+import type { AgnesState } from '../components/agnes';
 
-// Lazy-load Three.js interactive 3D stages so initial paint stays crisp and Three.js splits cleanly
-const Ecosystem3DSculpture = lazy(() =>
-  import('../components/landing/Ecosystem3DSculpture').then((m) => ({
-    default: m.Ecosystem3DSculpture,
-  })),
-);
-
-interface LandingPageProps {
-  onReplayIntro: () => void;
-}
+const INTRO_SEEN_KEY = 'bb_intro_seen_v1';
 
 const NAV_LINKS = [
-  { href: '#ecosystem', label: 'Platform' },
-  { href: '#capabilities', label: 'Features' },
-  { href: '#cash-experience', label: 'How It Works' },
+  { href: '#ecosystem', label: 'Ecosystem' },
+  { href: '#roles', label: 'Roles' },
+  { href: '#capabilities', label: 'Capabilities' },
+  { href: '#cash-experience', label: 'Cash Flow' },
   { href: '#meet-agnes', label: 'Meet Agnes' },
+  { href: '#live-simulation', label: 'Operations' },
+  { href: '#impact', label: 'Security' },
 ] as const;
 
-function StageLoadingFallback({ label }: { label: string }) {
-  return (
-    <div className="w-full h-[360px] sm:h-[420px] rounded-2xl border border-indigo-200/70 dark:border-white/[0.08] bg-white/85 dark:bg-[#0A0B11] flex flex-col items-center justify-center gap-3 text-slate-600 dark:text-zinc-400">
-      <Loader2 className="w-6 h-6 animate-spin text-violet-600 dark:text-red-500" />
-      <span className="font-mono text-xs uppercase tracking-wider">{label}</span>
-    </div>
-  );
-}
-
-export function LandingPage({ onReplayIntro }: LandingPageProps) {
+export function LandingPage() {
   const { signInWithGoogle, authError, clearAuthError, configStatus } = useAuth();
   const { theme } = useTheme();
   const prefersReduced = Boolean(useReducedMotion());
 
+  const [showIntro, setShowIntro] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      return window.sessionStorage.getItem(INTRO_SEEN_KEY) !== '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const [activeRole, setActiveRole] = useState<EcosystemRoleId>('worker');
+  const [agnesMood, setAgnesMood] = useState<AgnesState>('idle');
   const [signingIn, setSigningIn] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [phoneModalOpen, setPhoneModalOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeRole, setActiveRole] = useState<EcosystemRoleId>('worker');
-  const [agnesMood, setAgnesMood] = useState<AgnesState>('greeting');
   const [agnesDrawerOpen, setAgnesDrawerOpen] = useState(false);
   const [agnesInitialTopic, setAgnesInitialTopic] = useState<string | null>(null);
-  const [agnesContextTopic, setAgnesContextTopic] = useState<AgnesContextualTopic | null>(null);
+  const [activeContextualTopic, setActiveContextualTopic] =
+    useState<AgnesContextualTopic | null>(null);
+
+  const handleIntroComplete = useCallback(() => {
+    setShowIntro(false);
+    try {
+      window.sessionStorage.setItem(INTRO_SEEN_KEY, '1');
+    } catch {
+      // Ignore storage access issues in restricted contexts
+    }
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    setShowIntro(true);
+  }, []);
 
   const handleGoogleSignIn = async () => {
     setSigningIn(true);
@@ -91,18 +104,6 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
     [prefersReduced],
   );
 
-  const handleOpenAgnesTour = useCallback((topic?: string) => {
-    setAgnesContextTopic(null);
-    setAgnesInitialTopic(topic ?? null);
-    setAgnesDrawerOpen(true);
-  }, []);
-
-  const handleOpenAgnesFromContext = useCallback((topic?: AgnesContextualTopic) => {
-    setAgnesContextTopic(topic ?? null);
-    setAgnesInitialTopic(topic?.drawerStopId ?? null);
-    setAgnesDrawerOpen(true);
-  }, []);
-
   const handleExploreRoleFromEcosystem = useCallback(
     (role: EcosystemRoleId) => {
       setActiveRole(role);
@@ -111,7 +112,21 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
     [scrollToSection],
   );
 
-  // Close auth modal on Escape
+  const handleOpenAgnesTour = useCallback((topic?: string) => {
+    setActiveContextualTopic(null);
+    setAgnesInitialTopic(topic ?? null);
+    setAgnesDrawerOpen(true);
+  }, []);
+
+  const handleOpenContextualAssistant = useCallback((topic?: AgnesContextualTopic) => {
+    setActiveContextualTopic(topic ?? null);
+    setAgnesInitialTopic(topic?.drawerStopId ?? null);
+    if (topic?.mood) {
+      setAgnesMood(topic.mood);
+    }
+    setAgnesDrawerOpen(true);
+  }, []);
+
   useEffect(() => {
     if (!authModalOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -122,22 +137,35 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
   }, [authModalOpen]);
 
   return (
-    <div className="relative min-h-screen bg-[#FAF9FF] dark:bg-[#06060A] text-slate-900 dark:text-zinc-100 overflow-x-clip transition-colors duration-200">
+    <div className="relative min-h-screen bb-light-aurora-canvas bg-[#FAFAF9] dark:bg-[#07070B] text-[#171717] dark:text-zinc-100 overflow-x-clip transition-colors duration-200">
+      {showIntro && <OpeningIntro onComplete={handleIntroComplete} />}
+
+      <GlassAmbientBackdrop theme={theme} />
       <ScrollProgressBar tone={theme} />
 
-      {/* STICKY 3-ZONE TOP NAVIGATION */}
-      <header className="sticky top-0 z-30 border-b border-indigo-200/60 dark:border-white/[0.08] bg-white/82 dark:bg-[#06060A]/90 backdrop-blur-xl shadow-[0_8px_30px_-20px_rgba(79,70,229,0.22)] dark:shadow-none transition-colors duration-200">
+      {/* STICKY GLASS HEADER WITH LIGHT/DARK THEME TOGGLE */}
+      <header className="sticky top-0 z-30 border-b border-[#E7E5E4] dark:border-white/[0.08] bg-[#FAFAF9]/90 dark:bg-[#07070B]/88 backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
           <a
             href="#hero"
-            className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-950 dark:text-white whitespace-nowrap shrink-0"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('hero');
+            }}
+            className="inline-flex items-center gap-2.5 text-[15px] font-display font-extrabold tracking-[-0.02em] text-[#171717] dark:text-white whitespace-nowrap shrink-0"
           >
-            Brithak <span className="bb-crimson-text-gradient">Bandhu</span>
+            <span
+              aria-hidden="true"
+              className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#EA580C] to-[#F97316] dark:from-red-600 dark:to-red-700 text-white inline-flex items-center justify-center text-xs font-extrabold shadow-[0_6px_16px_-4px_rgba(234,88,12,0.45)] dark:shadow-[0_6px_16px_-4px_rgba(220,38,38,0.45)]"
+            >
+              BB
+            </span>
+            <span>Brithak Bandhu</span>
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-zinc-300"
+            className="hidden lg:flex items-center gap-6 text-[13px] font-medium text-[#737373] dark:text-zinc-400"
           >
             {NAV_LINKS.map((link) => (
               <a
@@ -147,23 +175,23 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
                   e.preventDefault();
                   scrollToSection(link.href);
                 }}
-                className="hover:text-indigo-700 dark:hover:text-white transition-colors whitespace-nowrap"
+                className="hover:text-[#EA580C] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <ThemeToggle />
-            <div className="hidden sm:flex items-center gap-2.5">
+            <div className="hidden sm:flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => {
                   clearAuthError();
                   setAuthModalOpen(true);
                 }}
-                className="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 dark:text-zinc-200 hover:text-indigo-950 dark:hover:text-white hover:bg-indigo-50/90 dark:hover:bg-white/[0.06] transition-colors cursor-pointer whitespace-nowrap"
+                className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#737373] dark:text-zinc-300 hover:text-[#171717] dark:hover:text-white hover:bg-[#FFF7ED] dark:hover:bg-white/[0.06] transition-colors cursor-pointer whitespace-nowrap"
               >
                 Login
               </button>
@@ -173,7 +201,7 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
                   clearAuthError();
                   setAuthModalOpen(true);
                 }}
-                className="px-4 py-2 rounded-lg bb-vibrant-cta text-white text-xs sm:text-sm font-semibold cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 rounded-xl bb-vibrant-cta text-white text-xs font-semibold transition-all cursor-pointer whitespace-nowrap"
               >
                 Get Started
               </button>
@@ -184,16 +212,16 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
-              className="md:hidden p-2 rounded-lg text-slate-600 dark:text-zinc-300 hover:text-indigo-950 dark:hover:text-white hover:bg-indigo-50 dark:hover:bg-white/[0.07] transition-colors cursor-pointer"
+              className="lg:hidden p-2 rounded-lg text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#F5F5F4] dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu Drawer */}
+        {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-indigo-200/60 dark:border-white/[0.08] bg-white/95 dark:bg-[#0B0C13] backdrop-blur-xl px-5 py-4 space-y-3">
+          <div className="lg:hidden border-t border-[#E7E5E4] dark:border-white/[0.08] bg-white/95 dark:bg-[#0D0E14]/95 backdrop-blur-xl px-5 py-4 space-y-3">
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
                 <a
@@ -203,13 +231,13 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
                     e.preventDefault();
                     scrollToSection(link.href);
                   }}
-                  className="px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-zinc-200 hover:bg-indigo-50/80 dark:hover:bg-white/[0.06]"
+                  className="px-3 py-2 rounded-lg text-sm font-medium text-[#171717] dark:text-zinc-200 hover:bg-[#FFF7ED] dark:hover:bg-white/[0.06]"
                 >
                   {link.label}
                 </a>
               ))}
             </div>
-            <div className="pt-3 border-t border-indigo-200/60 dark:border-white/[0.08] grid grid-cols-2 gap-2.5">
+            <div className="pt-3 border-t border-[#E7E5E4] dark:border-white/[0.08] grid grid-cols-2 gap-2.5">
               <button
                 type="button"
                 onClick={() => {
@@ -217,7 +245,7 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
                   clearAuthError();
                   setAuthModalOpen(true);
                 }}
-                className="py-2.5 rounded-xl border border-indigo-200 dark:border-white/15 bg-indigo-50/70 dark:bg-white/[0.04] text-xs font-semibold text-slate-900 dark:text-white cursor-pointer"
+                className="py-2.5 rounded-xl border border-[#E7E5E4] dark:border-white/[0.12] bg-[#FAFAF9] dark:bg-white/[0.04] text-xs font-semibold text-[#171717] dark:text-white cursor-pointer"
               >
                 Login
               </button>
@@ -237,58 +265,45 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
         )}
       </header>
 
+      {/* FULL ORIGINAL GRAPHICAL LANDING PAGE */}
       <main className="relative z-10">
-        {/* SECTION 01 — CINEMATIC DOT-MATRIX FEATURE REVEAL */}
-        <div data-agnes-topic="dot-matrix-hero">
-          <DotMatrixHero
-            onGetStarted={() => {
-              clearAuthError();
-              setAuthModalOpen(true);
-            }}
-            onPhoneOtp={() => {
-              clearAuthError();
-              setPhoneModalOpen(true);
-            }}
-            onJumpToSection={scrollToSection}
-            onOpenAgnesTour={handleOpenAgnesTour}
-            onReplayIntro={onReplayIntro}
-            signingIn={signingIn}
-          />
-        </div>
+        {/* SECTION 01 — INTERACTIVE DOT-MATRIX HERO */}
+        <DotMatrixHero
+          onGetStarted={() => {
+            clearAuthError();
+            setAuthModalOpen(true);
+          }}
+          onPhoneOtp={() => {
+            clearAuthError();
+            setPhoneModalOpen(true);
+          }}
+          onJumpToSection={scrollToSection}
+          onOpenAgnesTour={handleOpenAgnesTour}
+          onReplayIntro={handleReplayIntro}
+          signingIn={signingIn}
+        />
 
-        {/* SECTION 02 — THE ECOSYSTEM (THREE-PLANET VISUALISATION) */}
-        <Suspense
-          fallback={
-            <section id="ecosystem" className="py-20 sm:py-28 max-w-7xl mx-auto px-5 sm:px-8">
-              <StageLoadingFallback label="Initializing Connected Ecosystem..." />
-            </section>
-          }
-        >
-          <Ecosystem3DSculpture onExploreRole={handleExploreRoleFromEcosystem} />
-        </Suspense>
+        {/* SECTION 02 — VERIFICATION LEDGER CORE 3D PLANETARY VISUALISATION + ASTEROID BELT */}
+        <Ecosystem3DSculpture onExploreRole={handleExploreRoleFromEcosystem} />
 
-        {/* SECTION 03 — EXPLORE THE ROLES (SIMULATION A) */}
-        <div data-agnes-topic="roles-explorer">
-          <RoleExplorerSection
-            activeRole={activeRole}
-            onChangeRole={setActiveRole}
-            onSignIn={() => {
-              clearAuthError();
-              setAuthModalOpen(true);
-            }}
-            onJumpToSection={scrollToSection}
-          />
-        </div>
+        {/* SECTION 03 — ROLE EXPLORER + ARCHITECTURAL SCHEMATICS */}
+        <RoleExplorerSection
+          activeRole={activeRole}
+          onChangeRole={setActiveRole}
+          onSignIn={() => {
+            clearAuthError();
+            setAuthModalOpen(true);
+          }}
+          onJumpToSection={scrollToSection}
+        />
 
-        {/* SECTION 04 — PLATFORM CAPABILITIES + ATTENDANCE JOURNEY (SIMULATION B) */}
-        <div data-agnes-topic="attendance">
-          <CapabilitiesAndAttendanceSim />
-        </div>
+        {/* SECTION 04 — PLATFORM CAPABILITIES & INTERACTIVE ATTENDANCE JOURNEY */}
+        <CapabilitiesAndAttendanceSim />
 
-        {/* SECTION 05 — CASH PAYMENT EXPERIENCE (SIMULATION C) */}
+        {/* SECTION 05 — CASH PAYMENT EXPERIENCE & 2-HOUR REVERSAL WINDOW */}
         <CashPaymentSimulation />
 
-        {/* SECTION 06 — MEET AGNES (ISOLATED STUDIO REDESIGN) */}
+        {/* SECTION 06 — MEET AGNES 3D INTERACTIVE SHOWCASE */}
         <MeetAgnesSection
           mood={agnesMood}
           onChangeMood={setAgnesMood}
@@ -300,71 +315,76 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
           }}
         />
 
-        {/* SECTION 07 (LIVE OPERATIONS SIMULATION) & SECTION 08 (PLATFORM IMPACT & SECURITY) */}
-        <div data-agnes-topic="operations-sim">
-          <OperationsDashboardSim />
-        </div>
+        {/* SECTIONS 07 & 08 — LIVE OPERATIONS DASHBOARD SIM & VERIFIED SECURITY */}
+        <OperationsDashboardSim />
 
-        {/* SECTION 09 — FINAL EXPERIENCE */}
+        {/* SECTION 09 — FINAL CONVERSION CTA */}
         <section
-          id="final-cta"
+          id="get-started"
           aria-labelledby="final-cta-heading"
-          className="relative py-24 sm:py-32 border-t border-indigo-200/60 dark:border-white/[0.08] bg-[radial-gradient(56%_70%_at_22%_100%,rgba(6,182,212,0.18),transparent_65%),radial-gradient(54%_70%_at_78%_100%,rgba(168,85,247,0.18),transparent_65%),radial-gradient(48%_60%_at_50%_0%,rgba(251,146,60,0.12),rgba(250,249,255,1)_75%)] dark:bg-[radial-gradient(60%_70%_at_50%_100%,rgba(220,38,38,0.18),rgba(6,6,10,1)_72%)] transition-colors duration-200"
+          className="relative py-20 sm:py-28 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-[radial-gradient(56%_50%_at_50%_0%,rgba(234,88,12,0.11),transparent_68%),linear-gradient(180deg,#FFF7ED_0%,#FAFAF9_100%)] dark:bg-none dark:bg-[#06060A]"
         >
-          <div className="max-w-5xl mx-auto px-5 sm:px-8 text-center space-y-8">
-            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-700 dark:text-red-400 font-semibold">
-              <span>09 · READY TO ENTER THE WORKSPACE</span>
-            </div>
+          <div className="max-w-5xl mx-auto px-5 sm:px-8">
+            <div className="relative rounded-3xl border border-[#FED7AA] dark:border-white/[0.12] bg-white/95 dark:bg-[#0D0E15] p-8 sm:p-12 overflow-hidden shadow-[0_26px_64px_-28px_rgba(234,88,12,0.22)] dark:shadow-[0_26px_64px_-28px_rgba(220,38,38,0.24)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#F97316]/15 dark:bg-red-600/15 blur-3xl"
+              />
+              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                <div className="space-y-3 max-w-xl">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EA580C] dark:text-red-400 font-semibold inline-flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>LIVE AUTHENTICATED WORKSPACES</span>
+                  </span>
+                  <h2
+                    id="final-cta-heading"
+                    className="font-display text-2xl sm:text-4xl font-extrabold tracking-[-0.03em] leading-[1.08] text-[#171717] dark:text-white"
+                  >
+                    Deploy verified attendance and transparent site wages today.
+                  </h2>
+                  <p className="text-sm sm:text-base text-[#737373] dark:text-zinc-400 leading-relaxed">
+                    Sign in with Google or Twilio SMS OTP to launch your Builder, Contractor, or
+                    Worker workspace with live Attendance OTPs, Razorpay &amp; cash ledgers, and
+                    Agnes AI.
+                  </p>
+                </div>
 
-            <h2
-              id="final-cta-heading"
-              className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.035em] leading-[1.02] text-slate-950 dark:text-white"
-            >
-              BUILDING CONNECTIONS.
-              <br />
-              <span className="bb-crimson-text-gradient">EMPOWERING WORKFORCES.</span>
-            </h2>
-
-            <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-300 max-w-2xl mx-auto leading-relaxed">
-              Sign in once to open your role-scoped Builder, Contractor, or Worker workspace —
-              complete with verified SMS attendance, payer-controlled cash handovers, Razorpay
-              ledgers, and live Agnes AI.
-            </p>
-
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  clearAuthError();
-                  setAuthModalOpen(true);
-                }}
-                className="w-full sm:w-auto min-h-[52px] px-7 py-3.5 rounded-xl bb-vibrant-cta text-white text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2.5 cursor-pointer"
-              >
-                <span>EXPLORE BRITHAK BANDHU</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  clearAuthError();
-                  setPhoneModalOpen(true);
-                }}
-                className="w-full sm:w-auto min-h-[52px] px-6 py-3.5 rounded-xl bg-white/90 dark:bg-white/[0.05] hover:bg-indigo-50/90 dark:hover:bg-white/[0.1] border border-indigo-200/80 dark:border-white/15 text-slate-900 dark:text-zinc-100 text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-[0_8px_24px_-12px_rgba(79,70,229,0.2)] dark:shadow-none transition-colors cursor-pointer"
-              >
-                <Smartphone className="w-4 h-4 text-violet-600 dark:text-red-400" />
-                <span>Sign in with Phone OTP</span>
-              </button>
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearAuthError();
+                      setAuthModalOpen(true);
+                    }}
+                    className="px-6 py-3.5 rounded-xl bb-vibrant-cta text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <span>Get Started Free</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      clearAuthError();
+                      setPhoneModalOpen(true);
+                    }}
+                    className="px-6 py-3.5 rounded-xl bg-[#FFF7ED] hover:bg-[#FFEDD5] dark:bg-white/[0.04] dark:hover:bg-white/[0.08] border border-[#FED7AA] dark:border-white/[0.14] text-[#9A3412] dark:text-zinc-100 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <KeyRound className="w-4 h-4 text-[#EA580C] dark:text-red-400" />
+                    <span>Sign in with Phone OTP</span>
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
-      {/* QUIET FOOTER */}
-      <footer className="relative z-10 border-t border-indigo-200/60 dark:border-white/[0.08] bg-gradient-to-r from-white via-[#FBF9FF] to-[#FFFDF9] dark:from-[#050508] dark:via-[#050508] dark:to-[#050508] py-10 transition-colors duration-200">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500 dark:text-zinc-500">
+      {/* FOOTER */}
+      <footer className="relative z-10 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-[#FAFAF9] dark:bg-[#07070B] py-10">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-xs text-[#737373] dark:text-zinc-400">
           <div className="space-y-1">
-            <div className="font-display text-sm font-bold text-slate-950 dark:text-white">
-              Brithak <span className="bb-crimson-text-gradient">Bandhu</span>
+            <div className="text-sm font-display font-bold text-[#171717] dark:text-white">
+              Brithak Bandhu
             </div>
             <p>Verified attendance, transparent site wages, and accountable construction teams.</p>
           </div>
@@ -378,45 +398,35 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
                   e.preventDefault();
                   scrollToSection(link.href);
                 }}
-                className="hover:text-indigo-700 dark:hover:text-zinc-200 transition-colors"
+                className="hover:text-[#EA580C] dark:hover:text-white transition-colors"
               >
                 {link.label}
               </a>
             ))}
-            <a
-              href="#impact"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('impact');
-              }}
-              className="hover:text-indigo-700 dark:hover:text-zinc-200 transition-colors"
-            >
-              Security
-            </a>
             <button
               type="button"
-              onClick={onReplayIntro}
-              className="inline-flex items-center gap-1.5 text-slate-600 dark:text-zinc-400 hover:text-indigo-700 dark:hover:text-white transition-colors cursor-pointer"
+              onClick={() => handleOpenAgnesTour('intro')}
+              className="hover:text-[#EA580C] dark:hover:text-white transition-colors cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Replay intro</span>
+              Agnes Guide
             </button>
           </div>
         </div>
       </footer>
 
-      {/* PROACTIVE CONTEXTUAL AGNES GUIDE (2.2s DWELL + FOCUS + MOBILE TAP) + GUIDED TOUR DRAWER */}
+      {/* PROACTIVE CONTEXTUAL AGNES FLOATING GUIDE */}
       <AgnesContextualGuide
         drawerOpen={agnesDrawerOpen}
-        modalOpen={authModalOpen || phoneModalOpen}
-        onOpenAssistant={handleOpenAgnesFromContext}
+        modalOpen={authModalOpen || phoneModalOpen || showIntro}
+        onOpenAssistant={handleOpenContextualAssistant}
         onMoodSignal={setAgnesMood}
       />
 
+      {/* GUIDED AGNES ASSISTANT DRAWER */}
       <HomeAgnesGuideDrawer
         open={agnesDrawerOpen}
         initialTopic={agnesInitialTopic}
-        contextualTopic={agnesContextTopic}
+        contextualTopic={activeContextualTopic}
         agnesConfigured={Boolean(configStatus?.agnesConfigured)}
         onClose={() => setAgnesDrawerOpen(false)}
         onJumpToSection={scrollToSection}
@@ -428,7 +438,7 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
         onMoodChange={setAgnesMood}
       />
 
-      {/* CLEAN AUTH ENTRY MODAL (GOOGLE + PHONE OTP) */}
+      {/* AUTH MODAL (GOOGLE + PHONE OTP) */}
       {authModalOpen &&
         typeof document !== 'undefined' &&
         createPortal(
@@ -439,123 +449,132 @@ export function LandingPage({ onReplayIntro }: LandingPageProps) {
             aria-labelledby="auth-modal-title"
           >
             <div
-              className="fixed inset-0 bg-indigo-950/35 dark:bg-black/75 backdrop-blur-xs"
+              className="fixed inset-0 bg-black/40 dark:bg-black/75 backdrop-blur-[2px]"
               onClick={() => setAuthModalOpen(false)}
               aria-hidden="true"
             />
-            <div className="relative z-10 w-full max-w-md rounded-2xl border border-indigo-200/80 dark:border-white/[0.12] bg-gradient-to-br from-white via-[#FBF9FF] to-[#FFF7FC] dark:from-[#0B0C13] dark:via-[#0B0C13] dark:to-[#0B0C13] p-6 sm:p-7 space-y-5 shadow-[0_28px_70px_-20px_rgba(79,70,229,0.32)] dark:shadow-2xl text-slate-900 dark:text-zinc-100">
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <AgnesMascot state="greeting" size="sm" theme={theme} />
-                  <div>
-                    <h3 id="auth-modal-title" className="font-display text-xl font-bold text-slate-950 dark:text-white">
-                      Enter Brithak Bandhu
+            <div className="relative z-10 w-full max-w-md rounded-2xl border border-[#E7E5E4] dark:border-white/[0.14] bg-white dark:bg-[#101119] overflow-hidden shadow-[0_20px_50px_-15px_rgba(234,88,12,0.22)] dark:shadow-[0_24px_64px_rgba(0,0,0,0.82)] text-[#171717] dark:text-zinc-100">
+              <div className="h-[3px] w-full bb-crimson-gradient" />
+              <div className="p-6 sm:p-7 space-y-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="space-y-1">
+                    <h3
+                      id="auth-modal-title"
+                      className="text-lg font-display font-bold tracking-tight text-[#171717] dark:text-white"
+                    >
+                      Sign in to Brithak Bandhu
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-zinc-400">
-                      Builder, Contractor &amp; Worker unified sign-in
+                    <p className="text-xs text-[#737373] dark:text-zinc-400">
+                      Unified workspace access for Builders, Contractors, and Workers.
                     </p>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setAuthModalOpen(false)}
-                  aria-label="Close sign in dialog"
-                  className="p-1.5 rounded-lg text-slate-500 dark:text-zinc-400 hover:text-indigo-950 dark:hover:text-white hover:bg-indigo-50 dark:hover:bg-white/[0.08] cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              {authError && (
-                <div
-                  role="alert"
-                  className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/70 border border-rose-300 dark:border-rose-500/40 text-xs text-rose-800 dark:text-rose-200 flex items-start justify-between gap-2"
-                >
-                  <span>{authError}</span>
                   <button
                     type="button"
-                    onClick={clearAuthError}
-                    className="underline text-rose-700 dark:text-rose-300 shrink-0 cursor-pointer"
+                    onClick={() => setAuthModalOpen(false)}
+                    aria-label="Close sign in dialog"
+                    className="p-1.5 rounded-lg text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#F5F5F4] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
                   >
-                    Dismiss
+                    <X className="w-4 h-4" />
                   </button>
                 </div>
-              )}
 
-              <div className="space-y-3">
-                <button
-                  type="button"
-                  onClick={handleGoogleSignIn}
-                  disabled={signingIn}
-                  className="w-full min-h-[48px] px-5 py-3 rounded-xl bb-vibrant-cta disabled:opacity-50 text-white text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                >
-                  {signingIn ? (
-                    <>
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Connecting Google...</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>Continue with Google</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAuthModalOpen(false);
-                    clearAuthError();
-                    setPhoneModalOpen(true);
-                  }}
-                  className="w-full min-h-[48px] px-5 py-3 rounded-xl bg-indigo-50/80 dark:bg-white/[0.05] hover:bg-indigo-100/80 dark:hover:bg-white/[0.1] border border-indigo-200/80 dark:border-white/15 text-slate-900 dark:text-zinc-100 text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
-                >
-                  <Smartphone className="w-4 h-4 text-violet-600 dark:text-red-400" />
-                  <span>Sign in with Phone OTP (SMS)</span>
-                </button>
-              </div>
-
-              <div className="pt-3 border-t border-indigo-100 dark:border-white/[0.08] space-y-2 text-xs text-slate-500 dark:text-zinc-400">
-                <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-medium">
-                  <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span>Role-isolated dashboards · Masked KYC · Live Agnes AI</span>
-                </div>
-                {configStatus && (
-                  <p className="font-mono text-[11px] text-zinc-500">
-                    Twilio:{' '}
-                    <span
-                      className={
-                        configStatus.twilioVerifyConfigured ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
-                      }
+                {authError && (
+                  <div
+                    role="alert"
+                    className="p-3 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900/60 text-xs text-[#B91C1C] dark:text-red-300 flex items-start justify-between gap-2"
+                  >
+                    <span>{authError}</span>
+                    <button
+                      type="button"
+                      onClick={clearAuthError}
+                      className="underline shrink-0 cursor-pointer"
                     >
-                      {configStatus.twilioVerifyConfigured ? 'Ready' : 'Setup'}
-                    </span>{' '}
-                    · Razorpay:{' '}
-                    <span
-                      className={
-                        configStatus.razorpayConfigured ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
-                      }
-                    >
-                      {configStatus.razorpayConfigured ? 'Ready' : 'Test/Setup'}
-                    </span>{' '}
-                    · Agnes AI:{' '}
-                    <span
-                      className={
-                        configStatus.agnesConfigured ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
-                      }
-                    >
-                      {configStatus.agnesConfigured ? 'Active' : 'Key Required'}
-                    </span>
-                  </p>
+                      Dismiss
+                    </button>
+                  </div>
                 )}
+
+                <div className="space-y-2.5">
+                  <button
+                    type="button"
+                    onClick={handleGoogleSignIn}
+                    disabled={signingIn}
+                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 dark:shadow-[0_10px_24px_rgba(220,38,38,0.28)] disabled:opacity-50 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    {signingIn ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" />
+                        <span>Connecting Google...</span>
+                      </>
+                    ) : (
+                      <>
+                        <span>Continue with Google</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuthModalOpen(false);
+                      clearAuthError();
+                      setPhoneModalOpen(true);
+                    }}
+                    className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-[#FAFAF9] dark:bg-white/[0.04] hover:bg-[#FFF7ED] dark:hover:bg-white/[0.08] border border-[#E7E5E4] hover:border-[#FED7AA] dark:border-white/[0.12] text-[#171717] dark:text-zinc-100 text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  >
+                    <Smartphone className="w-4 h-4 text-[#EA580C] dark:text-zinc-400" />
+                    <span>Sign in with Phone OTP (SMS)</span>
+                  </button>
+                </div>
+
+                <div className="pt-4 border-t border-[#E7E5E4] dark:border-white/[0.08] space-y-2 text-xs text-[#737373] dark:text-zinc-400">
+                  <div className="flex items-center gap-2 text-[#15803D] dark:text-emerald-400 font-medium">
+                    <ShieldCheck className="w-4 h-4 shrink-0" />
+                    <span>Role-isolated dashboards · Masked KYC · Live Agnes AI</span>
+                  </div>
+                  {configStatus && (
+                    <p className="font-mono text-[11px] text-[#737373] dark:text-zinc-500">
+                      Twilio:{' '}
+                      <span
+                        className={
+                          configStatus.twilioVerifyConfigured
+                            ? 'text-[#15803D] dark:text-emerald-400'
+                            : 'text-[#B45309] dark:text-amber-400'
+                        }
+                      >
+                        {configStatus.twilioVerifyConfigured ? 'Ready' : 'Setup'}
+                      </span>{' '}
+                      · Razorpay:{' '}
+                      <span
+                        className={
+                          configStatus.razorpayConfigured
+                            ? 'text-[#15803D] dark:text-emerald-400'
+                            : 'text-[#B45309] dark:text-amber-400'
+                        }
+                      >
+                        {configStatus.razorpayConfigured ? 'Ready' : 'Test/Setup'}
+                      </span>{' '}
+                      · Agnes AI:{' '}
+                      <span
+                        className={
+                          configStatus.agnesConfigured
+                            ? 'text-[#15803D] dark:text-emerald-400'
+                            : 'text-[#B45309] dark:text-amber-400'
+                        }
+                      >
+                        {configStatus.agnesConfigured ? 'Active' : 'Key Required'}
+                      </span>
+                    </p>
+                  )}
+                </div>
               </div>
             </div>
           </div>,
           document.body,
         )}
 
-      {/* EXISTING PHONE OTP MODAL (100% PRESERVED) */}
+      {/* EXISTING PHONE OTP MODAL */}
       <PhoneOtpModal open={phoneModalOpen} onClose={() => setPhoneModalOpen(false)} />
     </div>
   );

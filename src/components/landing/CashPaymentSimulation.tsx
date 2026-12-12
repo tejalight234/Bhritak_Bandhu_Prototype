@@ -219,44 +219,44 @@ export function CashPaymentSimulation() {
       id="cash-experience"
       data-agnes-topic="cash-payments"
       aria-labelledby="cash-experience-heading"
-      className="relative py-20 sm:py-28 border-t border-indigo-200/70 dark:border-white/[0.08] bg-[radial-gradient(60%_50%_at_86%_14%,rgba(236,72,153,0.10),transparent_62%),radial-gradient(58%_48%_at_14%_22%,rgba(6,182,212,0.12),transparent_62%),radial-gradient(52%_44%_at_50%_92%,rgba(251,146,60,0.10),transparent_62%),linear-gradient(180deg,#F7F7FF_0%,#FFFCFA_52%,#FAF9FF_100%)] dark:bg-none dark:bg-[#07080D]"
+      className="relative py-20 sm:py-28 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-[radial-gradient(60%_50%_at_86%_14%,rgba(234,88,12,0.09),transparent_62%),radial-gradient(58%_48%_at_14%_22%,rgba(249,115,22,0.10),transparent_62%),radial-gradient(52%_44%_at_50%_92%,rgba(251,146,60,0.09),transparent_62%),linear-gradient(180deg,#FFF7ED_0%,#FFFFFF_52%,#FAFAF9_100%)] dark:bg-none dark:bg-[#07080D]"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Heading */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-8 space-y-3">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-fuchsia-600 dark:text-red-400 font-semibold">
+            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EA580C] dark:text-red-400 font-semibold">
               05 · CASH PAYMENT EXPERIENCE · INTERACTIVE SIMULATION C
             </span>
             <h2
               id="cash-experience-heading"
-              className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-slate-950 dark:text-white"
+              className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-[#171717] dark:text-white"
             >
               In-person 6-digit cash handover, explicit payer control, and a{' '}
               <span className="bb-crimson-text-gradient">2-hour decision window.</span>
             </h2>
           </div>
           <div className="lg:col-span-4 space-y-2">
-            <p className="text-sm text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <p className="text-sm text-[#737373] dark:text-zinc-400 leading-relaxed">
               Experience Brithak Bandhu&apos;s exact cash payment lifecycle side-by-side. Notice how
               verifying the worker&apos;s code proves physical handover — without prematurely
               confirming the financial transaction.
             </p>
-            <div className="font-mono text-[11px] font-semibold text-orange-600 dark:text-amber-300">
+            <div className="font-mono text-[11px] font-semibold text-[#EA580C] dark:text-amber-300">
               Interactive Simulation · Zero Real Database Writes
             </div>
           </div>
         </div>
 
         {/* Interactive Dual-Portal Simulation Stage */}
-        <div className="rounded-2xl border border-indigo-200/80 dark:border-white/[0.1] bg-white/90 dark:bg-[#0B0C13] shadow-[0_24px_60px_-28px_rgba(124,58,237,0.22)] dark:shadow-none backdrop-blur-sm overflow-hidden">
+        <div className="rounded-2xl border border-[#E7E5E4] dark:border-white/[0.1] bg-white/95 dark:bg-[#0B0C13] shadow-[0_24px_60px_-28px_rgba(234,88,12,0.18)] dark:shadow-none backdrop-blur-sm overflow-hidden">
           {/* Top Control Bar: Payer Role Selector + Lifecycle Progress + Reset */}
-          <div className="px-5 sm:px-7 py-4 border-b border-indigo-100 dark:border-white/[0.08] bg-gradient-to-r from-indigo-50/85 via-fuchsia-50/60 to-orange-50/65 dark:bg-none dark:bg-[#0E1018] flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="px-5 sm:px-7 py-4 border-b border-[#E7E5E4] dark:border-white/[0.08] bg-gradient-to-r from-[#FFF7ED] via-white to-[#FAFAF9] dark:bg-none dark:bg-[#0E1018] flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-slate-600 dark:text-zinc-400 font-semibold">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-[#737373] dark:text-zinc-400 font-semibold">
                 Payer Role:
               </span>
-              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-white/90 border border-indigo-200/80 dark:bg-[#08090F] dark:border-white/10">
+              <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-white border border-[#E7E5E4] dark:bg-[#08090F] dark:border-white/10">
                 {(
                   [
                     { id: 'builder' as const, label: 'Builder', icon: Building2 },
@@ -276,7 +276,7 @@ export function CashPaymentSimulation() {
                       className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer ${
                         active
                           ? 'bb-vibrant-cta text-white'
-                          : 'text-slate-600 hover:text-indigo-950 dark:text-zinc-400 dark:hover:text-white'
+                          : 'text-[#737373] hover:text-[#171717] dark:text-zinc-400 dark:hover:text-white'
                       }`}
                     >
                       <Icon className="w-3.5 h-3.5" />
@@ -285,7 +285,7 @@ export function CashPaymentSimulation() {
                   );
                 })}
               </div>
-              <span className="font-mono text-[11px] text-slate-500 dark:text-zinc-500">
+              <span className="font-mono text-[11px] text-[#737373] dark:text-zinc-500">
                 Both Builder &amp; Contractor can initiate &amp; confirm cash payouts
               </span>
             </div>
@@ -293,7 +293,7 @@ export function CashPaymentSimulation() {
             <button
               type="button"
               onClick={handleReset}
-              className="px-3 py-1.5 rounded-lg border border-indigo-200 dark:border-white/15 bg-white/90 hover:bg-indigo-50 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-xs font-semibold text-indigo-800 dark:text-zinc-200 inline-flex items-center gap-1.5 self-start md:self-auto cursor-pointer transition-colors"
+              className="px-3 py-1.5 rounded-lg border border-[#FED7AA] dark:border-white/15 bg-white hover:bg-[#FFF7ED] dark:bg-white/[0.04] dark:hover:bg-white/[0.08] text-xs font-semibold text-[#9A3412] dark:text-zinc-200 inline-flex items-center gap-1.5 self-start md:self-auto cursor-pointer transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Restart Cash Flow</span>
@@ -301,7 +301,7 @@ export function CashPaymentSimulation() {
           </div>
 
           {/* 5-Stage Lifecycle Stepper */}
-          <div className="px-5 sm:px-7 py-3.5 border-b border-indigo-100 dark:border-white/[0.07] bg-indigo-50/40 dark:bg-[#0A0B11] grid grid-cols-2 sm:grid-cols-5 gap-2 text-[11px] font-mono">
+          <div className="px-5 sm:px-7 py-3.5 border-b border-[#E7E5E4] dark:border-white/[0.07] bg-[#FAFAF9] dark:bg-[#0A0B11] grid grid-cols-2 sm:grid-cols-5 gap-2 text-[11px] font-mono">
             {[
               { idx: 1, label: '1. Initiate' },
               { idx: 2, label: '2. Worker Code' },
@@ -320,10 +320,10 @@ export function CashPaymentSimulation() {
                       : stage === 'FINALIZED_LOCKED' && s.idx === 5
                         ? 'bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-500/15 dark:border-emerald-500/45 dark:text-emerald-300'
                         : isCurrent
-                          ? 'bg-gradient-to-r from-cyan-500/15 via-indigo-500/15 to-fuchsia-500/15 border-indigo-400 text-indigo-950 dark:bg-none dark:bg-red-600/20 dark:border-red-500/60 dark:text-white'
+                          ? 'bg-[#FFF7ED] border-[#F97316] text-[#9A3412] dark:bg-red-600/20 dark:border-red-500/60 dark:text-white'
                           : reached
-                            ? 'bg-white border-indigo-200 text-indigo-800 dark:bg-white/[0.05] dark:border-white/15 dark:text-zinc-200'
-                            : 'bg-white/60 border-slate-200 text-slate-400 dark:bg-white/[0.015] dark:border-white/[0.06] dark:text-zinc-500'
+                            ? 'bg-white border-[#FED7AA] text-[#9A3412] dark:bg-white/[0.05] dark:border-white/15 dark:text-zinc-200'
+                            : 'bg-white/70 border-[#E7E5E4] text-[#737373] dark:bg-white/[0.015] dark:border-white/[0.06] dark:text-zinc-500'
                   }`}
                 >
                   {s.label}
@@ -335,34 +335,34 @@ export function CashPaymentSimulation() {
           {/* Synchronized Split Portals: Payer Portal vs Worker Portal (Bright Daylight) */}
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* LEFT: PAYER PORTAL (Builder or Contractor) */}
-            <div className="lg:col-span-7 p-5 sm:p-7 space-y-5 border-b lg:border-b-0 lg:border-r border-indigo-100 dark:border-white/[0.08]">
+            <div className="lg:col-span-7 p-5 sm:p-7 space-y-5 border-b lg:border-b-0 lg:border-r border-[#E7E5E4] dark:border-white/[0.08]">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   {payerRole === 'builder' ? (
-                    <Building2 className="w-4 h-4 text-indigo-600 dark:text-red-400" />
+                    <Building2 className="w-4 h-4 text-[#EA580C] dark:text-red-400" />
                   ) : (
-                    <Users className="w-4 h-4 text-violet-600 dark:text-red-400" />
+                    <Users className="w-4 h-4 text-[#F97316] dark:text-red-400" />
                   )}
-                  <span className="font-display text-base font-bold text-slate-950 dark:text-white">
+                  <span className="font-display text-base font-bold text-[#171717] dark:text-white">
                     {payerLabel} Portal · Cash Payout Control
                   </span>
                 </div>
-                <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-indigo-50 border border-indigo-200 text-indigo-800 dark:bg-white/[0.05] dark:border-white/10 dark:text-zinc-300">
+                <span className="font-mono text-[11px] font-semibold px-2.5 py-1 rounded bg-[#FFF7ED] border border-[#FED7AA] text-[#9A3412] dark:bg-white/[0.05] dark:border-white/10 dark:text-zinc-300">
                   {stage.replace(/_/g, ' ')}
                 </span>
               </div>
 
               {/* Assignment Summary Strip */}
-              <div className="rounded-xl border border-indigo-100 dark:border-white/[0.08] bg-gradient-to-r from-cyan-50/55 via-white to-violet-50/55 dark:bg-none dark:bg-[#08090F] p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div className="rounded-xl border border-[#E7E5E4] dark:border-white/[0.08] bg-gradient-to-r from-[#FFF7ED]/70 via-white to-[#FAFAF9] dark:bg-none dark:bg-[#08090F] p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
                 <div>
-                  <div className="text-slate-500 dark:text-zinc-500">Assigned Worker · Project CR-HTB-26</div>
-                  <div className="text-sm font-bold text-slate-950 dark:text-white mt-0.5">
+                  <div className="text-[#737373] dark:text-zinc-500">Assigned Worker · Project CR-HTB-26</div>
+                  <div className="text-sm font-bold text-[#171717] dark:text-white mt-0.5">
                     Ramesh Verma · Senior Mason
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-slate-500 dark:text-zinc-500">Fixed Agreed Daily Wage</div>
-                  <div className="font-mono text-lg font-extrabold text-indigo-950 dark:text-white tabular-nums">
+                  <div className="text-[#737373] dark:text-zinc-500">Fixed Agreed Daily Wage</div>
+                  <div className="font-mono text-lg font-extrabold text-[#171717] dark:text-white tabular-nums">
                     INR {AGREED_WAGE_INR}
                   </div>
                 </div>
@@ -370,10 +370,10 @@ export function CashPaymentSimulation() {
 
               {/* Dynamic Payer Action Surface */}
               {stage === 'IDLE' && (
-                <div className="rounded-xl border border-indigo-200/80 dark:border-white/[0.09] bg-gradient-to-br from-indigo-50/55 via-white to-pink-50/40 dark:bg-none dark:bg-[#0F101A] p-5 space-y-4">
-                  <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+                <div className="rounded-xl border border-[#FED7AA] dark:border-white/[0.09] bg-gradient-to-br from-[#FFF7ED]/70 via-white to-[#FAFAF9] dark:bg-none dark:bg-[#0F101A] p-5 space-y-4">
+                  <p className="text-sm text-[#737373] dark:text-zinc-300 leading-relaxed">
                     Start the cash handover from the{' '}
-                    <span className="text-slate-950 dark:text-white font-semibold">{payerLabel}</span>{' '}
+                    <span className="text-[#171717] dark:text-white font-semibold">{payerLabel}</span>{' '}
                     portal. The amount is automatically fixed to the worker&apos;s verified daily wage.
                   </p>
                   <button
@@ -392,10 +392,10 @@ export function CashPaymentSimulation() {
                     <Clock className="w-4 h-4" />
                     <span>Waiting for Worker to Generate 6-Digit Handover Code</span>
                   </div>
-                  <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
-                    Look at the <span className="font-semibold text-slate-950 dark:text-white">Worker Portal</span> on
+                  <p className="text-xs text-[#737373] dark:text-zinc-300 leading-relaxed">
+                    Look at the <span className="font-semibold text-[#171717] dark:text-white">Worker Portal</span> on
                     the right and click{' '}
-                    <span className="font-semibold text-slate-950 dark:text-white">Generate 6-Digit Code</span>{' '}
+                    <span className="font-semibold text-[#171717] dark:text-white">Generate 6-Digit Code</span>{' '}
                     to simulate the worker generating their code in person.
                   </p>
                 </div>
@@ -404,13 +404,13 @@ export function CashPaymentSimulation() {
               {stage === 'CODE_GENERATED' && (
                 <form
                   onSubmit={handleVerifyCode}
-                  className="rounded-xl border border-indigo-200/80 dark:border-white/[0.1] bg-gradient-to-br from-cyan-50/45 via-white to-indigo-50/50 dark:bg-none dark:bg-[#0F101A] p-5 space-y-4"
+                  className="rounded-xl border border-[#FED7AA] dark:border-white/[0.1] bg-gradient-to-br from-[#FFF7ED]/60 via-white to-[#FAFAF9] dark:bg-none dark:bg-[#0F101A] p-5 space-y-4"
                 >
                   <div className="space-y-1">
-                    <div className="text-sm font-bold text-slate-950 dark:text-white">
+                    <div className="text-sm font-bold text-[#171717] dark:text-white">
                       Enter Worker&apos;s In-Person 6-Digit Handover Code
                     </div>
-                    <p className="text-xs text-slate-600 dark:text-zinc-400">
+                    <p className="text-xs text-[#737373] dark:text-zinc-400">
                       Verifying this code confirms physical handover only — it does NOT finalize
                       payment.
                     </p>
@@ -425,12 +425,12 @@ export function CashPaymentSimulation() {
                       onChange={(e) => setPayerInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
                       placeholder="6-digit code"
                       aria-label="Enter worker 6-digit cash handover code"
-                      className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-indigo-200 focus:border-indigo-500 dark:bg-[#08090F] dark:border-white/15 dark:focus:border-red-500 focus:outline-none font-mono text-base tracking-[0.25em] text-slate-950 dark:text-white tabular-nums"
+                      className="flex-1 px-4 py-2.5 rounded-xl bg-white border border-[#E7E5E4] focus:border-[#EA580C] dark:bg-[#08090F] dark:border-white/15 dark:focus:border-red-500 focus:outline-none font-mono text-base tracking-[0.25em] text-[#171717] dark:text-white tabular-nums"
                     />
                     <button
                       type="button"
                       onClick={() => setPayerInput(workerCode)}
-                      className="px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-semibold text-indigo-800 dark:bg-white/[0.05] dark:hover:bg-white/[0.1] dark:border-white/15 dark:text-zinc-200 cursor-pointer transition-colors"
+                      className="px-3.5 py-2.5 rounded-xl bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-[#FED7AA] text-xs font-semibold text-[#9A3412] dark:bg-white/[0.05] dark:hover:bg-white/[0.1] dark:border-white/15 dark:text-zinc-200 cursor-pointer transition-colors"
                     >
                       Copy From Worker
                     </button>
@@ -459,11 +459,11 @@ export function CashPaymentSimulation() {
                       <div className="text-sm font-bold text-amber-900 dark:text-amber-200">
                         Code Verified for Handover — Payment is NOT Confirmed Yet
                       </div>
-                      <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
+                      <p className="text-xs text-[#737373] dark:text-zinc-300 leading-relaxed">
                         The 6-digit code (
-                        <span className="font-mono font-bold text-slate-950 dark:text-white">{workerCode}</span>)
+                        <span className="font-mono font-bold text-[#171717] dark:text-white">{workerCode}</span>)
                         matched. As the{' '}
-                        <span className="font-semibold text-slate-950 dark:text-white">{payerLabel}</span>,
+                        <span className="font-semibold text-[#171717] dark:text-white">{payerLabel}</span>,
                         you must explicitly confirm the cash payout below to start the 2-hour
                         decision window.
                       </p>
@@ -483,23 +483,23 @@ export function CashPaymentSimulation() {
               {stage === 'CONFIRMED_REVERSIBLE' && (
                 <div
                   data-agnes-topic="two-hour-window"
-                  className="rounded-xl border border-fuchsia-300 bg-gradient-to-br from-indigo-50/90 via-violet-50/80 to-pink-50/85 dark:bg-none dark:border-red-500/40 dark:bg-red-600/[0.1] p-5 space-y-4"
+                  className="rounded-xl border border-[#FDBA74] bg-gradient-to-br from-[#FFF7ED] via-white to-[#FFEDD5]/70 dark:bg-none dark:border-red-500/40 dark:bg-red-600/[0.1] p-5 space-y-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="space-y-0.5">
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-fuchsia-700 dark:text-red-300 font-semibold">
+                      <div className="font-mono text-[11px] uppercase tracking-wider text-[#EA580C] dark:text-red-300 font-semibold">
                         Active 2-Hour Decision Window
                       </div>
-                      <div className="text-sm font-bold text-slate-950 dark:text-white">
+                      <div className="text-sm font-bold text-[#171717] dark:text-white">
                         Confirmed (Reversible Until Timer Expires)
                       </div>
                     </div>
-                    <div className="px-4 py-2 rounded-xl bg-white border border-indigo-300 font-mono text-xl font-extrabold text-indigo-950 dark:bg-[#08090F] dark:border-red-500/40 dark:text-white tabular-nums shadow-xs">
+                    <div className="px-4 py-2 rounded-xl bg-white border border-[#FDBA74] font-mono text-xl font-extrabold text-[#EA580C] dark:bg-[#08090F] dark:border-red-500/40 dark:text-white tabular-nums shadow-xs">
                       {formatCountdown(remainingSeconds)}
                     </div>
                   </div>
 
-                  <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
+                  <p className="text-xs text-[#737373] dark:text-zinc-300 leading-relaxed">
                     During this 2-hour window, the {payerLabel} can reverse the confirmation if an
                     amount or handover discrepancy occurs. Once the timer reaches 00:00:00, the
                     payment locks permanently.
@@ -532,7 +532,7 @@ export function CashPaymentSimulation() {
                     <ShieldAlert className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                     <span>Confirmation Reversed Inside 2-Hour Window</span>
                   </div>
-                  <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
+                  <p className="text-xs text-[#737373] dark:text-zinc-300 leading-relaxed">
                     The reversal reason and timestamp have been appended to the audit log. Both
                     parties see the honest status — and the {payerLabel} can re-initiate cleanly
                     when ready.
@@ -553,7 +553,7 @@ export function CashPaymentSimulation() {
                     <Lock className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
                     <span>Payment Permanently Finalized &amp; Locked</span>
                   </div>
-                  <p className="text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
+                  <p className="text-xs text-[#737373] dark:text-zinc-300 leading-relaxed">
                     The 2-hour reversal window has expired. Reversal controls are permanently
                     disabled and the INR {AGREED_WAGE_INR} cash receipt is immutable in the ledger.
                   </p>
@@ -566,31 +566,31 @@ export function CashPaymentSimulation() {
             </div>
 
             {/* RIGHT: WORKER PORTAL (Bright Daylight High-Contrast Mobile View) */}
-            <div className="lg:col-span-5 p-5 sm:p-7 bg-gradient-to-b from-[#FFFCF5] via-[#FAF9F6] to-orange-50/55 dark:bg-none dark:bg-[#FAF9F6] text-zinc-900 flex flex-col justify-between gap-5">
+            <div className="lg:col-span-5 p-5 sm:p-7 bg-gradient-to-b from-[#FFFCF5] via-[#FAF9F6] to-[#FFF7ED] dark:bg-none dark:bg-[#FAF9F6] text-zinc-900 flex flex-col justify-between gap-5">
               <div className="space-y-4">
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-orange-200/80 dark:border-zinc-200">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#FED7AA] dark:border-zinc-200">
                   <div className="flex items-center gap-2">
-                    <HardHat className="w-4 h-4 text-orange-600 dark:text-red-700" />
+                    <HardHat className="w-4 h-4 text-[#EA580C] dark:text-red-700" />
                     <span className="font-display text-sm font-extrabold text-zinc-950">
                       Worker Portal (Daylight View)
                     </span>
                   </div>
-                  <span className="font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded bg-orange-100 text-orange-800 dark:bg-zinc-200 dark:text-zinc-700">
+                  <span className="font-mono text-[10px] uppercase font-semibold px-2 py-0.5 rounded bg-[#FFEDD5] text-[#9A3412] dark:bg-zinc-200 dark:text-zinc-700">
                     IN-PERSON CODE
                   </span>
                 </div>
 
-                <div className="rounded-xl bg-white border border-orange-200/80 dark:border-zinc-200 p-4 space-y-3 shadow-xs">
+                <div className="rounded-xl bg-white border border-[#FED7AA] dark:border-zinc-200 p-4 space-y-3 shadow-xs">
                   <div className="text-xs text-zinc-500">Cash Payment Request from {payerLabel}</div>
                   <div className="flex items-baseline justify-between">
                     <span className="font-display text-lg font-bold text-zinc-950">Ramesh Verma</span>
-                    <span className="font-mono text-lg font-extrabold text-indigo-700 dark:text-red-700 tabular-nums">
+                    <span className="font-mono text-lg font-extrabold text-[#EA580C] dark:text-red-700 tabular-nums">
                       INR {AGREED_WAGE_INR}
                     </span>
                   </div>
 
                   {stage === 'IDLE' && (
-                    <div className="text-xs text-zinc-600 bg-slate-100/90 rounded-lg p-3">
+                    <div className="text-xs text-zinc-600 bg-[#F5F5F4] rounded-lg p-3">
                       Waiting for {payerLabel} to initiate a cash handover on the left panel.
                     </div>
                   )}
@@ -617,8 +617,8 @@ export function CashPaymentSimulation() {
                     stage === 'FINALIZED_LOCKED' ||
                     stage === 'REVERSED') && (
                     <div className="space-y-3">
-                      <div className="rounded-xl bg-gradient-to-br from-indigo-950 via-slate-950 to-violet-950 dark:bg-none dark:bg-zinc-950 text-white p-4 text-center space-y-1">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-cyan-300 dark:text-zinc-400">
+                      <div className="rounded-xl bg-gradient-to-br from-[#29170C] via-[#1C1410] to-[#171717] dark:bg-none dark:bg-zinc-950 text-white p-4 text-center space-y-1">
+                        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FDBA74] dark:text-zinc-400">
                           Worker-Generated 6-Digit Code
                         </div>
                         <div className="font-mono text-3xl font-extrabold tracking-[0.28em] text-white tabular-nums">
@@ -641,7 +641,7 @@ export function CashPaymentSimulation() {
                       )}
 
                       {stage === 'CONFIRMED_REVERSIBLE' && (
-                        <div className="rounded-lg bg-fuchsia-50 border border-fuchsia-200 dark:bg-red-50 dark:border-red-200 p-3 text-xs text-fuchsia-950 dark:text-red-900 space-y-1">
+                        <div className="rounded-lg bg-[#FFF7ED] border border-[#FED7AA] dark:bg-red-50 dark:border-red-200 p-3 text-xs text-[#9A3412] dark:text-red-900 space-y-1">
                           <div className="font-bold">
                             {payerLabel} Confirmed · 2-Hour Window Active ({formatCountdown(remainingSeconds)})
                           </div>
@@ -667,7 +667,7 @@ export function CashPaymentSimulation() {
                 </div>
               </div>
 
-              <div className="text-[11px] text-zinc-600 pt-3 border-t border-orange-200/80 dark:border-zinc-200">
+              <div className="text-[11px] text-zinc-600 pt-3 border-t border-[#FED7AA] dark:border-zinc-200">
                 Leading zeros are always preserved (e.g. <span className="font-mono font-bold">048219</span>)
                 and hashed server-side in production.
               </div>
@@ -675,8 +675,8 @@ export function CashPaymentSimulation() {
           </div>
 
           {/* Synchronized Append-Only Audit Trail Strip */}
-          <div className="px-5 sm:px-7 py-4 border-t border-indigo-100 dark:border-white/[0.08] bg-gradient-to-r from-slate-50 via-indigo-50/45 to-cyan-50/45 dark:bg-none dark:bg-[#08090F] space-y-2.5">
-            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-indigo-600 dark:text-zinc-500 font-semibold">
+          <div className="px-5 sm:px-7 py-4 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-gradient-to-r from-[#FAFAF9] via-[#FFF7ED]/50 to-[#FAFAF9] dark:bg-none dark:bg-[#08090F] space-y-2.5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-zinc-500 font-semibold">
               Simulated Append-Only Cash Payment Audit Log
             </div>
             <div className="space-y-1.5 max-h-36 overflow-y-auto pr-1">
@@ -685,7 +685,7 @@ export function CashPaymentSimulation() {
                   key={item.id}
                   className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-xs font-mono"
                 >
-                  <span className="text-slate-500 dark:text-zinc-500 shrink-0 tabular-nums">[{item.time}]</span>
+                  <span className="text-[#737373] dark:text-zinc-500 shrink-0 tabular-nums">[{item.time}]</span>
                   <span
                     className={`shrink-0 font-semibold ${
                       item.tone === 'success'
@@ -693,13 +693,13 @@ export function CashPaymentSimulation() {
                         : item.tone === 'warning'
                           ? 'text-amber-700 dark:text-amber-400'
                           : item.tone === 'crimson'
-                            ? 'text-fuchsia-700 dark:text-red-400'
-                            : 'text-indigo-800 dark:text-zinc-300'
+                            ? 'text-[#EA580C] dark:text-red-400'
+                            : 'text-[#171717] dark:text-zinc-300'
                     }`}
                   >
                     {item.actor}:
                   </span>
-                  <span className="text-slate-700 dark:text-zinc-300 font-sans">{item.event}</span>
+                  <span className="text-[#737373] dark:text-zinc-300 font-sans">{item.event}</span>
                 </div>
               ))}
             </div>

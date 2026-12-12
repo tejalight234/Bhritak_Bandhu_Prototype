@@ -548,32 +548,32 @@ export function AgnesContextualGuide({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.97 }}
             transition={{ duration: prefersReduced ? 0.08 : 0.22, ease: AGNES_EASE }}
-            className="pointer-events-auto relative w-[min(90vw,336px)] rounded-2xl border border-indigo-200/85 dark:border-white/[0.14] bg-gradient-to-br from-white/96 via-[#F8FAFF]/96 to-[#FDF4FF]/95 dark:from-[#0D0F18]/98 dark:via-[#0D0F18]/98 dark:to-[#0D0F18]/98 backdrop-blur-xl p-4 shadow-[0_22px_52px_-18px_rgba(79,70,229,0.28),0_10px_24px_-12px_rgba(6,182,212,0.18)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.68)] text-slate-900 dark:text-zinc-100 space-y-2.5"
+            className="pointer-events-auto relative w-[min(90vw,336px)] rounded-2xl border border-[#FED7AA] dark:border-white/[0.14] bg-gradient-to-br from-white/97 via-[#FFFBF7]/96 to-[#FFF7ED]/95 dark:from-[#0D0F18]/98 dark:via-[#0D0F18]/98 dark:to-[#0D0F18]/98 backdrop-blur-xl p-4 shadow-[0_22px_52px_-18px_rgba(234,88,12,0.22),0_10px_24px_-12px_rgba(249,115,22,0.14)] dark:shadow-[0_18px_48px_rgba(0,0,0,0.68)] text-[#171717] dark:text-zinc-100 space-y-2.5"
           >
             <div className="flex items-start justify-between gap-2">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-violet-700 dark:text-red-400">
-                <Sparkles className="w-3.5 h-3.5 shrink-0 text-cyan-600 dark:text-red-400" />
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#EA580C] dark:text-red-400">
+                <Sparkles className="w-3.5 h-3.5 shrink-0 text-[#F97316] dark:text-red-400" />
                 <span>Agnes · {activeTopic.label}</span>
               </div>
               <button
                 type="button"
                 onClick={handleDismissBubble}
                 aria-label="Dismiss Agnes explanation"
-                className="p-1 rounded-md text-slate-500 dark:text-zinc-400 hover:text-indigo-950 dark:hover:text-white hover:bg-indigo-50 dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
+                className="p-1 rounded-md text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#FFF7ED] dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <p className="text-xs sm:text-[13px] text-slate-700 dark:text-zinc-200 leading-relaxed">
+            <p className="text-xs sm:text-[13px] text-[#525252] dark:text-zinc-200 leading-relaxed">
               {activeTopic.message}
             </p>
 
-            <div className="pt-2 border-t border-indigo-100 dark:border-white/[0.08] flex items-center justify-between gap-2">
+            <div className="pt-2 border-t border-[#E7E5E4] dark:border-white/[0.08] flex items-center justify-between gap-2">
               <button
                 type="button"
                 onClick={handleAskFollowUp}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 dark:text-red-400 hover:text-pink-600 dark:hover:text-red-300 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#EA580C] dark:text-red-400 hover:text-[#C2410C] dark:hover:text-red-300 transition-colors cursor-pointer"
               >
                 <span>{activeTopic.offerText}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -581,7 +581,7 @@ export function AgnesContextualGuide({
               <button
                 type="button"
                 onClick={handleDismissBubble}
-                className="text-[11px] text-slate-500 hover:text-indigo-900 dark:hover:text-zinc-300 transition-colors cursor-pointer"
+                className="text-[11px] text-[#737373] hover:text-[#171717] dark:hover:text-zinc-300 transition-colors cursor-pointer"
               >
                 Got it
               </button>
@@ -597,7 +597,7 @@ export function AgnesContextualGuide({
           onClick={handleExplainCurrentSection}
           aria-label="Have Agnes explain the current section"
           title="Explain this section"
-          className="h-11 w-11 rounded-xl border border-indigo-200/80 dark:border-white/[0.12] bg-white/92 dark:bg-[#0B0D15]/95 hover:border-violet-400 dark:hover:border-white/25 text-indigo-700 dark:text-zinc-300 hover:text-violet-900 dark:hover:text-white flex items-center justify-center shadow-[0_12px_28px_-10px_rgba(79,70,229,0.25)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors cursor-pointer"
+          className="h-11 w-11 rounded-xl border border-[#E7E5E4] dark:border-white/[0.12] bg-white/94 dark:bg-[#0B0D15]/95 hover:border-[#FED7AA] hover:bg-[#FFF7ED] dark:hover:border-white/25 text-[#EA580C] dark:text-zinc-300 hover:text-[#C2410C] dark:hover:text-white flex items-center justify-center shadow-[0_12px_28px_-10px_rgba(234,88,12,0.2)] dark:shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md transition-colors cursor-pointer"
         >
           <HelpCircle className="w-4 h-4" />
         </button>
@@ -612,14 +612,14 @@ export function AgnesContextualGuide({
           }
           transition={{ duration: 0.45, ease: AGNES_EASE }}
           aria-label="Ask Agnes — open guided platform assistant"
-          className="group flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 rounded-2xl border border-indigo-200/85 dark:border-white/[0.14] hover:border-violet-400 dark:hover:border-red-500/45 bg-gradient-to-r from-white/95 via-[#F8FAFF]/95 to-[#FFF5FC]/95 dark:from-[#0B0D15]/95 dark:via-[#0B0D15]/95 dark:to-[#0B0D15]/95 backdrop-blur-md text-left text-slate-900 dark:text-white shadow-[0_16px_38px_-14px_rgba(79,70,229,0.28),0_6px_18px_-10px_rgba(6,182,212,0.2)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.55)] transition-colors cursor-pointer min-h-[56px]"
+          className="group flex items-center gap-2.5 pl-2 pr-3.5 py-1.5 rounded-2xl border border-[#E7E5E4] dark:border-white/[0.14] hover:border-[#FED7AA] dark:hover:border-red-500/45 bg-gradient-to-r from-white/96 via-[#FFFBF7]/95 to-[#FFF7ED]/95 dark:from-[#0B0D15]/95 dark:via-[#0B0D15]/95 dark:to-[#0B0D15]/95 backdrop-blur-md text-left text-[#171717] dark:text-white shadow-[0_16px_38px_-14px_rgba(234,88,12,0.22),0_6px_18px_-10px_rgba(249,115,22,0.14)] dark:shadow-[0_14px_36px_rgba(0,0,0,0.55)] transition-colors cursor-pointer min-h-[56px]"
         >
           <AgnesMascot state={mascotMood} size="sm" theme={theme} interactive={false} />
           <div className="pr-0.5">
-            <div className="font-display text-sm font-bold leading-tight text-slate-950 dark:text-white">
+            <div className="font-display text-sm font-bold leading-tight text-[#171717] dark:text-white">
               Ask Agnes
             </div>
-            <div className="text-[11px] text-indigo-700/80 dark:text-zinc-400 leading-tight mt-0.5 whitespace-nowrap">
+            <div className="text-[11px] text-[#9A3412] dark:text-zinc-400 leading-tight mt-0.5 whitespace-nowrap">
               {bubbleVisible && activeTopic ? activeTopic.label : 'Platform Guide'}
             </div>
           </div>

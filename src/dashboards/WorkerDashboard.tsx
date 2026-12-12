@@ -736,20 +736,20 @@ export function WorkerDashboard() {
   return (
     <div
       data-bb-worker-portal="true"
-      className="min-h-screen bg-[#FAF9F6] text-zinc-950 pb-24 lg:pb-12 relative overflow-x-clip"
+      className="min-h-screen bg-[#FAFAF9] text-[#171717] pb-24 lg:pb-12 relative overflow-x-clip"
     >
       <ScrollProgressBar tone="light" />
       <GlassAmbientBackdrop theme="light" />
 
-      {/* Bright, Simple Mobile-First Worker Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#FAF9F6]/92 backdrop-blur-xl border-b border-zinc-900/[0.08]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-red-700/10 border border-red-700/25 flex items-center justify-center shrink-0">
-              <HardHat className="w-4 h-4 text-red-700" />
-            </div>
-            <span className="font-display font-extrabold text-base sm:text-lg tracking-tight text-zinc-950 truncate">
-              Bhritak <span className="text-red-700">Bandhu</span>
+      {/* Clean Mobile-First Worker Top Bar */}
+      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E7E5E4]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="w-6 h-6 rounded-md bg-[#171717] text-white font-mono text-[11px] font-semibold inline-flex items-center justify-center shrink-0">
+              B
+            </span>
+            <span className="font-display font-semibold text-[15px] tracking-tight text-[#171717] truncate">
+              Brithak Bandhu
             </span>
           </div>
 
@@ -785,23 +785,23 @@ export function WorkerDashboard() {
             <MagneticButton
               type="button"
               onClick={() => setAgnesOpen(true)}
-              className="min-h-[40px] pl-2 pr-3.5 bg-red-700 hover:bg-red-800 text-white text-xs sm:text-sm font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shadow-xs cursor-pointer"
+              className="h-9 pl-2 pr-3 bg-[#171717] hover:bg-zinc-800 text-white text-xs font-medium rounded-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
             >
-              <AgnesMascot state={agnesSystemState} size="xs" theme="light" interactive={false} />
+              <AgnesMascot state={agnesSystemState} size="xs" theme="dark" interactive={false} />
               <span>Ask Agnes</span>
             </MagneticButton>
             <button
               type="button"
               onClick={logout}
               aria-label="Sign out"
-              className="min-w-[40px] min-h-[40px] rounded-xl bg-white/80 border border-zinc-900/10 hover:bg-white hover:border-zinc-900/20 flex items-center justify-center text-zinc-600 hover:text-zinc-950 transition-colors cursor-pointer"
+              className="w-9 h-9 rounded-lg bg-white border border-[#E7E5E4] hover:bg-[#F5F5F4] flex items-center justify-center text-[#737373] hover:text-[#171717] transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
             </button>
           </div>
         </div>
         {canSwitchDemoPersonas && (
-          <div className="sm:hidden pb-2.5 pt-1 border-t border-zinc-900/[0.06] flex items-center justify-center max-w-6xl mx-auto px-4">
+          <div className="sm:hidden pb-2.5 pt-1 border-t border-[#E7E5E4] flex items-center justify-center max-w-6xl mx-auto px-4">
             <DemoPersonaSwitcher
               activeRole={activeRole}
               onSelectRole={(role) => void switchDashboardRole(role)}
@@ -924,7 +924,7 @@ export function WorkerDashboard() {
               </div>
             </div>
 
-            <div className="hidden lg:flex items-center gap-1.5 bb-glass-light rounded-2xl p-1.5">
+            <div className="hidden lg:flex items-center gap-1 bg-[#F5F5F4] border border-[#E7E5E4] rounded-lg p-1">
               {[
                 { id: 'today' as const, label: "Today's Work" },
                 { id: 'wages' as const, label: 'Wages & Payments' },
@@ -939,10 +939,10 @@ export function WorkerDashboard() {
                   key={item.id}
                   type="button"
                   onClick={() => setTab(item.id)}
-                  className={`px-3.5 py-2 text-sm font-medium rounded-xl transition-all whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                     tab === item.id
-                      ? 'bg-red-700 text-white shadow-xs'
-                      : 'text-zinc-600 hover:text-zinc-950 hover:bg-[#101015]/[0.04]'
+                      ? 'bg-white text-[#171717] shadow-xs'
+                      : 'text-[#737373] hover:text-[#171717]'
                   }`}
                 >
                   {item.label}
@@ -952,99 +952,72 @@ export function WorkerDashboard() {
           </div>
         </ScrollReveal>
 
-        {/* High-Visibility Worker Wage Summary Strip (Bright Frosted Glass KPIs with Agnes Hover) */}
+        {/* Enterprise Worker Wage Summary Strip */}
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <ScrollReveal delay={0.04}>
-            <div
-              onMouseEnter={() =>
-                hoverCtx?.scheduleHoverExplanation({
-                  id: 'worker-kpi-earned',
-                  title: 'Total Earned & Locked Wages',
-                  detail: `Shows total logged shift wages across all active sites. ₹${metrics.lockedWagesInr.toLocaleString('en-IN')} is permanently locked in Firestore against retroactive contractor edits.`,
-                  state: metrics.lockedWagesInr > 0 ? 'success' : 'listening',
-                })
-              }
-              onMouseLeave={() => hoverCtx?.clearHoverExplanation('worker-kpi-earned')}
-            >
-              <DotMatrixSurface
-                theme="light"
-                accent="neutral"
-                className="p-5 sm:p-6 rounded-2xl bb-glass-light transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <div className="space-y-1.5">
-                  <div className="text-xs font-medium text-zinc-600">Total Earned Wages</div>
-                  <div className="font-mono text-3xl font-bold text-zinc-950 tabular-nums">
-                    ₹{metrics.totalEarned.toLocaleString('en-IN')}
-                  </div>
-                  <div className="text-xs text-zinc-500">
-                    {scopedAttendance.length} logged shift{scopedAttendance.length === 1 ? '' : 's'} · ₹
-                    {metrics.lockedWagesInr.toLocaleString('en-IN')} wage-locked
-                  </div>
-                </div>
-              </DotMatrixSurface>
+          <div
+            onMouseEnter={() =>
+              hoverCtx?.scheduleHoverExplanation({
+                id: 'worker-kpi-earned',
+                title: 'Total Earned & Locked Wages',
+                detail: `Shows total logged shift wages across all active sites. ₹${metrics.lockedWagesInr.toLocaleString('en-IN')} is permanently locked in Firestore against retroactive contractor edits.`,
+                state: metrics.lockedWagesInr > 0 ? 'success' : 'listening',
+              })
+            }
+            onMouseLeave={() => hoverCtx?.clearHoverExplanation('worker-kpi-earned')}
+            className="p-5 rounded-xl bg-white border border-[#E7E5E4] space-y-1.5"
+          >
+            <div className="text-xs font-medium text-[#737373]">Total Earned Wages</div>
+            <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#171717] tabular-nums">
+              ₹{metrics.totalEarned.toLocaleString('en-IN')}
             </div>
-          </ScrollReveal>
+            <div className="text-xs text-[#737373]">
+              {scopedAttendance.length} logged shift{scopedAttendance.length === 1 ? '' : 's'} · ₹
+              {metrics.lockedWagesInr.toLocaleString('en-IN')} wage-locked
+            </div>
+          </div>
 
-          <ScrollReveal delay={0.1}>
-            <div
-              onMouseEnter={() =>
-                hoverCtx?.scheduleHoverExplanation({
-                  id: 'worker-kpi-pending',
-                  title: 'Pending Wage Balance',
-                  detail:
-                    'Difference between your logged shift earnings and completed payment receipts. If overdue, open Disputes to request neutral Agnes mediation.',
-                  state: metrics.pendingWages > 0 ? 'warning' : 'success',
-                })
-              }
-              onMouseLeave={() => hoverCtx?.clearHoverExplanation('worker-kpi-pending')}
-            >
-              <DotMatrixSurface
-                theme="light"
-                accent="crimson"
-                className="p-5 sm:p-6 rounded-2xl bb-glass-light border-amber-600/25 transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <div className="space-y-1.5">
-                  <div className="text-xs font-medium text-amber-800">Pending Wages</div>
-                  <div className="font-mono text-3xl font-bold text-amber-700 tabular-nums">
-                    ₹{metrics.pendingWages.toLocaleString('en-IN')}
-                  </div>
-                  <div className="text-xs text-zinc-600">Awaiting verified Razorpay settlement</div>
-                </div>
-              </DotMatrixSurface>
+          <div
+            onMouseEnter={() =>
+              hoverCtx?.scheduleHoverExplanation({
+                id: 'worker-kpi-pending',
+                title: 'Pending Wage Balance',
+                detail:
+                  'Difference between your logged shift earnings and completed payment receipts. If overdue, open Disputes to request neutral Agnes mediation.',
+                state: metrics.pendingWages > 0 ? 'warning' : 'success',
+              })
+            }
+            onMouseLeave={() => hoverCtx?.clearHoverExplanation('worker-kpi-pending')}
+            className="p-5 rounded-xl bg-white border border-[#E7E5E4] space-y-1.5"
+          >
+            <div className="text-xs font-medium text-[#737373]">Pending Wages</div>
+            <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#B45309] tabular-nums">
+              ₹{metrics.pendingWages.toLocaleString('en-IN')}
             </div>
-          </ScrollReveal>
+            <div className="text-xs text-[#737373]">Awaiting verified settlement</div>
+          </div>
 
-          <ScrollReveal delay={0.16}>
-            <div
-              onMouseEnter={() =>
-                hoverCtx?.scheduleHoverExplanation({
-                  id: 'worker-kpi-paid',
-                  title: 'Completed Immutable Payouts',
-                  detail:
-                    'Every Successful payout is locked permanently in Firestore with a verified transaction reference so your receipt can never be deleted.',
-                  state: 'success',
-                })
-              }
-              onMouseLeave={() => hoverCtx?.clearHoverExplanation('worker-kpi-paid')}
-            >
-              <DotMatrixSurface
-                theme="light"
-                accent="emerald"
-                className="p-5 sm:p-6 rounded-2xl bb-glass-light border-emerald-600/25 transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <div className="space-y-1.5">
-                  <div className="text-xs font-medium text-emerald-700">Completed Payments</div>
-                  <div className="font-mono text-3xl font-bold text-emerald-700 tabular-nums">
-                    ₹{metrics.completedPaid.toLocaleString('en-IN')}
-                  </div>
-                  <div className="text-xs text-zinc-600">
-                    {scopedPayments.filter((p) => p.status === 'Successful').length} verified receipt
-                    {scopedPayments.filter((p) => p.status === 'Successful').length === 1 ? '' : 's'}
-                  </div>
-                </div>
-              </DotMatrixSurface>
+          <div
+            onMouseEnter={() =>
+              hoverCtx?.scheduleHoverExplanation({
+                id: 'worker-kpi-paid',
+                title: 'Completed Immutable Payouts',
+                detail:
+                  'Every Successful payout is locked permanently in Firestore with a verified transaction reference so your receipt can never be deleted.',
+                state: 'success',
+              })
+            }
+            onMouseLeave={() => hoverCtx?.clearHoverExplanation('worker-kpi-paid')}
+            className="p-5 rounded-xl bg-white border border-[#E7E5E4] space-y-1.5"
+          >
+            <div className="text-xs font-medium text-[#737373]">Completed Payments</div>
+            <div className="font-mono text-2xl sm:text-3xl font-semibold text-[#15803D] tabular-nums">
+              ₹{metrics.completedPaid.toLocaleString('en-IN')}
             </div>
-          </ScrollReveal>
+            <div className="text-xs text-[#737373]">
+              {scopedPayments.filter((p) => p.status === 'Successful').length} verified receipt
+              {scopedPayments.filter((p) => p.status === 'Successful').length === 1 ? '' : 's'}
+            </div>
+          </div>
         </section>
 
         <AnimatePresence>
@@ -1095,7 +1068,7 @@ export function WorkerDashboard() {
                   <div className="p-4 rounded-2xl bg-amber-50/90 border border-amber-300/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="space-y-0.5">
                       <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-amber-900">
-                        <KeyRound className="w-3.5 h-3.5 text-red-700" />
+                        <KeyRound className="w-3.5 h-3.5 text-[#EA580C]" />
                         <span>Cash Wage Protection · Two-Stage Verification</span>
                       </div>
                       <p className="text-xs text-zinc-700">
@@ -1105,7 +1078,7 @@ export function WorkerDashboard() {
                     <button
                       type="button"
                       onClick={() => setTab('wages')}
-                      className="px-4 py-2 bg-red-700 hover:bg-red-800 text-white text-xs font-bold rounded-xl whitespace-nowrap cursor-pointer shrink-0"
+                      className="px-4 py-2 bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold rounded-xl whitespace-nowrap cursor-pointer shrink-0"
                     >
                       Open Cash Verification →
                     </button>
@@ -1141,7 +1114,7 @@ export function WorkerDashboard() {
                           <MagneticButton
                             type="button"
                             onClick={handleBootstrapSample}
-                            className="min-h-[48px] px-5 bg-red-700 hover:bg-red-800 text-white text-sm font-semibold rounded-xl inline-flex items-center gap-2 transition-colors shadow-xs cursor-pointer"
+                            className="min-h-[48px] px-5 bg-[#EA580C] hover:bg-[#C2410C] text-white text-sm font-semibold rounded-xl inline-flex items-center gap-2 transition-colors shadow-xs cursor-pointer"
                           >
                             <Sparkles className="w-4 h-4" />
                             <span>Load Sample Site Assignment</span>
@@ -1230,7 +1203,7 @@ export function WorkerDashboard() {
                                         onClick={() =>
                                           handleRequestAttendanceOtp(metrics.todayAttendance!)
                                         }
-                                        className="min-h-[44px] px-4 bg-red-50 border border-red-200 hover:bg-red-100 disabled:opacity-50 text-red-800 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
+                                        className="min-h-[44px] px-4 bg-[#FFF7ED] border border-[#FED7AA] hover:bg-[#FFEDD5] disabled:opacity-50 text-[#9A3412] text-xs font-semibold rounded-lg transition-colors cursor-pointer"
                                       >
                                         {requestingWorkOtp
                                           ? 'Sending SMS...'
@@ -1259,10 +1232,10 @@ export function WorkerDashboard() {
                                       type="button"
                                       disabled={markingShift}
                                       onClick={() => handleMarkTodayAttendance(shift)}
-                                      className="min-h-[56px] px-4 py-2 bg-red-700 hover:bg-red-800 disabled:opacity-50 text-white font-semibold text-sm rounded-xl transition-colors shadow-xs cursor-pointer flex flex-col items-center justify-center"
+                                      className="min-h-[56px] px-4 py-2 bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-50 text-white font-semibold text-sm rounded-xl transition-colors shadow-xs cursor-pointer flex flex-col items-center justify-center"
                                     >
                                       <span>{markingShift ? 'Saving...' : `Mark ${shift}`}</span>
-                                      <span className="font-mono text-[11px] text-red-100 tabular-nums">
+                                      <span className="font-mono text-[11px] text-orange-100 tabular-nums">
                                         ₹{previewWage.toLocaleString('en-IN')} locked rate
                                       </span>
                                     </button>
@@ -1275,7 +1248,7 @@ export function WorkerDashboard() {
                           {otpTargetId && (
                             <form
                               onSubmit={handleVerifyWorkOtp}
-                              className="p-4 sm:p-5 rounded-xl bg-white border border-red-300 shadow-xs space-y-3"
+                              className="p-4 sm:p-5 rounded-xl bg-white border border-[#FED7AA] space-y-3"
                             >
                               <div className="text-sm font-bold text-zinc-950">
                                 Confirm 6-Digit Site Work OTP
@@ -1312,7 +1285,7 @@ export function WorkerDashboard() {
                                 <button
                                   type="submit"
                                   disabled={verifyingOtp || otpCodeInput.length !== 6}
-                                  className="min-h-[44px] px-4 bg-red-700 hover:bg-red-800 disabled:opacity-50 text-white text-xs font-semibold rounded-xl cursor-pointer"
+                                  className="min-h-[44px] px-4 bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-50 text-white text-xs font-semibold rounded-xl cursor-pointer"
                                 >
                                   {verifyingOtp ? 'Verifying...' : 'Verify OTP'}
                                 </button>
@@ -1422,7 +1395,7 @@ export function WorkerDashboard() {
                           <button
                             type="submit"
                             disabled={savingProfile}
-                            className="px-4 py-2 rounded-xl bg-red-700 hover:bg-red-800 disabled:opacity-50 text-white text-xs font-semibold cursor-pointer"
+                            className="px-4 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-50 text-white text-xs font-semibold cursor-pointer"
                           >
                             {savingProfile ? 'Saving to Firestore...' : 'Save Skilled Profile'}
                           </button>
@@ -1738,7 +1711,7 @@ export function WorkerDashboard() {
                         <button
                           type="submit"
                           disabled={verBusy}
-                          className="min-h-[48px] px-5 bg-red-700 hover:bg-red-800 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+                          className="min-h-[48px] px-5 bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
                         >
                           {verBusy ? 'Initiating...' : 'Start Verification'}
                         </button>
@@ -1902,7 +1875,7 @@ export function WorkerDashboard() {
                     <button
                       type="submit"
                       disabled={submittingDispute}
-                      className="min-h-[48px] px-5 bg-red-700 hover:bg-red-800 disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
+                      className="min-h-[48px] px-5 bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-50 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer"
                     >
                       {submittingDispute ? 'Submitting...' : 'Submit Dispute'}
                     </button>
@@ -1946,7 +1919,7 @@ export function WorkerDashboard() {
                                 type="button"
                                 disabled={mediatingId === d.id}
                                 onClick={() => handleRequestAgnesMediation(d)}
-                                className="min-h-[40px] px-3.5 bg-red-50 hover:bg-red-100 border border-red-200 text-red-800 text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 cursor-pointer"
+                                className="min-h-[40px] px-3.5 bg-[#FFF7ED] hover:bg-[#FFEDD5] border border-[#FED7AA] text-[#9A3412] text-xs font-medium rounded-lg inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                               >
                                 <Shield className="w-3.5 h-3.5" />
                                 <span>
@@ -1986,7 +1959,7 @@ export function WorkerDashboard() {
                                   await markNotificationRead(n.id);
                                   await loadData();
                                 }}
-                                className="text-xs font-semibold text-red-700 hover:text-red-800 cursor-pointer"
+                                className="text-xs font-medium text-[#EA580C] hover:text-[#C2410C] cursor-pointer"
                               >
                                 Mark read
                               </button>
@@ -2034,10 +2007,10 @@ export function WorkerDashboard() {
         )}
       </main>
 
-      {/* Mobile-First Bright Bottom Tab Bar */}
+      {/* Mobile-First Bottom Tab Bar */}
       <nav
         aria-label="Worker navigation"
-        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#FAF9F6]/94 backdrop-blur-xl border-t border-zinc-900/10"
+        className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E7E5E4]"
       >
         <div className="grid grid-cols-5 h-16">
           {[
@@ -2055,7 +2028,7 @@ export function WorkerDashboard() {
                 type="button"
                 onClick={() => setTab(item.id)}
                 className={`flex flex-col items-center justify-center gap-1 min-h-[48px] transition-colors cursor-pointer ${
-                  active ? 'text-red-700 font-semibold' : 'text-zinc-500'
+                  active ? 'text-[#EA580C] font-semibold' : 'text-[#737373]'
                 }`}
               >
                 <Icon className="w-5 h-5" />

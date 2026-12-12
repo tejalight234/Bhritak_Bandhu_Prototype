@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowLeft,
@@ -6,6 +6,7 @@ import {
   Compass,
   ExternalLink,
   KeyRound,
+  MessageSquare,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -29,32 +30,35 @@ export const AGNES_TOUR_STOPS: TourStop[] = [
   {
     id: 'intro',
     stepLabel: '01 / 06',
-    title: 'Dot-Matrix Feature Universe',
+    title: 'Interactive Dot-Matrix Workforce Ledger',
     sectionId: 'hero',
-    mood: 'greeting',
+    mood: 'idle',
     explanation:
-      'Brithak Bandhu unifies Workforce Management, Attendance, Wages & Payments, Operations, and Intelligence under one connected ledger.',
-    keyTakeaway: 'Hover any feature group in the hero to morph the particle constellation and jump directly to its live simulation.',
+      'Brithak Bandhu unifies workforce rosters, SMS-verified attendance, digital and cash wage disbursements, and operational oversight under one verifiable record.',
+    keyTakeaway:
+      'Hover or click the interactive feature tracks inside the hero matrix to explore live platform safeguards.',
   },
   {
     id: 'ecosystem',
     stepLabel: '02 / 06',
-    title: 'Connected 3-Planet Ecosystem',
+    title: 'Verification Ledger Core & 3D Ecosystem',
     sectionId: 'ecosystem',
-    mood: 'idle',
+    mood: 'listening',
     explanation:
-      'Builders, Contractors, and Workers orbit a shared Verification Ledger Core — connecting shifts, cash handovers, and receipts without leaking private data.',
-    keyTakeaway: 'Hover or click each orbiting pixel-art planet to inspect how verified signals flow across sites.',
+      'Builders, Contractors, and Workers orbit one shared Verification Ledger Core—locking attendance and payment state so no single party can silently rewrite history.',
+    keyTakeaway:
+      'Hover over each planet to tilt it in 3D, or click any role node to inspect its workspace permissions.',
   },
   {
     id: 'roles',
     stepLabel: '03 / 06',
-    title: 'Purpose-Built Role Workspaces',
+    title: 'Role-Scoped Workspaces & Schematics',
     sectionId: 'roles',
     mood: 'listening',
     explanation:
-      'Builders and Contractors work in a high-contrast dark console, while Workers and Labourers receive a sunlit daylight portal built for outdoor readability.',
-    keyTakeaway: 'Toggle the Daylight Preview mode inside the Worker & Labourer role explorer.',
+      'Builders oversee site budgets and compliance, Contractors manage crews and payouts, and Workers access a high-contrast daylight portal with protected wage receipts.',
+    keyTakeaway:
+      'Switch between Worker, Labourer, Builder, and Contractor tabs to inspect architectural schematics and cross-role flows.',
   },
   {
     id: 'attendance',
@@ -63,28 +67,31 @@ export const AGNES_TOUR_STOPS: TourStop[] = [
     sectionId: 'capabilities',
     mood: 'thinking',
     explanation:
-      'Once a worker verifies a shift with a single-use 6-digit SMS Attendance OTP, the shift and agreed daily wage lock against silent retroactive edits.',
-    keyTakeaway: 'Run the Attendance Journey sandbox to watch simulated geofencing, 6-digit OTP verification, and shift locking.',
+      'Single-use 6-digit SMS Attendance OTPs bind worker, project, and shift date together. Verified shifts lock permanently against retroactive edits.',
+    keyTakeaway:
+      'Run the Interactive Attendance Journey in Section 04 to test simulated geofencing, 6-digit OTP verification, and shift locking.',
   },
   {
     id: 'cash',
     stepLabel: '05 / 06',
-    title: '6-Digit Cash Handover + 2-Hour Window',
+    title: 'Cash Handover & 2-Hour Window',
     sectionId: 'cash-experience',
     mood: 'warning',
     explanation:
-      'Workers generate a 6-digit code in person during cash handover. Verifying the code confirms handover only — the payer must explicitly click Confirm, starting a 2-hour reversal window before permanent lock.',
-    keyTakeaway: 'Try both reversing within 2 hours and fast-forwarding +2 hours in Simulation C.',
+      'Workers generate a 6-digit handover code in person. Verifying the code confirms physical handover only; explicit payer confirmation starts a 2-hour reversal window before permanent lock.',
+    keyTakeaway:
+      'Try both Reversal within 2 hours and Fast-Forward +2 Hours in Section 05 to see how the append-only cash audit trail works.',
   },
   {
     id: 'agnes-live',
     stepLabel: '06 / 06',
-    title: 'Meet Live Agnes AI Inside Your Workspace',
+    title: 'Live Agnes AI Inside Your Workspace',
     sectionId: 'meet-agnes',
     mood: 'success',
     explanation:
-      'Once you sign in with Google or Phone OTP, Agnes connects to our server-side Gemini backend scoped strictly to your authorized role records — providing neutral guidance and discrepancy scans.',
-    keyTakeaway: 'Agnes never fabricates approvals or overrides human decisions — every scan logs to an append-only audit trail.',
+      'Once signed in with Google or Phone OTP, Agnes connects to our authenticated backend scoped strictly to your authorized records for discrepancy audits and neutral dispute briefs.',
+    keyTakeaway:
+      'Agnes never fabricates approvals or overrides human decisions—every audit logs to an append-only trail.',
   },
 ];
 
@@ -101,7 +108,7 @@ const CONTEXT_TOPICS: TopicGuide[] = [
     id: 'cash',
     label: 'How does the 2-hour cash window work?',
     summary:
-      'After the Builder or Contractor enters the worker’s in-person 6-digit code, the status moves to CODE_VERIFIED (not yet confirmed). Only when the payer clicks Confirm Cash Payment does the 2-hour reversal window start. After 2 hours, the payment locks permanently.',
+      'After the Builder or Contractor enters the worker’s in-person 6-digit code, status moves to CODE_VERIFIED (not yet confirmed). Only when the payer clicks Confirm Cash Payment does the 2-hour reversal window begin before permanent lock.',
     sectionId: 'cash-experience',
     mood: 'warning',
   },
@@ -109,7 +116,7 @@ const CONTEXT_TOPICS: TopicGuide[] = [
     id: 'attendance',
     label: 'Why do verified shifts lock?',
     summary:
-      'Shift-bound 6-digit Attendance OTPs bind worker, project, and date together. Locking verified shifts protects both honest workers from wage cuts and accountable contractors from fabricated claims.',
+      'Shift-bound 6-digit Attendance OTPs link worker, site, and date together. Locking verified shifts protects workers from silent wage cuts and contractors from duplicate claims.',
     sectionId: 'capabilities',
     mood: 'thinking',
   },
@@ -117,17 +124,17 @@ const CONTEXT_TOPICS: TopicGuide[] = [
     id: 'privacy',
     label: 'How is worker KYC & contact data protected?',
     summary:
-      'Firestore security rules store only masked last-4 digits for KYC verification and isolate email, phone, and payout details inside owner-scoped private vaults.',
+      'Firestore security rules store only masked last-4 digits for identity verification and keep personal phone numbers, emails, and payout details inside owner-only private vaults.',
     sectionId: 'impact',
     mood: 'success',
   },
   {
     id: 'ai',
-    label: 'How do I chat with live Agnes AI?',
+    label: 'How do I use live Agnes AI?',
     summary:
-      'Live streaming Agnes AI runs behind authenticated server endpoints so Agnes can inspect only your real, authorized project records with zero cross-user leakage. Sign in with Google or Phone OTP to open the live Agnes drawer.',
+      'Live streaming Agnes AI operates behind authenticated server endpoints scoped strictly to your role’s authorized records. Sign in with Google or Phone OTP to launch the live assistant.',
     sectionId: 'meet-agnes',
-    mood: 'greeting',
+    mood: 'idle',
   },
 ];
 
@@ -157,11 +164,11 @@ export function HomeAgnesGuideDrawer({
   const [mode, setMode] = useState<'tour' | 'topics'>('tour');
   const [stopIdx, setStopIdx] = useState<number>(0);
   const [selectedTopicId, setSelectedTopicId] = useState<string>('cash');
-  const [activeFollowUpIdx, setActiveFollowUpIdx] = useState<number>(0);
+  const [selectedFollowUpIdx, setSelectedFollowUpIdx] = useState<number>(0);
 
   useEffect(() => {
     if (!open) return;
-    setActiveFollowUpIdx(0);
+    setSelectedFollowUpIdx(0);
     const targetStopKey = contextualTopic?.drawerStopId ?? initialTopic;
     if (targetStopKey) {
       const matchedStop = AGNES_TOUR_STOPS.findIndex(
@@ -185,8 +192,8 @@ export function HomeAgnesGuideDrawer({
 
   const currentStop = AGNES_TOUR_STOPS[stopIdx] ?? AGNES_TOUR_STOPS[0];
   const currentTopic = CONTEXT_TOPICS.find((t) => t.id === selectedTopicId) ?? CONTEXT_TOPICS[0];
-
-  const activeMood: AgnesState = mode === 'tour' ? currentStop.mood : currentTopic.mood;
+  const activeMood: AgnesState =
+    contextualTopic?.mood ?? (mode === 'tour' ? currentStop.mood : currentTopic.mood);
 
   useEffect(() => {
     if (open) {
@@ -203,31 +210,38 @@ export function HomeAgnesGuideDrawer({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] flex justify-end" role="dialog" aria-modal="true" aria-label="Agnes Guided Platform Experience">
+    <div
+      className="fixed inset-0 z-[80] flex justify-end"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Agnes Platform Guide"
+    >
       <div
-        className="fixed inset-0 bg-indigo-950/35 dark:bg-black/60 backdrop-blur-[2px]"
+        className="fixed inset-0 bg-black/35 dark:bg-black/65 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
-      <aside className="relative z-10 w-full max-w-[430px] h-full bg-[#FAF9FF] dark:bg-[#0B0C13] border-l border-indigo-200/80 dark:border-white/[0.12] text-slate-900 dark:text-zinc-100 flex flex-col shadow-2xl">
+      <aside className="relative z-10 w-full max-w-[420px] h-full bg-[#FAFAF9] dark:bg-[#08090F] border-l border-[#E7E5E4] dark:border-white/[0.1] text-[#171717] dark:text-zinc-100 flex flex-col shadow-xl">
         {/* Drawer Header */}
-        <div className="px-5 py-4 border-b border-indigo-100 dark:border-white/[0.08] bg-gradient-to-r from-cyan-50/90 via-indigo-50/85 to-fuchsia-50/75 dark:bg-none dark:bg-[#0F101A] flex items-center justify-between gap-3 shrink-0">
+        <div className="px-5 py-4 border-b border-[#E7E5E4] dark:border-white/[0.08] bg-white dark:bg-[#0D0E14] flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <AgnesMascot state={activeMood} size="sm" theme={theme} />
+            <div className="w-8 h-8 rounded-lg bg-[#FFF7ED] dark:bg-white/[0.05] border border-[#FED7AA] dark:border-white/[0.1] flex items-center justify-center overflow-hidden shrink-0">
+              <AgnesMascot state={activeMood} size="xs" theme={theme} interactive={false} />
+            </div>
             <div className="min-w-0">
-              <div className="font-display text-base font-bold text-slate-950 dark:text-white truncate">
-                Agnes · Guided Experience
+              <div className="text-sm font-semibold text-[#171717] dark:text-white truncate">
+                Agnes Platform Guide
               </div>
-              <div className="font-mono text-[10px] uppercase tracking-wider text-indigo-700 dark:text-zinc-400">
-                Interactive Tour &amp; Platform Guide
+              <div className="text-[11px] text-[#737373] dark:text-zinc-400">
+                Interactive product walkthrough
               </div>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close Agnes Guided Experience"
-            className="p-2 rounded-lg text-slate-500 hover:text-slate-950 hover:bg-indigo-100/70 dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.07] transition-colors cursor-pointer"
+            aria-label="Close Agnes Platform Guide"
+            className="p-1.5 rounded-lg text-[#737373] hover:text-[#171717] hover:bg-[#F5F5F4] dark:text-zinc-400 dark:hover:text-white dark:hover:bg-white/[0.08] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -235,65 +249,72 @@ export function HomeAgnesGuideDrawer({
 
         {/* Mode Switcher */}
         <div className="px-5 pt-4 shrink-0">
-          <div className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-indigo-50/80 border border-indigo-200/80 dark:bg-[#07080D] dark:border-white/[0.08]">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-[#F5F5F4] dark:bg-white/[0.04] border border-[#E7E5E4] dark:border-white/[0.1]">
             <button
               type="button"
               onClick={() => setMode('tour')}
-              className={`py-2 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`py-1.5 rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                 mode === 'tour'
-                  ? 'bb-vibrant-cta text-white'
-                  : 'text-slate-600 hover:text-indigo-950 dark:text-zinc-400 dark:hover:text-white'
+                  ? 'bg-white dark:bg-red-600/20 text-[#171717] dark:text-white dark:border dark:border-red-500/40 shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                  : 'text-[#737373] hover:text-[#171717] dark:text-zinc-400 dark:hover:text-zinc-200'
               }`}
             >
-              <Compass className="w-3.5 h-3.5" />
-              <span>6-Stop Guided Tour</span>
+              <Compass className={`w-3.5 h-3.5 ${mode === 'tour' ? 'text-[#EA580C] dark:text-red-400' : ''}`} />
+              <span>Guided Tour</span>
             </button>
             <button
               type="button"
               onClick={() => setMode('topics')}
-              className={`py-2 rounded-lg text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+              className={`py-1.5 rounded-md text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                 mode === 'topics'
-                  ? 'bb-vibrant-cta text-white'
-                  : 'text-slate-600 hover:text-indigo-950 dark:text-zinc-400 dark:hover:text-white'
+                  ? 'bg-white dark:bg-red-600/20 text-[#171717] dark:text-white dark:border dark:border-red-500/40 shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+                  : 'text-[#737373] hover:text-[#171717] dark:text-zinc-400 dark:hover:text-zinc-200'
               }`}
             >
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className={`w-3.5 h-3.5 ${mode === 'topics' ? 'text-[#EA580C] dark:text-red-400' : ''}`} />
               <span>Quick Answers</span>
             </button>
           </div>
         </div>
 
-        {/* Independent Scrollable Content Body */}
+        {/* Content Body */}
         <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
+          {/* Contextual Topic Card when opened from AgnesContextualGuide */}
           {contextualTopic && (
-            <div className="rounded-2xl border border-violet-300/80 bg-gradient-to-br from-cyan-50/75 via-indigo-50/75 to-fuchsia-50/75 dark:bg-none dark:border-red-500/30 dark:bg-red-600/[0.08] p-4 space-y-3">
-              <div className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-wider text-indigo-700 dark:text-red-300 font-semibold">
-                <span>Contextual Follow-Up · {contextualTopic.label}</span>
+            <div className="rounded-xl border border-[#FED7AA] dark:border-red-500/35 bg-[#FFF7ED] dark:bg-red-950/20 p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-[#EA580C] dark:text-red-400">
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>{contextualTopic.label}</span>
+                </span>
+                <span className="text-[#9A3412] dark:text-zinc-400">{contextualTopic.offerText}</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-800 dark:text-zinc-200 leading-relaxed">
+              <p className="text-xs text-[#171717] dark:text-zinc-200 leading-relaxed">
                 {contextualTopic.message}
               </p>
-              {contextualTopic.followUps.length > 0 && (
-                <div className="space-y-2 pt-1">
+              {contextualTopic.followUps && contextualTopic.followUps.length > 0 && (
+                <div className="space-y-2 pt-2 border-t border-[#FED7AA]/80 dark:border-white/[0.08]">
                   <div className="flex flex-wrap gap-1.5">
                     {contextualTopic.followUps.map((fu, idx) => (
                       <button
                         key={fu.question}
                         type="button"
-                        onClick={() => setActiveFollowUpIdx(idx)}
-                        className={`px-2.5 py-1.5 rounded-lg text-[11px] font-medium border text-left transition-all cursor-pointer ${
-                          activeFollowUpIdx === idx
-                            ? 'bb-vibrant-cta border-transparent text-white'
-                            : 'bg-white/95 border-indigo-200 text-slate-700 hover:border-indigo-400 dark:bg-[#08090F] dark:border-white/10 dark:text-zinc-300 dark:hover:border-white/25'
+                        onClick={() => setSelectedFollowUpIdx(idx)}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors cursor-pointer ${
+                          selectedFollowUpIdx === idx
+                            ? 'bg-[#EA580C] border-[#EA580C] text-white dark:bg-red-600 dark:border-red-500'
+                            : 'bg-white border-[#FED7AA] text-[#9A3412] hover:bg-[#FFEDD5] dark:bg-white/[0.04] dark:border-white/[0.1] dark:text-zinc-300 dark:hover:bg-white/[0.08]'
                         }`}
                       >
                         {fu.question}
                       </button>
                     ))}
                   </div>
-                  <div className="rounded-xl bg-white/95 border border-indigo-100 dark:bg-[#08090F] dark:border-white/[0.08] p-3 text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
-                    {contextualTopic.followUps[activeFollowUpIdx]?.answer}
-                  </div>
+                  {contextualTopic.followUps[selectedFollowUpIdx] && (
+                    <p className="text-xs text-[#737373] dark:text-zinc-300 bg-white/90 dark:bg-[#0B0C13] rounded-lg p-3 border border-[#E7E5E4] dark:border-white/[0.08] leading-relaxed">
+                      {contextualTopic.followUps[selectedFollowUpIdx].answer}
+                    </p>
+                  )}
                 </div>
               )}
             </div>
@@ -301,48 +322,48 @@ export function HomeAgnesGuideDrawer({
 
           {mode === 'tour' ? (
             <div className="space-y-4">
-              {/* Progress Rail */}
+              {/* Progress Bar */}
               <div className="grid grid-cols-6 gap-1.5">
                 {AGNES_TOUR_STOPS.map((stop, idx) => (
                   <button
                     key={stop.id}
                     type="button"
                     onClick={() => handleNavigateStop(idx)}
-                    aria-label={`Jump to tour stop ${idx + 1}: ${stop.title}`}
-                    className={`h-1.5 rounded-full transition-colors cursor-pointer ${
+                    aria-label={`Jump to stop ${idx + 1}: ${stop.title}`}
+                    className={`h-1 rounded-full transition-colors cursor-pointer ${
                       idx === stopIdx
-                        ? 'bg-gradient-to-r from-cyan-500 via-indigo-600 to-pink-500 dark:bg-none dark:bg-red-500'
+                        ? 'bg-[#EA580C] dark:bg-red-500'
                         : idx < stopIdx
-                          ? 'bg-emerald-500/80 dark:bg-emerald-500/70'
-                          : 'bg-indigo-200/80 dark:bg-white/15'
+                          ? 'bg-[#15803D] dark:bg-emerald-500'
+                          : 'bg-[#E7E5E4] dark:bg-white/[0.1]'
                     }`}
                   />
                 ))}
               </div>
 
-              <div className="rounded-2xl border border-indigo-200/80 dark:border-white/[0.1] bg-white/95 dark:bg-[#08090F] p-5 space-y-4 shadow-xs dark:shadow-none">
+              <div className="rounded-xl border border-[#E7E5E4] dark:border-white/[0.1] bg-white dark:bg-[#0D0E14] p-5 space-y-3.5">
                 <div className="flex items-center justify-between text-[11px] font-mono">
-                  <span className="text-indigo-600 dark:text-red-400 font-semibold">
-                    TOUR STOP {currentStop.stepLabel}
+                  <span className="text-[#EA580C] dark:text-red-400 font-medium">
+                    Step {currentStop.stepLabel}
                   </span>
-                  <span className="text-slate-500 dark:text-zinc-500 uppercase">#{currentStop.sectionId}</span>
+                  <span className="text-[#737373] dark:text-zinc-500">#{currentStop.sectionId}</span>
                 </div>
-                <h3 className="font-display text-xl font-bold text-slate-950 dark:text-white">
+                <h3 className="text-base font-semibold text-[#171717] dark:text-white">
                   {currentStop.title}
                 </h3>
-                <p className="text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#737373] dark:text-zinc-400 leading-relaxed">
                   {currentStop.explanation}
                 </p>
-                <div className="rounded-xl bg-gradient-to-r from-cyan-50/75 via-indigo-50/65 to-violet-50/75 border border-indigo-200/70 dark:bg-none dark:bg-white/[0.03] dark:border-white/[0.08] p-3.5 text-xs text-slate-700 dark:text-zinc-300 leading-relaxed">
-                  <span className="font-semibold text-indigo-950 dark:text-white">Try this: </span>
+                <div className="rounded-lg bg-[#FAFAF9] dark:bg-[#090A10] border border-[#E7E5E4] dark:border-white/[0.08] p-3 text-xs text-[#737373] dark:text-zinc-300 leading-relaxed">
+                  <span className="font-medium text-[#171717] dark:text-white">Note: </span>
                   {currentStop.keyTakeaway}
                 </div>
                 <button
                   type="button"
                   onClick={() => onJumpToSection(currentStop.sectionId)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-xs font-semibold text-indigo-900 dark:bg-white/[0.06] dark:hover:bg-white/[0.11] dark:border-white/15 dark:text-white inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2 px-3.5 rounded-lg bg-[#FAFAF9] hover:bg-[#FFF7ED] border border-[#E7E5E4] hover:border-[#FED7AA] text-xs font-medium text-[#171717] dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/[0.1] dark:text-zinc-100 inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
-                  <span>Scroll to This Section</span>
+                  <span>Jump to section</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -352,7 +373,7 @@ export function HomeAgnesGuideDrawer({
                   type="button"
                   onClick={() => handleNavigateStop(stopIdx - 1)}
                   disabled={stopIdx === 0}
-                  className="px-3.5 py-2 rounded-xl border border-indigo-200 bg-white hover:bg-indigo-50 dark:border-white/15 dark:bg-white/[0.04] dark:hover:bg-white/[0.08] disabled:opacity-40 text-xs font-semibold text-indigo-900 dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3.5 py-2 rounded-lg border border-[#E7E5E4] dark:border-white/[0.12] bg-white dark:bg-white/[0.04] hover:bg-[#F5F5F4] dark:hover:bg-white/[0.08] disabled:opacity-40 text-xs font-medium text-[#171717] dark:text-zinc-200 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Previous</span>
@@ -361,16 +382,16 @@ export function HomeAgnesGuideDrawer({
                   type="button"
                   onClick={() => handleNavigateStop(stopIdx + 1)}
                   disabled={stopIdx === AGNES_TOUR_STOPS.length - 1}
-                  className="bb-vibrant-cta px-4 py-2 rounded-xl disabled:opacity-40 text-xs font-semibold text-white inline-flex items-center gap-1.5 cursor-pointer transition-all"
+                  className="px-4 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 disabled:opacity-40 text-xs font-medium text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <span>Next Stop</span>
+                  <span>Next</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
           ) : (
-            <div className="space-y-4">
-              <div className="space-y-2">
+            <div className="space-y-3.5">
+              <div className="space-y-1.5">
                 {CONTEXT_TOPICS.map((topic) => {
                   const active = topic.id === selectedTopicId;
                   return (
@@ -378,10 +399,10 @@ export function HomeAgnesGuideDrawer({
                       key={topic.id}
                       type="button"
                       onClick={() => setSelectedTopicId(topic.id)}
-                      className={`w-full text-left px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                      className={`w-full text-left px-3.5 py-2.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                         active
-                          ? 'bg-gradient-to-r from-cyan-50 via-indigo-50 to-violet-50 border-indigo-400 text-indigo-950 dark:bg-none dark:bg-red-600/15 dark:border-red-500/50 dark:text-white'
-                          : 'bg-white/95 border-indigo-100 text-slate-700 hover:border-indigo-300 dark:bg-[#08090F] dark:border-white/[0.08] dark:text-zinc-300 dark:hover:border-white/20'
+                          ? 'bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] dark:bg-red-600/18 dark:border-red-500/40 dark:text-white'
+                          : 'bg-white border-[#E7E5E4] text-[#171717] hover:bg-[#FAFAF9] dark:bg-[#0D0E14] dark:border-white/[0.08] dark:text-zinc-300 dark:hover:bg-white/[0.05]'
                       }`}
                     >
                       {topic.label}
@@ -390,34 +411,34 @@ export function HomeAgnesGuideDrawer({
                 })}
               </div>
 
-              <div className="rounded-xl border border-indigo-200/80 dark:border-white/[0.1] bg-white/95 dark:bg-[#08090F] p-4 space-y-3">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-indigo-600 dark:text-red-400 font-semibold">
-                  Verified Platform Guide
+              <div className="rounded-xl border border-[#E7E5E4] dark:border-white/[0.1] bg-white dark:bg-[#0D0E14] p-4 space-y-2.5">
+                <div className="text-[11px] font-medium text-[#EA580C] dark:text-red-400">
+                  Platform Reference
                 </div>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-zinc-300 leading-relaxed">
+                <p className="text-xs sm:text-[13px] text-[#737373] dark:text-zinc-300 leading-relaxed">
                   {currentTopic.summary}
                 </p>
                 <button
                   type="button"
                   onClick={() => onJumpToSection(currentTopic.sectionId)}
-                  className="text-xs font-semibold text-indigo-600 hover:text-violet-700 dark:text-red-400 dark:hover:text-red-300 inline-flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-medium text-[#EA580C] hover:text-[#C2410C] dark:text-red-400 dark:hover:text-red-300 inline-flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Jump to interactive demo</span>
+                  <span>View section</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
           )}
 
-          {/* Honest Live Agnes Gemini AI Gateway */}
-          <div className="rounded-2xl border border-indigo-200/85 dark:border-white/[0.1] bg-gradient-to-br from-white via-indigo-50/45 to-pink-50/40 dark:bg-none dark:bg-[#0E1019] p-4 space-y-3">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-950 dark:text-white">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+          {/* Live Agnes AI Authentication Card (No GEMINI READY badge) */}
+          <div className="rounded-xl border border-[#E7E5E4] dark:border-white/[0.1] bg-white dark:bg-[#0D0E14] p-4 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[#171717] dark:text-white">
+              <ShieldCheck className="w-4 h-4 text-[#15803D] dark:text-emerald-400 shrink-0" />
               <span>Live Agnes AI (Authenticated Workspace)</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-zinc-400 leading-relaxed">
-              This homepage guide is interactive documentation — never a fake chatbot. Sign in to
-              open the real streaming Agnes AI drawer scoped strictly to your live site records.
+            <p className="text-xs text-[#737373] dark:text-zinc-400 leading-relaxed">
+              Sign in to open the live streaming Agnes AI assistant scoped strictly to your
+              authorized site records.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
@@ -426,7 +447,7 @@ export function HomeAgnesGuideDrawer({
                   onClose();
                   onSignInGoogle();
                 }}
-                className="bb-vibrant-cta px-3.5 py-2.5 rounded-xl text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                className="px-3.5 py-2 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
                 <KeyRound className="w-3.5 h-3.5" />
                 <span>Sign in with Google</span>
@@ -437,9 +458,9 @@ export function HomeAgnesGuideDrawer({
                   onClose();
                   onSignInPhone();
                 }}
-                className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-indigo-50 border border-indigo-200 text-indigo-900 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] dark:border-white/15 dark:text-zinc-100 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3.5 py-2 rounded-lg bg-[#FAFAF9] hover:bg-[#F5F5F4] border border-[#E7E5E4] text-[#171717] dark:bg-white/[0.04] dark:hover:bg-white/[0.08] dark:border-white/[0.12] dark:text-zinc-100 text-xs font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Smartphone className="w-3.5 h-3.5 text-violet-600 dark:text-red-400" />
+                <Smartphone className="w-3.5 h-3.5 text-[#737373] dark:text-zinc-400" />
                 <span>Phone OTP Sign-In</span>
               </button>
             </div>
@@ -448,93 +469,5 @@ export function HomeAgnesGuideDrawer({
       </aside>
     </div>,
     document.body,
-  );
-}
-
-interface AgnesFirstVisitGreetingProps {
-  onStartTour: () => void;
-}
-
-export function AgnesFirstVisitGreeting({ onStartTour }: AgnesFirstVisitGreetingProps) {
-  const { theme } = useTheme();
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    try {
-      const dismissed = window.sessionStorage.getItem('bb_agnes_greeting_dismissed');
-      if (!dismissed) {
-        const timer = window.setTimeout(() => setVisible(true), 1600);
-        return () => window.clearTimeout(timer);
-      }
-    } catch {
-      // ignore storage errors
-    }
-    return undefined;
-  }, []);
-
-  const dismiss = () => {
-    setVisible(false);
-    try {
-      window.sessionStorage.setItem('bb_agnes_greeting_dismissed', '1');
-    } catch {
-      // ignore
-    }
-  };
-
-  if (!visible) return null;
-
-  return (
-    <div
-      role="region"
-      aria-label="Agnes welcome guide prompt"
-      className="fixed bottom-5 right-5 z-40 w-[calc(100vw-2.5rem)] max-w-xs rounded-2xl border border-indigo-200/85 dark:border-white/[0.14] bg-white/95 dark:bg-[#0D0F18] backdrop-blur-md p-4 shadow-[0_20px_50px_rgba(79,70,229,0.22)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.65)] text-slate-900 dark:text-zinc-100"
-    >
-      <div className="flex items-start gap-3">
-        <AgnesMascot state="greeting" size="sm" theme={theme} />
-        <div className="flex-1 min-w-0 space-y-2">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <div className="font-display text-sm font-bold text-slate-950 dark:text-white">
-                Hi, I&apos;m Agnes
-              </div>
-              <div className="font-mono text-[10px] text-indigo-600 dark:text-red-400 uppercase tracking-wider font-semibold">
-                Brithak Bandhu Guide
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={dismiss}
-              aria-label="Dismiss Agnes greeting"
-              className="p-1 rounded-md text-slate-400 hover:text-slate-900 hover:bg-indigo-50 dark:text-zinc-500 dark:hover:text-white dark:hover:bg-white/[0.07] cursor-pointer"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-          <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">
-            Want a quick 6-stop interactive tour of our Attendance OTP lock, 6-digit cash handover,
-            and role workspaces?
-          </p>
-          <div className="flex items-center gap-2 pt-0.5">
-            <button
-              type="button"
-              onClick={() => {
-                dismiss();
-                onStartTour();
-              }}
-              className="bb-vibrant-cta px-3 py-1.5 rounded-lg text-white text-xs font-semibold cursor-pointer transition-all"
-            >
-              Start Guided Tour
-            </button>
-            <button
-              type="button"
-              onClick={dismiss}
-              className="px-2.5 py-1.5 rounded-lg text-xs text-slate-500 hover:text-slate-900 dark:text-zinc-400 dark:hover:text-white cursor-pointer transition-colors"
-            >
-              Explore solo
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }

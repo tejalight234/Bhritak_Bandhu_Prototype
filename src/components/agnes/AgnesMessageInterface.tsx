@@ -73,24 +73,24 @@ export function AgnesMessageInterface({
           <div className="space-y-3 py-6">
             <div
               className={`flex items-center gap-2.5 text-xs ${
-                isLight ? 'text-zinc-600' : 'text-zinc-400'
+                isLight ? 'text-[#737373]' : 'text-zinc-400'
               }`}
             >
               <Loader2
                 className={`w-4 h-4 animate-spin shrink-0 ${
-                  isLight ? 'text-red-700' : 'text-red-400'
+                  isLight ? 'text-[#EA580C]' : 'text-red-400'
                 }`}
               />
               <span>Loading your conversation history...</span>
             </div>
             <div
-              className={`h-16 rounded-xl animate-pulse ${
-                isLight ? 'bg-zinc-900/5' : 'bg-white/[0.04]'
+              className={`h-16 rounded-lg animate-pulse ${
+                isLight ? 'bg-[#F5F5F4]' : 'bg-white/[0.06]'
               }`}
             />
             <div
-              className={`h-12 w-3/4 ml-auto rounded-xl animate-pulse ${
-                isLight ? 'bg-zinc-900/5' : 'bg-white/[0.04]'
+              className={`h-12 w-3/4 ml-auto rounded-lg animate-pulse ${
+                isLight ? 'bg-[#F5F5F4]' : 'bg-white/[0.06]'
               }`}
             />
           </div>
@@ -105,18 +105,18 @@ export function AgnesMessageInterface({
                   className={`flex flex-col ${isUser ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-xl px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words ${
+                    className={`max-w-[88%] rounded-lg px-4 py-3 text-sm leading-relaxed whitespace-pre-wrap break-words ${
                       isUser
                         ? isLight
-                          ? 'bg-red-700 text-white'
-                          : 'bg-red-600 text-white font-medium'
+                          ? 'bg-[#EA580C] text-white'
+                          : 'bg-red-600 text-white shadow-[0_6px_18px_rgba(220,38,38,0.22)]'
                         : m.isError
                           ? isLight
-                            ? 'bg-rose-50 border border-rose-200 text-rose-900'
-                            : 'bg-rose-950/40 border border-rose-500/35 text-rose-100'
+                            ? 'bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C]'
+                            : 'bg-red-950/35 border border-red-900/50 text-red-200'
                           : isLight
-                            ? 'bg-[#FAF9F6] border border-zinc-900/10 text-zinc-900'
-                            : 'bg-white/[0.05] border border-white/[0.11] text-zinc-100'
+                            ? 'bg-[#FAFAF9] border border-[#E7E5E4] text-[#171717]'
+                            : 'bg-[#0D0E14] border border-white/[0.1] text-zinc-100'
                     }`}
                   >
                     {m.text}
@@ -124,7 +124,7 @@ export function AgnesMessageInterface({
                       <span
                         aria-hidden="true"
                         className={`inline-block w-1.5 h-4 ml-1 align-middle rounded-xs animate-pulse ${
-                          isLight ? 'bg-red-700' : 'bg-red-400'
+                          isLight ? 'bg-[#EA580C]' : 'bg-red-400'
                         }`}
                       />
                     )}
@@ -132,16 +132,12 @@ export function AgnesMessageInterface({
 
                   {/* Subtle metadata row: tool checks + timestamp */}
                   {((!isUser && m.toolsUsed && m.toolsUsed.length > 0) || timeLabel) && (
-                    <div
-                      className={`mt-1 px-1 flex flex-wrap items-center gap-2 text-[11px] ${
-                        isLight ? 'text-zinc-500' : 'text-zinc-500'
-                      }`}
-                    >
+                    <div className="mt-1 px-1 flex flex-wrap items-center gap-2 text-[11px] text-[#737373] dark:text-zinc-500">
                       {!isUser && m.toolsUsed && m.toolsUsed.length > 0 && (
                         <span className="inline-flex items-center gap-1">
                           <ShieldCheck
                             className={`w-3 h-3 ${
-                              isLight ? 'text-emerald-700' : 'text-emerald-400'
+                              isLight ? 'text-[#15803D]' : 'text-emerald-400'
                             }`}
                           />
                           <span>
@@ -159,12 +155,12 @@ export function AgnesMessageInterface({
             {sending && (!hasStreamingMessage || activeToolNote) && (
               <div
                 className={`flex items-center gap-2.5 text-xs ${
-                  isLight ? 'text-zinc-600' : 'text-zinc-400'
+                  isLight ? 'text-[#737373]' : 'text-zinc-400'
                 }`}
               >
                 <Loader2
                   className={`w-4 h-4 animate-spin shrink-0 ${
-                    isLight ? 'text-red-700' : 'text-red-400'
+                    isLight ? 'text-[#EA580C]' : 'text-red-400'
                   }`}
                 />
                 <span>
@@ -182,8 +178,8 @@ export function AgnesMessageInterface({
                   onClick={onRetryLast}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                     isLight
-                      ? 'bg-white border-zinc-900/15 text-zinc-800 hover:bg-zinc-100'
-                      : 'bg-white/[0.05] border-white/15 text-zinc-200 hover:bg-white/10'
+                      ? 'bg-white border-[#E7E5E4] text-[#171717] hover:bg-[#F5F5F4]'
+                      : 'bg-white/[0.05] border-white/[0.1] text-zinc-200 hover:bg-white/[0.09]'
                   }`}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -199,7 +195,7 @@ export function AgnesMessageInterface({
       {/* Contextual Role-Aware Suggested Follow-Up Prompts */}
       <div
         className={`px-6 py-3 border-t flex flex-wrap gap-2 ${
-          isLight ? 'border-zinc-900/10 bg-[#FAF9F6]' : 'border-white/[0.08] bg-[#0B0C12]'
+          isLight ? 'border-[#E7E5E4] bg-[#FAFAF9]' : 'border-white/[0.08] bg-[#07070B]'
         }`}
       >
         {suggestions.map((prompt) => (
@@ -208,10 +204,10 @@ export function AgnesMessageInterface({
             type="button"
             disabled={sending || loadingHistory}
             onClick={() => onSelectSuggestion(prompt)}
-            className={`text-xs rounded-lg px-3 py-1.5 transition-colors text-left cursor-pointer disabled:opacity-50 ${
+            className={`text-xs rounded-md px-3 py-1.5 transition-colors text-left cursor-pointer disabled:opacity-50 ${
               isLight
-                ? 'text-zinc-900 bg-white hover:bg-zinc-100 border border-zinc-900/12 hover:border-red-600/45'
-                : 'text-zinc-200 hover:text-white bg-white/[0.04] hover:bg-white/[0.09] border border-white/10 hover:border-red-500/45'
+                ? 'text-[#171717] bg-white hover:bg-[#FFF7ED] border border-[#E7E5E4] hover:border-[#FED7AA]'
+                : 'text-zinc-200 hover:text-white bg-white/[0.04] hover:bg-red-600/15 border border-white/[0.1] hover:border-red-500/35'
             }`}
           >
             {prompt}
@@ -222,7 +218,7 @@ export function AgnesMessageInterface({
       <form
         onSubmit={onSubmit}
         className={`p-4 border-t flex items-center gap-2 ${
-          isLight ? 'border-zinc-900/10 bg-white' : 'border-white/10 bg-[#07070B]'
+          isLight ? 'border-[#E7E5E4] bg-white' : 'border-white/[0.08] bg-[#0D0E14]'
         }`}
       >
         <input
@@ -236,7 +232,7 @@ export function AgnesMessageInterface({
           disabled={loadingHistory}
           className={`flex-1 rounded-lg px-3.5 py-2.5 text-sm disabled:opacity-60 ${
             isLight
-              ? 'bb-glass-light-input placeholder:text-zinc-400'
+              ? 'bb-glass-light-input placeholder:text-[#737373]'
               : 'bb-glass-dark-input placeholder:text-zinc-500'
           }`}
         />
@@ -244,10 +240,10 @@ export function AgnesMessageInterface({
           <button
             type="button"
             onClick={onStopStreaming}
-            className={`min-w-[44px] min-h-[44px] px-3 rounded-lg flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`min-w-[42px] min-h-[42px] px-3 rounded-lg flex items-center justify-center gap-1.5 text-xs font-medium transition-colors cursor-pointer ${
               isLight
-                ? 'bg-zinc-900 hover:bg-zinc-800 text-white'
-                : 'bg-zinc-200 hover:bg-white text-zinc-950'
+                ? 'bg-[#171717] hover:bg-zinc-800 text-white'
+                : 'bg-zinc-100 hover:bg-white text-zinc-950'
             }`}
             aria-label="Stop Agnes response"
           >
@@ -258,10 +254,10 @@ export function AgnesMessageInterface({
           <button
             type="submit"
             disabled={sending || loadingHistory || !input.trim()}
-            className={`min-w-[44px] min-h-[44px] rounded-lg disabled:opacity-40 flex items-center justify-center transition-colors cursor-pointer ${
+            className={`min-w-[42px] min-h-[42px] rounded-lg text-white disabled:opacity-40 flex items-center justify-center transition-colors cursor-pointer ${
               isLight
-                ? 'bg-red-700 hover:bg-red-800 text-white'
-                : 'bg-red-600 hover:bg-red-500 text-white'
+                ? 'bg-[#EA580C] hover:bg-[#C2410C]'
+                : 'bg-red-600 hover:bg-red-500 shadow-[0_6px_18px_rgba(220,38,38,0.28)]'
             }`}
             aria-label="Send message to Agnes"
           >

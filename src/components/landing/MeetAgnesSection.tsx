@@ -94,17 +94,17 @@ export function MeetAgnesSection({
       id="meet-agnes"
       data-agnes-topic="agnes-ai"
       aria-labelledby="meet-agnes-heading"
-      className="bb-ma-section relative overflow-hidden border-t border-indigo-200/75 dark:border-white/[0.08]"
+      className="bb-ma-section relative overflow-hidden border-t border-[#E7E5E4] dark:border-white/[0.08]"
     >
-      {/* Strictly section-scoped studio CSS (Vibrant Light default + preserved Dark Mode under .dark) */}
+      {/* Strictly section-scoped studio CSS (Orange & White Light default + preserved original Dark Mode under .dark) */}
       <style>{`
         .bb-ma-section {
           background:
-            radial-gradient(60% 52% at 18% 16%, rgba(6, 182, 212, 0.14) 0%, transparent 62%),
-            radial-gradient(56% 50% at 84% 20%, rgba(139, 92, 246, 0.14) 0%, transparent 62%),
-            radial-gradient(52% 44% at 62% 88%, rgba(236, 72, 153, 0.10) 0%, transparent 62%),
-            radial-gradient(44% 38% at 14% 84%, rgba(251, 146, 60, 0.09) 0%, transparent 62%),
-            linear-gradient(180deg, #FAF9FF 0%, #FFFFFF 52%, #F5F7FF 100%);
+            radial-gradient(60% 52% at 18% 16%, rgba(234, 88, 12, 0.09) 0%, transparent 62%),
+            radial-gradient(56% 50% at 84% 20%, rgba(249, 115, 22, 0.09) 0%, transparent 62%),
+            radial-gradient(52% 44% at 62% 88%, rgba(251, 146, 60, 0.08) 0%, transparent 62%),
+            radial-gradient(44% 38% at 14% 84%, rgba(253, 186, 116, 0.10) 0%, transparent 62%),
+            linear-gradient(180deg, #FAFAF9 0%, #FFFFFF 52%, #FAFAF9 100%);
         }
         .dark .bb-ma-section {
           background: none;
@@ -112,10 +112,10 @@ export function MeetAgnesSection({
         }
         .bb-ma-ambient-stage {
           background:
-            radial-gradient(56% 52% at 50% 42%, rgba(6, 182, 212, 0.18) 0%, rgba(139, 92, 246, 0.13) 42%, rgba(255, 255, 255, 0) 74%),
-            radial-gradient(46% 42% at 78% 20%, rgba(236, 72, 153, 0.14) 0%, transparent 66%),
-            radial-gradient(44% 40% at 22% 76%, rgba(251, 146, 60, 0.11) 0%, transparent 66%),
-            linear-gradient(180deg, #F1F8FF 0%, #FAF8FF 52%, #FFF6FA 100%);
+            radial-gradient(56% 52% at 50% 42%, rgba(234, 88, 12, 0.12) 0%, rgba(249, 115, 22, 0.08) 42%, rgba(255, 255, 255, 0) 74%),
+            radial-gradient(46% 42% at 78% 20%, rgba(251, 146, 60, 0.11) 0%, transparent 66%),
+            radial-gradient(44% 40% at 22% 76%, rgba(253, 186, 116, 0.12) 0%, transparent 66%),
+            linear-gradient(180deg, #FFFBF7 0%, #FFFFFF 52%, #FFF7ED 100%);
         }
         .dark .bb-ma-ambient-stage {
           background:
@@ -125,8 +125,8 @@ export function MeetAgnesSection({
         }
         .bb-ma-chamber-grid {
           background-image:
-            linear-gradient(rgba(79, 70, 229, 0.075) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(79, 70, 229, 0.075) 1px, transparent 1px);
+            linear-gradient(rgba(234, 88, 12, 0.075) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(234, 88, 12, 0.075) 1px, transparent 1px);
           background-size: 44px 44px;
           mask-image: radial-gradient(72% 68% at 50% 48%, rgba(0, 0, 0, 0.9) 0%, transparent 82%);
           -webkit-mask-image: radial-gradient(72% 68% at 50% 48%, rgba(0, 0, 0, 0.9) 0%, transparent 82%);
@@ -137,14 +137,14 @@ export function MeetAgnesSection({
             linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
         }
         .bb-ma-primary-btn {
-          background: linear-gradient(135deg, #06B6D4 0%, #2563EB 38%, #7C3AED 74%, #EC4899 100%);
-          box-shadow: 0 14px 34px -12px rgba(79, 70, 229, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+          background: linear-gradient(135deg, #EA580C 0%, #F97316 58%, #FB923C 100%);
+          box-shadow: 0 14px 34px -12px rgba(234, 88, 12, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
           transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, filter 220ms ease;
         }
         .bb-ma-primary-btn:hover {
           transform: translateY(-1px);
-          filter: brightness(1.06);
-          box-shadow: 0 18px 40px -10px rgba(124, 58, 237, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+          filter: brightness(1.04);
+          box-shadow: 0 18px 40px -10px rgba(234, 88, 12, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
         .dark .bb-ma-primary-btn {
           background: linear-gradient(135deg, #E14942 0%, #DC2626 58%, #B91C1C 100%);
@@ -157,14 +157,14 @@ export function MeetAgnesSection({
           transform: translateY(0px);
         }
         .bb-ma-secondary-btn {
-          background: rgba(255, 255, 255, 0.92);
-          border: 1px solid rgba(129, 140, 248, 0.42);
-          box-shadow: 0 10px 24px -14px rgba(79, 70, 229, 0.28);
+          background: rgba(255, 255, 255, 0.94);
+          border: 1px solid #E7E5E4;
+          box-shadow: 0 10px 24px -14px rgba(234, 88, 12, 0.18);
           transition: border-color 200ms ease, background-color 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
         }
         .bb-ma-secondary-btn:hover {
-          background: #EEF2FF;
-          border-color: rgba(99, 102, 241, 0.72);
+          background: #FFF7ED;
+          border-color: #FED7AA;
           transform: translateY(-1px);
         }
         .dark .bb-ma-secondary-btn {
@@ -193,18 +193,18 @@ export function MeetAgnesSection({
       {/* Whisper-quiet atmospheric horizon wash */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/40 dark:via-white/[0.12] to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#EA580C]/35 dark:via-white/[0.12] to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.12),transparent_68%)] dark:bg-[radial-gradient(circle,rgba(225,73,66,0.065),transparent_68%)]"
+        className="pointer-events-none absolute -top-32 left-1/4 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(234,88,12,0.10),transparent_68%)] dark:bg-[radial-gradient(circle,rgba(225,73,66,0.065),transparent_68%)]"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 py-24 sm:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-center">
           {/* LEFT 6 COLS: FUTURISTIC 3D OBSERVATION CHAMBER (VISUAL CENTREPIECE) */}
           <div className="lg:col-span-6">
-            <div className="bb-ma-ambient-stage relative rounded-2xl border border-indigo-200/85 dark:border-white/[0.085] shadow-[0_28px_64px_-30px_rgba(79,70,229,0.28)] dark:shadow-none overflow-hidden">
+            <div className="bb-ma-ambient-stage relative rounded-2xl border border-[#E7E5E4] dark:border-white/[0.085] shadow-[0_28px_64px_-30px_rgba(234,88,12,0.2)] dark:shadow-none overflow-hidden">
               {/* Subtle optical drafting grid faded toward edges */}
               <div
                 aria-hidden="true"
@@ -214,27 +214,27 @@ export function MeetAgnesSection({
               {/* Precision architectural corner calibration brackets */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-4 left-4 w-3.5 h-3.5 border-t border-l border-indigo-400/55 dark:border-white/20"
+                className="pointer-events-none absolute top-4 left-4 w-3.5 h-3.5 border-t border-l border-[#EA580C]/45 dark:border-white/20"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute top-4 right-4 w-3.5 h-3.5 border-t border-r border-indigo-400/55 dark:border-white/20"
+                className="pointer-events-none absolute top-4 right-4 w-3.5 h-3.5 border-t border-r border-[#EA580C]/45 dark:border-white/20"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-14 left-4 w-3.5 h-3.5 border-b border-l border-indigo-400/45 dark:border-white/15"
+                className="pointer-events-none absolute bottom-14 left-4 w-3.5 h-3.5 border-b border-l border-[#EA580C]/40 dark:border-white/15"
               />
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-14 right-4 w-3.5 h-3.5 border-b border-r border-indigo-400/45 dark:border-white/15"
+                className="pointer-events-none absolute bottom-14 right-4 w-3.5 h-3.5 border-b border-r border-[#EA580C]/40 dark:border-white/15"
               />
 
               {/* Minimal top chamber telemetry strip (solid/transparent, zero backdrop-filter over WebGL) */}
               <div className="pointer-events-none absolute top-5 inset-x-6 z-10 flex items-center justify-between gap-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-indigo-700 dark:text-zinc-400 font-semibold">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#EA580C] dark:text-zinc-400 font-semibold">
                   AGNES · OBSERVATION CHAMBER
                 </span>
-                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-slate-800 dark:text-zinc-300 font-semibold">
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[#171717] dark:text-zinc-300 font-semibold">
                   <span
                     className="w-1.5 h-1.5 rounded-full shrink-0"
                     style={{ backgroundColor: activeMoodItem.swatchHex }}
@@ -247,8 +247,8 @@ export function MeetAgnesSection({
               {/* Unobstructed Interactive 3D Agnes Stage */}
               <Suspense
                 fallback={
-                  <div className="w-full h-[420px] sm:h-[490px] lg:h-[540px] flex flex-col items-center justify-center gap-3 text-slate-600 dark:text-zinc-400">
-                    <Loader2 className="w-6 h-6 animate-spin text-indigo-600 dark:text-red-500" />
+                  <div className="w-full h-[420px] sm:h-[490px] lg:h-[540px] flex flex-col items-center justify-center gap-3 text-[#737373] dark:text-zinc-400">
+                    <Loader2 className="w-6 h-6 animate-spin text-[#EA580C] dark:text-red-500" />
                     <span className="font-mono text-xs uppercase tracking-[0.18em]">
                       Initializing Agnes Chamber...
                     </span>
@@ -259,7 +259,7 @@ export function MeetAgnesSection({
               </Suspense>
 
               {/* Grounded Telemetry Footer (Solid surface — never occludes 3D model, zero backdrop-filter) */}
-              <div className="relative z-10 border-t border-indigo-200/80 dark:border-white/[0.08] bg-[#F5F7FF] dark:bg-[#08090F] px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="relative z-10 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-[#FAFAF9] dark:bg-[#08090F] px-5 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <span
                     className="w-2 h-2 rounded-full shrink-0"
@@ -267,14 +267,14 @@ export function MeetAgnesSection({
                     aria-hidden="true"
                   />
                   <div className="flex items-center gap-2 text-xs font-mono truncate">
-                    <span className="text-slate-500 dark:text-zinc-500 uppercase tracking-wider">
+                    <span className="text-[#737373] dark:text-zinc-500 uppercase tracking-wider">
                       State
                     </span>
-                    <span className="text-slate-950 dark:text-white font-semibold">
+                    <span className="text-[#171717] dark:text-white font-semibold">
                       {activeMoodMeta.label}
                     </span>
-                    <span className="hidden sm:inline text-indigo-300 dark:text-zinc-700">·</span>
-                    <span className="hidden sm:inline text-slate-600 dark:text-zinc-400">
+                    <span className="hidden sm:inline text-[#D6D3D1] dark:text-zinc-700">·</span>
+                    <span className="hidden sm:inline text-[#737373] dark:text-zinc-400">
                       Move cursor to guide gaze
                     </span>
                   </div>
@@ -284,7 +284,7 @@ export function MeetAgnesSection({
                   className={`font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded border font-semibold shrink-0 ${
                     agnesConfigured
                       ? 'bg-emerald-50 border-emerald-300 text-emerald-700 dark:bg-emerald-500/[0.08] dark:border-emerald-500/30 dark:text-emerald-300'
-                      : 'bg-white border-indigo-200 text-indigo-700 dark:bg-white/[0.03] dark:border-white/[0.12] dark:text-zinc-300'
+                      : 'bg-[#FFF7ED] border-[#FED7AA] text-[#9A3412] dark:bg-white/[0.03] dark:border-white/[0.12] dark:text-zinc-300'
                   }`}
                 >
                   {agnesConfigured ? 'Live AI Configured' : 'Guide Mode'}
@@ -299,32 +299,32 @@ export function MeetAgnesSection({
             <div className="space-y-5">
               <div className="flex items-center gap-3">
                 <span
-                  className="w-8 h-px bg-gradient-to-r from-cyan-500 via-indigo-600 to-pink-500 dark:bg-none dark:bg-[#E14942]"
+                  className="w-8 h-px bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#FB923C] dark:bg-none dark:bg-[#E14942]"
                   aria-hidden="true"
                 />
-                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-indigo-600 dark:text-[#E8706A] font-semibold">
+                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#EA580C] dark:text-[#E8706A] font-semibold">
                   06 · Meet Agnes
                 </span>
-                <span className="text-indigo-300 dark:text-zinc-700 font-mono text-[11px]" aria-hidden="true">
+                <span className="text-[#D6D3D1] dark:text-zinc-700 font-mono text-[11px]" aria-hidden="true">
                   /
                 </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500 dark:text-zinc-500">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#737373] dark:text-zinc-500">
                   3D Worksite Guide
                 </span>
               </div>
 
               <h2
                 id="meet-agnes-heading"
-                className="font-display text-[clamp(2.15rem,3.6vw,3.35rem)] font-extrabold tracking-[-0.035em] leading-[1.04] text-slate-950 dark:text-white"
+                className="font-display text-[clamp(2.15rem,3.6vw,3.35rem)] font-extrabold tracking-[-0.035em] leading-[1.04] text-[#171717] dark:text-white"
               >
                 Contextual intelligence,{' '}
-                <span className="text-slate-700 dark:text-zinc-300">strictly neutral</span> and{' '}
+                <span className="text-[#525252] dark:text-zinc-300">strictly neutral</span> and{' '}
                 <span className="bb-crimson-text-gradient dark:bg-none dark:text-[#E8665F] dark:[-webkit-text-fill-color:currentColor]">
                   human-governed.
                 </span>
               </h2>
 
-              <p className="text-[15px] sm:text-base text-slate-600 dark:text-zinc-400 leading-[1.72] max-w-[54ch]">
+              <p className="text-[15px] sm:text-base text-[#737373] dark:text-zinc-400 leading-[1.72] max-w-[54ch]">
                 Agnes guides Builders, Contractors, Workers, and Labourers through attendance
                 verification, cash handover rules, and dispute reviews. She inspects only the
                 records your role is authorized to view and never overrides human decisions.
@@ -334,10 +334,10 @@ export function MeetAgnesSection({
             {/* Precision 6-State Expression Selector Matrix */}
             <div className="space-y-4 pt-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-indigo-600 dark:text-zinc-500 font-semibold">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#EA580C] dark:text-zinc-500 font-semibold">
                   Interactive Expression States
                 </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-600 dark:text-zinc-400 font-semibold">
+                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#737373] dark:text-zinc-400 font-semibold">
                   {activeMoodItem.index} / 06 · {activeMoodItem.label}
                 </span>
               </div>
@@ -356,10 +356,10 @@ export function MeetAgnesSection({
                       aria-pressed={active}
                       onClick={() => onChangeMood(item.state)}
                       style={active ? { borderColor: item.accentBorder } : undefined}
-                      className={`bb-ma-mood-cell relative overflow-hidden rounded-xl px-3.5 py-3 text-left border cursor-pointer focus-visible:outline-2 focus-visible:outline-indigo-500 dark:focus-visible:outline-red-500 ${
+                      className={`bb-ma-mood-cell relative overflow-hidden rounded-xl px-3.5 py-3 text-left border cursor-pointer focus-visible:outline-2 focus-visible:outline-[#EA580C] dark:focus-visible:outline-red-500 ${
                         active
-                          ? 'bg-gradient-to-br from-white via-indigo-50/75 to-cyan-50/65 text-slate-950 shadow-[0_10px_24px_-14px_rgba(79,70,229,0.45)] dark:bg-none dark:bg-[#12141E] dark:text-white dark:shadow-none'
-                          : 'bg-white/85 border-indigo-200/75 text-slate-600 hover:text-slate-950 hover:border-indigo-300 hover:bg-indigo-50/45 dark:bg-[#0A0B11] dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-white/[0.18] dark:hover:bg-[#0E1019]'
+                          ? 'bg-gradient-to-br from-white via-[#FFF7ED] to-[#FFEDD5]/60 text-[#171717] shadow-[0_10px_24px_-14px_rgba(234,88,12,0.35)] dark:bg-none dark:bg-[#12141E] dark:text-white dark:shadow-none'
+                          : 'bg-white/90 border-[#E7E5E4] text-[#737373] hover:text-[#171717] hover:border-[#FED7AA] hover:bg-[#FFF7ED]/50 dark:bg-[#0A0B11] dark:border-white/[0.08] dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:border-white/[0.18] dark:hover:bg-[#0E1019]'
                       }`}
                     >
                       {active && (
@@ -376,7 +376,7 @@ export function MeetAgnesSection({
                       )}
 
                       <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <span className="font-mono text-[10px] tracking-[0.14em] text-slate-400 dark:text-zinc-500">
+                        <span className="font-mono text-[10px] tracking-[0.14em] text-[#737373] dark:text-zinc-500">
                           {item.index}
                         </span>
                         <span
@@ -411,10 +411,10 @@ export function MeetAgnesSection({
                     transition={{ duration: prefersReduced ? 0.05 : 0.2, ease: [0.22, 1, 0.36, 1] }}
                     className="space-y-0.5"
                   >
-                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-indigo-600 dark:text-zinc-500 font-semibold">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#EA580C] dark:text-zinc-500 font-semibold">
                       Behavior · {activeMoodItem.label}
                     </div>
-                    <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+                    <p className="text-sm text-[#525252] dark:text-zinc-300 leading-relaxed">
                       {activeMoodItem.context}
                     </p>
                   </motion.div>
@@ -423,7 +423,7 @@ export function MeetAgnesSection({
             </div>
 
             {/* Primary & Secondary Action Controls */}
-            <div className="pt-4 border-t border-indigo-200/75 dark:border-white/[0.08] flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <div className="pt-4 border-t border-[#E7E5E4] dark:border-white/[0.08] flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
               <button
                 type="button"
                 onClick={() => onLaunchTour('intro')}
@@ -437,9 +437,9 @@ export function MeetAgnesSection({
               <button
                 type="button"
                 onClick={onSignInForLiveAgnes}
-                className="bb-ma-secondary-btn min-h-[52px] px-5 py-3.5 rounded-xl text-indigo-950 dark:text-zinc-100 text-sm font-semibold inline-flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap"
+                className="bb-ma-secondary-btn min-h-[52px] px-5 py-3.5 rounded-xl text-[#171717] dark:text-zinc-100 text-sm font-semibold inline-flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap"
               >
-                <Sparkles className="w-4 h-4 text-violet-600 dark:text-[#E8665F] shrink-0" />
+                <Sparkles className="w-4 h-4 text-[#EA580C] dark:text-[#E8665F] shrink-0" />
                 <span>Sign In for Live Gemini Agnes</span>
               </button>
             </div>

@@ -114,9 +114,9 @@ function createContactShadowTexture(isDark: boolean): THREE.CanvasTexture {
       grad.addColorStop(0.75, 'rgba(125,211,252,0.06)');
       grad.addColorStop(1, 'rgba(0,0,0,0)');
     } else {
-      grad.addColorStop(0, 'rgba(49,46,129,0.34)');
-      grad.addColorStop(0.42, 'rgba(99,102,241,0.16)');
-      grad.addColorStop(0.74, 'rgba(6,182,212,0.08)');
+      grad.addColorStop(0, 'rgba(154,52,18,0.28)');
+      grad.addColorStop(0.42, 'rgba(234,88,12,0.14)');
+      grad.addColorStop(0.74, 'rgba(249,115,22,0.07)');
       grad.addColorStop(1, 'rgba(255,255,255,0)');
     }
     ctx.fillStyle = grad;
@@ -144,8 +144,8 @@ function createChamberFloorTexture(maxAnisotropy: number, isDark: boolean): THRE
       baseGrad.addColorStop(0.58, 'rgba(15, 18, 28, 0.24)');
       baseGrad.addColorStop(1, 'rgba(8, 9, 14, 0)');
     } else {
-      baseGrad.addColorStop(0, 'rgba(224, 231, 255, 0.62)');
-      baseGrad.addColorStop(0.56, 'rgba(207, 250, 254, 0.34)');
+      baseGrad.addColorStop(0, 'rgba(255, 237, 213, 0.65)');
+      baseGrad.addColorStop(0.56, 'rgba(255, 247, 237, 0.36)');
       baseGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
     }
     ctx.fillStyle = baseGrad;
@@ -161,9 +161,9 @@ function createChamberFloorTexture(maxAnisotropy: number, isDark: boolean): THRE
           { r: half * 0.88, stroke: 'rgba(221, 214, 254, 0.12)', width: 1.0 },
         ]
       : [
-          { r: half * 0.42, stroke: 'rgba(79, 70, 229, 0.34)', width: 1.4 },
-          { r: half * 0.66, stroke: 'rgba(6, 182, 212, 0.42)', width: 1.6 },
-          { r: half * 0.88, stroke: 'rgba(139, 92, 246, 0.28)', width: 1.2 },
+          { r: half * 0.42, stroke: 'rgba(234, 88, 12, 0.34)', width: 1.4 },
+          { r: half * 0.66, stroke: 'rgba(249, 115, 22, 0.38)', width: 1.6 },
+          { r: half * 0.88, stroke: 'rgba(251, 146, 60, 0.28)', width: 1.2 },
         ];
     rings.forEach(({ r, stroke, width }) => {
       ctx.strokeStyle = stroke;
@@ -185,8 +185,8 @@ function createChamberFloorTexture(maxAnisotropy: number, isDark: boolean): THRE
           ? 'rgba(225, 73, 66, 0.55)'
           : 'rgba(186, 230, 253, 0.22)'
         : major
-          ? 'rgba(236, 72, 153, 0.72)'
-          : 'rgba(79, 70, 229, 0.34)';
+          ? 'rgba(234, 88, 12, 0.68)'
+          : 'rgba(249, 115, 22, 0.32)';
       ctx.lineWidth = major ? 1.8 : 1.0;
       ctx.beginPath();
       ctx.moveTo(half + Math.cos(angle) * rInner, half + Math.sin(angle) * rInner);
@@ -195,7 +195,7 @@ function createChamberFloorTexture(maxAnisotropy: number, isDark: boolean): THRE
     }
 
     // Cardinal optical crosshairs
-    ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(79, 70, 229, 0.2)';
+    ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(234, 88, 12, 0.22)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(half - half * 0.86, half);
@@ -748,7 +748,7 @@ export function Agnes3DStage({ mood, onClickAgnes, className = '' }: Agnes3DStag
     const particleSeeds = new Float32Array(particleCount * 4); // [radius, angle, baseY, speed]
 
     const darkPaletteHex = [0xf8fafc, 0xbae6fd, 0x93c5fd, 0xddd6fe, 0xf87171];
-    const lightPaletteHex = [0x06b6d4, 0x2563eb, 0x7c3aed, 0xec4899, 0xf97316];
+    const lightPaletteHex = [0xea580c, 0xf97316, 0xfb923c, 0xd97706, 0xfdba74];
     const tmpColor = new THREE.Color();
 
     for (let i = 0; i < particleCount; i += 1) {
@@ -810,17 +810,17 @@ export function Agnes3DStage({ mood, onClickAgnes, className = '' }: Agnes3DStag
     const syncSceneTheme = (dark: boolean) => {
       if (appliedDarkTheme === dark) return;
       appliedDarkTheme = dark;
-      hemi.color.setHex(dark ? 0xcce7ff : 0xe0f2fe);
-      hemi.groundColor.setHex(dark ? 0x10111a : 0xdbeafe);
+      hemi.color.setHex(dark ? 0xcce7ff : 0xfff7ed);
+      hemi.groundColor.setHex(dark ? 0x10111a : 0xffedd5);
       hemi.intensity = dark ? 0.92 : 1.28;
       shadowMat.map = dark ? darkShadowTex : lightShadowTex;
       shadowMat.opacity = dark ? 0.82 : 0.65;
       shadowMat.needsUpdate = true;
       chamberDeckMat.map = dark ? darkFloorTex : lightFloorTex;
       chamberDeckMat.needsUpdate = true;
-      pedestalRingMat.color.setHex(dark ? 0x1c1f2b : 0x6366f1);
-      meridianMat.color.setHex(dark ? 0xcbd5e1 : 0x4f46e5);
-      meridianMat.opacity = dark ? 0.16 : 0.3;
+      pedestalRingMat.color.setHex(dark ? 0x1c1f2b : 0xea580c);
+      meridianMat.color.setHex(dark ? 0xcbd5e1 : 0xf97316);
+      meridianMat.opacity = dark ? 0.16 : 0.32;
       activeParticleColors.set(dark ? darkParticleColors : lightParticleColors);
       colorAttr.needsUpdate = true;
       particleMat.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;

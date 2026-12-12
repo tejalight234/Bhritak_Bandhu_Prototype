@@ -215,38 +215,47 @@ export function OnboardingPage() {
   return (
     <div
       data-bb-worker-portal={isWorkerPortal ? 'true' : undefined}
-      className={`relative min-h-screen flex flex-col overflow-x-clip transition-colors duration-300 ${
-        isWorkerLight ? 'bb-light-aurora-canvas text-slate-900' : 'bg-[#07070B] text-zinc-100'
+      className={`relative min-h-screen flex flex-col overflow-x-clip transition-colors duration-200 ${
+        isWorkerLight ? 'bg-[#FAFAFA] text-[#171717]' : 'bg-[#0A0A0B] text-[#F5F5F5]'
       }`}
     >
       <GlassAmbientBackdrop theme={isWorkerLight ? 'light' : 'dark'} />
 
       <header
-        className={`relative z-20 px-6 h-16 flex items-center justify-between border-b transition-colors ${
+        className={`relative z-20 px-6 h-14 flex items-center justify-between border-b transition-colors ${
           isWorkerLight
-            ? 'bg-white/82 backdrop-blur-xl border-indigo-200/70'
-            : 'bb-glass-dark-subtle border-white/[0.08]'
+            ? 'bg-white border-[#E5E7EB]'
+            : 'bg-[#111114] border-zinc-800'
         }`}
       >
-        <span
-          className={`font-display text-lg font-extrabold tracking-tight ${
-            isWorkerLight ? 'text-slate-900' : 'text-white'
-          }`}
-        >
-          Bhritak <span className="bb-crimson-text-gradient">Bandhu</span>
-        </span>
+        <div className="flex items-center gap-2">
+          <span
+            className={`w-6 h-6 rounded-md font-mono text-[11px] font-semibold inline-flex items-center justify-center ${
+              isWorkerLight ? 'bg-[#171717] text-white' : 'bg-white text-[#171717]'
+            }`}
+          >
+            B
+          </span>
+          <span
+            className={`font-display text-[15px] font-semibold tracking-tight ${
+              isWorkerLight ? 'text-[#171717]' : 'text-white'
+            }`}
+          >
+            Brithak Bandhu
+          </span>
+        </div>
         <div className="flex items-center gap-2.5">
           <ThemeToggle />
           <button
             type="button"
             onClick={logout}
-            className={`inline-flex items-center gap-2 text-xs px-3 py-2 rounded-lg transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
               isWorkerLight
-                ? 'text-slate-600 hover:text-indigo-700 hover:bg-indigo-50/80'
-                : 'text-zinc-400 hover:text-white hover:bg-white/[0.06]'
+                ? 'text-[#737373] hover:text-[#171717] hover:bg-[#F3F4F6]'
+                : 'text-zinc-400 hover:text-white hover:bg-zinc-900'
             }`}
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
           </button>
         </div>
@@ -254,43 +263,35 @@ export function OnboardingPage() {
 
       <main className="relative z-10 flex-1 flex items-center justify-center p-5 sm:p-8">
         <motion.div
-          initial={{ opacity: 0, y: 18, scale: 0.985 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.5, ease: BB_EASE }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: BB_EASE }}
           className="max-w-2xl w-full"
         >
           <DotMatrixSurface
             theme={isWorkerLight ? 'light' : 'dark'}
-            accent="crimson"
-            className={`rounded-2xl p-6 sm:p-9 ${
-              isWorkerLight ? 'bb-glass-light-elevated' : 'bb-glass-dark-elevated'
+            accent="neutral"
+            className={`rounded-xl p-6 sm:p-8 border ${
+              isWorkerLight
+                ? 'bg-white border-[#E7E5E4] shadow-xs'
+                : 'bb-glass-dark border-white/[0.1]'
             }`}
           >
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`w-6 h-[2px] rounded-full ${
-                      isWorkerLight
-                        ? 'bg-gradient-to-r from-cyan-500 via-indigo-500 to-pink-500'
-                        : 'bg-red-500'
-                    }`}
-                    aria-hidden="true"
-                  />
-                  <span
-                    className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${
-                      isWorkerLight ? 'text-indigo-600' : 'text-red-400'
-                    }`}
-                  >
-                    Verified Workspace Registration
-                  </span>
-                </div>
-                <h1
-                  className={`font-display text-2xl sm:text-3xl font-bold tracking-tight ${
-                    isWorkerLight ? 'text-slate-900' : 'text-white'
+              <div className="space-y-1.5">
+                <span
+                  className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${
+                    isWorkerLight ? 'text-[#EA580C]' : 'text-red-400'
                   }`}
                 >
-                  Complete your Bhritak Bandhu profile
+                  Workspace Registration
+                </span>
+                <h1
+                  className={`font-display text-2xl font-semibold tracking-tight ${
+                    isWorkerLight ? 'text-[#171717]' : 'text-white'
+                  }`}
+                >
+                  Complete your Brithak Bandhu profile
                 </h1>
                 <p
                   className={`text-sm leading-relaxed ${
@@ -369,35 +370,35 @@ export function OnboardingPage() {
                       onMouseLeave={() =>
                         hoverCtx?.clearHoverExplanation(`onboard-persona-${item.id}`)
                       }
-                      className={`p-4 rounded-xl border text-left transition-all duration-200 space-y-2 cursor-pointer ${
+                      className={`p-4 rounded-xl border text-left transition-colors space-y-1.5 cursor-pointer ${
                         isWorkerLight
                           ? active
-                            ? 'bg-gradient-to-br from-cyan-50/90 via-white to-violet-50/90 border-indigo-500 text-slate-900 shadow-[0_12px_28px_rgba(79,70,229,0.14)]'
-                            : 'bg-white/80 border-indigo-200/70 text-slate-600 hover:bg-white hover:border-indigo-400/75'
+                            ? 'bg-[#FFF7ED] border-[#EA580C] text-[#171717]'
+                            : 'bg-[#FAFAF9] border-[#E7E5E4] text-[#737373] hover:bg-white hover:border-[#FDBA74]'
                           : active
-                            ? 'bb-glass-dark-crimson border-red-500/70 text-white shadow-[0_12px_28px_rgba(220,38,38,0.22)]'
-                            : 'bg-white/[0.03] border-white/[0.09] text-zinc-400 hover:bg-white/[0.06] hover:border-white/[0.18] hover:text-zinc-200'
+                            ? 'bg-red-600/15 border-red-500 text-white'
+                            : 'bg-white/[0.03] border-white/[0.08] text-zinc-400 hover:bg-white/[0.06] hover:border-white/[0.15] hover:text-zinc-200'
                       }`}
                     >
                       <Icon
-                        className={`w-5 h-5 ${
+                        className={`w-4 h-4 ${
                           active
                             ? isWorkerLight
-                              ? 'text-indigo-600'
+                              ? 'text-[#EA580C]'
                               : 'text-red-400'
-                            : 'text-slate-400 dark:text-zinc-400'
+                            : 'text-[#737373] dark:text-zinc-500'
                         }`}
                       />
                       <div
-                        className={`font-display text-base font-bold ${
-                          isWorkerLight ? 'text-slate-900' : 'text-white'
+                        className={`font-display text-sm font-semibold ${
+                          isWorkerLight ? 'text-[#171717]' : 'text-white'
                         }`}
                       >
                         {item.label}
                       </div>
                       <div
                         className={`text-xs leading-snug ${
-                          isWorkerLight ? 'text-slate-600' : 'text-zinc-400'
+                          isWorkerLight ? 'text-[#737373]' : 'text-zinc-400'
                         }`}
                       >
                         {item.desc}
@@ -736,10 +737,10 @@ export function OnboardingPage() {
               <MagneticButton
                 type="submit"
                 disabled={submitting || (requiresPhoneOtp && !verifiedPhone)}
-                className={`w-full min-h-[50px] py-3.5 px-5 disabled:opacity-45 font-semibold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed ${
+                className={`w-full min-h-[46px] py-3 px-5 disabled:opacity-45 text-white font-medium text-sm rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:cursor-not-allowed ${
                   isWorkerLight
-                    ? 'bg-gradient-to-r from-cyan-500 via-blue-600 via-violet-600 to-pink-500 text-white shadow-[0_12px_28px_rgba(79,70,229,0.26)]'
-                    : 'bg-red-600 hover:bg-red-500 text-white shadow-[0_12px_28px_rgba(220,38,38,0.28)]'
+                    ? 'bg-[#EA580C] hover:bg-[#C2410C]'
+                    : 'bg-red-600 hover:bg-red-500'
                 }`}
               >
                 {submitting ? (

@@ -153,15 +153,15 @@ function RoleGeometricVisual({
     <div
       className={`relative h-full min-h-[280px] rounded-xl border overflow-hidden p-5 flex flex-col justify-between transition-colors ${
         isLight
-          ? 'bg-gradient-to-br from-[#F7FBFF] via-[#FBF9FF] to-[#FFF6FA] border-indigo-200/80 text-slate-900'
+          ? 'bg-gradient-to-br from-[#FFF7ED] via-[#FFFFFF] to-[#FAFAF9] border-[#FED7AA] text-[#171717]'
           : 'bg-[#08090F] border-white/[0.08] text-zinc-100'
       }`}
     >
       <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
-        <span className={isLight ? 'text-indigo-700 font-semibold' : 'text-red-400'}>
+        <span className={isLight ? 'text-[#EA580C] font-semibold' : 'text-red-400'}>
           ARCHITECTURE · {role.toUpperCase()}
         </span>
-        <span className={isLight ? 'text-cyan-700 font-medium' : 'text-zinc-500'}>
+        <span className={isLight ? 'text-[#9A3412] font-medium' : 'text-zinc-500'}>
           {isLight ? 'DAYLIGHT CONTRAST' : 'COMMAND CONSOLE'}
         </span>
       </div>
@@ -410,25 +410,26 @@ export function RoleExplorerSection({
   return (
     <section
       id="roles"
+      data-agnes-topic="roles-explorer"
       aria-labelledby="roles-heading"
-      className="relative py-20 sm:py-28 border-t border-indigo-200/60 dark:border-white/[0.08] bg-[radial-gradient(50%_44%_at_86%_16%,rgba(6,182,212,0.14),transparent_65%),radial-gradient(46%_42%_at_12%_80%,rgba(168,85,247,0.13),transparent_65%),linear-gradient(180deg,#FAF9FF_0%,#F4F6FF_100%)] dark:bg-none dark:bg-[#07080D] transition-colors duration-200"
+      className="relative py-20 sm:py-28 border-t border-[#E7E5E4] dark:border-white/[0.08] bg-[radial-gradient(50%_44%_at_86%_16%,rgba(234,88,12,0.10),transparent_65%),radial-gradient(46%_42%_at_12%_80%,rgba(249,115,22,0.09),transparent_65%),linear-gradient(180deg,#FAFAF9_0%,#FFF7ED_100%)] dark:bg-none dark:bg-[#07080D] transition-colors duration-200"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-10">
         {/* Header + Interactive Role Selector */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-indigo-700 dark:text-red-400 font-semibold">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EA580C] dark:text-red-400 font-semibold">
                 03 · EXPLORE THE ROLES · INTERACTIVE SIMULATION A
               </span>
             </div>
             <h2
               id="roles-heading"
-              className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-slate-950 dark:text-white"
+              className="font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.05] text-[#171717] dark:text-white"
             >
               Every participant has a purpose-built workspace.
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-400 leading-relaxed">
+            <p className="text-sm sm:text-base text-[#737373] dark:text-zinc-400 leading-relaxed">
               Switch between Worker, Labourer, Builder, and Contractor to inspect exact permissions,
               interface ergonomics, and how every action flows across the platform.
             </p>
@@ -437,7 +438,7 @@ export function RoleExplorerSection({
           <div
             role="tablist"
             aria-label="Select platform role to explore"
-            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-white/90 dark:bg-[#0D0E16] border border-indigo-200/80 dark:border-white/10 self-start shadow-[0_12px_30px_-16px_rgba(79,70,229,0.22)] dark:shadow-none"
+            className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-white/95 dark:bg-[#0D0E16] border border-[#E7E5E4] dark:border-white/10 self-start shadow-[0_12px_30px_-16px_rgba(234,88,12,0.18)] dark:shadow-none"
           >
             {ROLE_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -451,8 +452,8 @@ export function RoleExplorerSection({
                   onClick={() => onChangeRole(tab.id)}
                   className={`px-3.5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
                     isSelected
-                      ? 'bg-gradient-to-r from-cyan-500 via-indigo-600 to-violet-600 dark:from-red-600 dark:via-red-600 dark:to-red-600 text-white shadow-[0_8px_20px_-6px_rgba(79,70,229,0.5)] dark:shadow-[0_6px_18px_rgba(220,38,38,0.3)]'
-                      : 'text-slate-600 dark:text-zinc-400 hover:text-indigo-950 dark:hover:text-white hover:bg-indigo-50/90 dark:hover:bg-white/[0.05]'
+                      ? 'bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#FB923C] dark:from-red-600 dark:via-red-600 dark:to-red-600 text-white shadow-[0_8px_20px_-6px_rgba(234,88,12,0.45)] dark:shadow-[0_6px_18px_rgba(220,38,38,0.3)]'
+                      : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#FFF7ED] dark:hover:bg-white/[0.05]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -469,7 +470,7 @@ export function RoleExplorerSection({
           initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: BB_EASE }}
-          className="rounded-2xl border border-indigo-200/75 dark:border-white/[0.1] bg-white/92 dark:bg-[#0B0C13] backdrop-blur-xl p-5 sm:p-8 space-y-8 shadow-[0_24px_60px_-26px_rgba(79,70,229,0.2),0_10px_24px_-16px_rgba(6,182,212,0.14)] dark:shadow-none"
+          className="rounded-2xl border border-[#E7E5E4] dark:border-white/[0.1] bg-white/95 dark:bg-[#0B0C13] backdrop-blur-xl p-5 sm:p-8 space-y-8 shadow-[0_24px_60px_-26px_rgba(234,88,12,0.16),0_10px_24px_-16px_rgba(249,115,22,0.10)] dark:shadow-none"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
             {/* Left: Original Animated Architectural Schematic */}
@@ -479,10 +480,10 @@ export function RoleExplorerSection({
                 <button
                   type="button"
                   onClick={() => setDaylightPreview((v) => !v)}
-                  className="px-3.5 py-2 rounded-xl border border-indigo-200/80 dark:border-white/10 bg-gradient-to-r from-amber-50/80 via-white to-pink-50/80 dark:from-[#0F1019] dark:via-[#0F1019] dark:to-[#0F1019] hover:border-violet-300 dark:hover:border-white/20 text-xs font-medium text-slate-700 dark:text-zinc-300 flex items-center justify-between transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl border border-[#FED7AA] dark:border-white/10 bg-gradient-to-r from-[#FFF7ED] via-white to-[#FFF7ED] dark:from-[#0F1019] dark:via-[#0F1019] dark:to-[#0F1019] hover:border-[#F97316] dark:hover:border-white/20 text-xs font-medium text-[#171717] dark:text-zinc-300 flex items-center justify-between transition-colors cursor-pointer"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <Sun className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400" />
+                    <Sun className="w-3.5 h-3.5 text-[#EA580C] dark:text-amber-400" />
                     <span>Preview Daylight Sunlit Portal Mode</span>
                   </span>
                   <span className="font-mono text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
@@ -496,7 +497,7 @@ export function RoleExplorerSection({
             <div className="lg:col-span-7 flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold text-violet-700 dark:text-red-400">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] font-semibold text-[#EA580C] dark:text-red-400">
                     {config.portalThemeLabel}
                   </span>
                   <span className="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 font-medium">
@@ -506,13 +507,13 @@ export function RoleExplorerSection({
                 </div>
 
                 <div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-950 dark:text-white">
+                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-[#171717] dark:text-white">
                     {config.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-indigo-700/80 dark:text-zinc-400 mt-0.5">{config.subtitle}</p>
+                  <p className="text-xs sm:text-sm text-[#9A3412] dark:text-zinc-400 mt-0.5">{config.subtitle}</p>
                 </div>
 
-                <p className="text-sm sm:text-base text-slate-600 dark:text-zinc-300 leading-relaxed">
+                <p className="text-sm sm:text-base text-[#737373] dark:text-zinc-300 leading-relaxed">
                   {config.summary}
                 </p>
 
@@ -520,16 +521,16 @@ export function RoleExplorerSection({
                   {config.capabilities.map((cap) => (
                     <li
                       key={cap}
-                      className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-zinc-200 leading-relaxed"
+                      className="flex items-start gap-2.5 text-xs sm:text-sm text-[#171717] dark:text-zinc-200 leading-relaxed"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-cyan-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#EA580C] dark:text-emerald-400 shrink-0 mt-0.5" />
                       <span>{cap}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-indigo-100 dark:border-white/[0.08]">
+              <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#E7E5E4] dark:border-white/[0.08]">
                 <button
                   type="button"
                   onClick={onSignIn}
@@ -541,7 +542,7 @@ export function RoleExplorerSection({
                 <button
                   type="button"
                   onClick={() => onJumpToSection(config.targetSimId)}
-                  className="px-4 py-2.5 rounded-xl bg-indigo-50/90 dark:bg-white/[0.04] hover:bg-violet-100/80 dark:hover:bg-white/[0.08] border border-indigo-200/80 dark:border-white/15 text-indigo-950 dark:text-zinc-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-[#FFF7ED] dark:bg-white/[0.04] hover:bg-[#FFEDD5] dark:hover:bg-white/[0.08] border border-[#FED7AA] dark:border-white/15 text-[#9A3412] dark:text-zinc-100 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
                 >
                   {config.simButtonLabel}
                 </button>
@@ -550,22 +551,22 @@ export function RoleExplorerSection({
           </div>
 
           {/* Cross-Role Interaction Flow Strip */}
-          <div className="pt-6 border-t border-indigo-100 dark:border-white/[0.08] space-y-3">
-            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-indigo-700/80 dark:text-zinc-400 font-semibold">
+          <div className="pt-6 border-t border-[#E7E5E4] dark:border-white/[0.08] space-y-3">
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9A3412] dark:text-zinc-400 font-semibold">
               How {config.title} Interacts Across the Platform
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {config.interactionFlow.map((step, idx) => (
                 <div
                   key={`${step.actor}-${idx}`}
-                  className="rounded-xl border border-indigo-200/70 dark:border-white/[0.08] bg-gradient-to-br from-cyan-50/55 via-white to-violet-50/55 dark:from-[#08090F] dark:via-[#08090F] dark:to-[#08090F] p-4 space-y-1.5"
+                  className="rounded-xl border border-[#FED7AA]/80 dark:border-white/[0.08] bg-gradient-to-br from-[#FFF7ED]/75 via-white to-[#FAFAF9] dark:from-[#08090F] dark:via-[#08090F] dark:to-[#08090F] p-4 space-y-1.5"
                 >
                   <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="font-semibold text-violet-700 dark:text-red-400">STEP 0{idx + 1}</span>
-                    <span className="text-cyan-800 dark:text-zinc-500">{step.actor}</span>
+                    <span className="font-semibold text-[#EA580C] dark:text-red-400">STEP 0{idx + 1}</span>
+                    <span className="text-[#9A3412] dark:text-zinc-500">{step.actor}</span>
                   </div>
-                  <div className="text-sm font-semibold text-slate-900 dark:text-white">{step.action}</div>
-                  <div className="text-xs text-slate-600 dark:text-zinc-400">{step.result}</div>
+                  <div className="text-sm font-semibold text-[#171717] dark:text-white">{step.action}</div>
+                  <div className="text-xs text-[#737373] dark:text-zinc-400">{step.result}</div>
                 </div>
               ))}
             </div>

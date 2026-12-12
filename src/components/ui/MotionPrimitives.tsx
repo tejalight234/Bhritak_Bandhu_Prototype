@@ -11,18 +11,18 @@ import {
 export const BB_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 /* -------------------------------------------------------------------------- */
-/* 1. Top Scroll Progress Indicator (Theme-Adaptive Gradient Line)            */
+/* 1. Top Scroll Progress Indicator                                           */
 /* -------------------------------------------------------------------------- */
 
 interface ScrollProgressBarProps {
   tone?: 'light' | 'dark';
 }
 
-export function ScrollProgressBar({ tone = 'dark' }: ScrollProgressBarProps) {
+export function ScrollProgressBar({ tone = 'light' }: ScrollProgressBarProps) {
   const prefersReduced = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 220,
+    stiffness: 240,
     damping: 32,
     restDelta: 0.001,
   });
@@ -33,17 +33,17 @@ export function ScrollProgressBar({ tone = 'dark' }: ScrollProgressBarProps) {
     <motion.div
       aria-hidden="true"
       style={{ scaleX }}
-      className={`fixed top-0 left-0 right-0 h-[3px] z-50 origin-left pointer-events-none ${
+      className={`fixed top-0 left-0 right-0 h-[2.5px] z-50 origin-left pointer-events-none ${
         tone === 'dark'
-          ? 'bg-gradient-to-r from-red-700 via-red-500 to-rose-400'
-          : 'bg-gradient-to-r from-cyan-500 via-violet-600 to-pink-500'
+          ? 'bg-gradient-to-r from-red-700 via-red-500 to-rose-400 shadow-[0_0_12px_rgba(239,68,68,0.55)]'
+          : 'bg-gradient-to-r from-[#EA580C] via-[#F97316] to-[#FB923C] shadow-[0_0_12px_rgba(234,88,12,0.4)]'
       }`}
     />
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* 2. Scroll-Triggered Reveal Container (Respects Reduced Motion)             */
+/* 2. Smooth Scroll Reveal Entrance                                           */
 /* -------------------------------------------------------------------------- */
 
 interface ScrollRevealProps {
@@ -58,7 +58,7 @@ export function ScrollReveal({
   children,
   className = '',
   delay = 0,
-  y = 18,
+  y = 22,
   amount = 0.14,
 }: ScrollRevealProps) {
   const prefersReduced = useReducedMotion();
@@ -72,7 +72,7 @@ export function ScrollReveal({
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount }}
-      transition={{ duration: 0.45, delay, ease: BB_EASE }}
+      transition={{ duration: 0.55, delay, ease: BB_EASE }}
       className={className}
     >
       {children}
@@ -81,7 +81,7 @@ export function ScrollReveal({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 3. Scroll-Linked Parallax Layer (Disabled under Reduced Motion)            */
+/* 3. Scroll-Linked Parallax Layer                                            */
 /* -------------------------------------------------------------------------- */
 
 interface ParallaxLayerProps {
@@ -90,18 +90,14 @@ interface ParallaxLayerProps {
   offset?: number;
 }
 
-export function ParallaxLayer({
-  children,
-  className = '',
-  offset = 20,
-}: ParallaxLayerProps) {
+export function ParallaxLayer({ children, className = '', offset = 28 }: ParallaxLayerProps) {
   const prefersReduced = useReducedMotion();
   const ref = useRef<HTMLDivElement | null>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],
   });
-  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
+  const y = useTransform(scrollYProgress, [0, 1], [offset, -offset]);
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
@@ -109,15 +105,13 @@ export function ParallaxLayer({
 
   return (
     <div ref={ref} className={className}>
-      <motion.div style={{ y }} className="w-full h-full will-change-transform">
-        {children}
-      </motion.div>
+      <motion.div style={{ y }}>{children}</motion.div>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* 4. Progressive Word-by-Word Reveal Heading                                 */
+/* 4. Staggered Word-by-Word Reveal Heading                                   */
 /* -------------------------------------------------------------------------- */
 
 interface RevealHeadingProps {
@@ -135,7 +129,7 @@ export function RevealHeading({
   className = '',
   delay = 0,
   highlightLastWords = 0,
-  highlightClassName = 'text-red-500',
+  highlightClassName = 'bb-crimson-text-gradient',
 }: RevealHeadingProps) {
   const prefersReduced = useReducedMotion();
   const words = text.split(' ');
@@ -162,35 +156,29 @@ export function RevealHeading({
 
   return (
     <Tag className={className}>
-      {words.map((word, idx) => {
-        const isHighlighted = idx >= splitIdx;
-        return (
-          <span
-            key={`${word}-${idx}`}
-            className="inline-block overflow-hidden align-bottom mr-[0.26em] last:mr-0"
+      {words.map((word, idx) => (
+        <span key={`${word}-${idx}`} className="inline-block overflow-hidden mr-[0.26em] last:mr-0 align-bottom">
+          <motion.span
+            initial={{ opacity: 0, y: '65%' }}
+            whileInView={{ opacity: 1, y: '0%' }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{
+              duration: 0.52,
+              delay: delay + idx * 0.04,
+              ease: BB_EASE,
+            }}
+            className={`inline-block ${idx >= splitIdx ? highlightClassName : ''}`}
           >
-            <motion.span
-              initial={{ y: '100%', opacity: 0 }}
-              whileInView={{ y: '0%', opacity: 1 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{
-                duration: 0.46,
-                delay: delay + idx * 0.03,
-                ease: BB_EASE,
-              }}
-              className={`inline-block ${isHighlighted ? highlightClassName : ''}`}
-            >
-              {word}
-            </motion.span>
-          </span>
-        );
-      })}
+            {word}
+          </motion.span>
+        </span>
+      ))}
     </Tag>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* 5. Magnetic Micro-Interaction Button Wrapper (Calm & Tactile)              */
+/* 5. Tactile Magnetic Button (Spring Micro-Physics)                          */
 /* -------------------------------------------------------------------------- */
 
 interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -201,45 +189,44 @@ interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
 export function MagneticButton({
   children,
   className = '',
-  strength = 0.12,
-  onClick,
+  strength = 0.22,
   type = 'button',
-  disabled,
+  onMouseMove,
+  onMouseLeave,
   ...rest
 }: MagneticButtonProps) {
   const prefersReduced = useReducedMotion();
-  const ref = useRef<HTMLButtonElement | null>(null);
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const x = useSpring(rawX, { stiffness: 320, damping: 24, mass: 0.5 });
-  const y = useSpring(rawY, { stiffness: 320, damping: 24, mass: 0.5 });
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, { stiffness: 320, damping: 22 });
+  const springY = useSpring(y, { stiffness: 320, damping: 22 });
 
-  const handleMove = (e: React.PointerEvent<HTMLButtonElement>) => {
-    if (prefersReduced || e.pointerType === 'touch' || disabled || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const dx = e.clientX - (rect.left + rect.width / 2);
-    const dy = e.clientY - (rect.top + rect.height / 2);
-    rawX.set(dx * strength);
-    rawY.set(dy * strength);
+  const handleMove = (e: React.MouseEvent<HTMLButtonElement>) => {
+    if (!prefersReduced) {
+      const rect = e.currentTarget.getBoundingClientRect();
+      const dx = e.clientX - (rect.left + rect.width / 2);
+      const dy = e.clientY - (rect.top + rect.height / 2);
+      x.set(dx * strength);
+      y.set(dy * strength);
+    }
+    onMouseMove?.(e);
   };
 
-  const handleLeave = () => {
-    rawX.set(0);
-    rawY.set(0);
+  const handleLeave = (e: React.MouseEvent<HTMLButtonElement>) => {
+    x.set(0);
+    y.set(0);
+    onMouseLeave?.(e);
   };
 
   return (
     <motion.button
-      ref={ref}
       type={type}
-      disabled={disabled}
-      onClick={onClick}
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
-      style={prefersReduced ? undefined : { x, y }}
-      whileTap={disabled || prefersReduced ? undefined : { scale: 0.98 }}
-      className={className}
-      {...(rest as Record<string, unknown>)}
+      style={prefersReduced ? undefined : { x: springX, y: springY }}
+      whileTap={prefersReduced ? undefined : { scale: 0.97 }}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      className={`transition-[background-color,border-color,color,box-shadow] duration-150 ${className}`}
+      {...(rest as React.ComponentProps<typeof motion.button>)}
     >
       {children}
     </motion.button>
@@ -247,7 +234,7 @@ export function MagneticButton({
 }
 
 /* -------------------------------------------------------------------------- */
-/* 6. Interactive Architectural Glass Surface (Subtle Pointer Light)          */
+/* 6. Interactive Dot-Matrix Surface with Cursor Spotlight Glow               */
 /* -------------------------------------------------------------------------- */
 
 interface DotMatrixSurfaceProps {
@@ -260,65 +247,67 @@ interface DotMatrixSurfaceProps {
 export function DotMatrixSurface({
   children,
   className = '',
-  theme = 'dark',
+  theme = 'light',
   accent = 'crimson',
 }: DotMatrixSurfaceProps) {
   const prefersReduced = useReducedMotion();
-  const [spot, setSpot] = useState<{ x: number; y: number; active: boolean }>({
-    x: 50,
-    y: 50,
+  const [cursor, setCursor] = useState<{ x: number; y: number; active: boolean }>({
+    x: 0,
+    y: 0,
     active: false,
   });
 
-  const handleMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReduced || e.pointerType === 'touch') return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-    const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
-    setSpot({ x, y, active: true });
-  };
+  const isDark = theme === 'dark';
 
-  const handleLeave = () => {
-    setSpot((prev) => ({ ...prev, active: false }));
-  };
+  const glowColor = isDark
+    ? accent === 'emerald'
+      ? 'rgba(16, 185, 129, 0.16)'
+      : accent === 'neutral'
+        ? 'rgba(255, 255, 255, 0.08)'
+        : 'rgba(220, 38, 38, 0.18)'
+    : accent === 'emerald'
+      ? 'rgba(21, 128, 61, 0.11)'
+      : accent === 'neutral'
+        ? 'rgba(234, 88, 12, 0.08)'
+        : 'rgba(234, 88, 12, 0.14)';
 
-  const isEmerald = accent === 'emerald' || accent === 'teal';
-  const glowColor =
-    theme === 'dark'
-      ? isEmerald
-        ? 'rgba(16, 185, 129, 0.11)'
-        : accent === 'neutral'
-          ? 'rgba(255, 255, 255, 0.05)'
-          : 'rgba(220, 38, 38, 0.12)'
-      : isEmerald
-        ? 'rgba(6, 182, 212, 0.13)'
-        : accent === 'neutral'
-          ? 'rgba(99, 102, 241, 0.09)'
-          : 'rgba(139, 92, 246, 0.13)';
+  const dotPatternColor = isDark ? 'rgba(255, 255, 255, 0.055)' : 'rgba(234, 88, 12, 0.12)';
 
   return (
     <div
-      onPointerMove={handleMove}
-      onPointerLeave={handleLeave}
+      onMouseMove={(e) => {
+        if (prefersReduced) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        setCursor({ x: e.clientX - rect.left, y: e.clientY - rect.top, active: true });
+      }}
+      onMouseLeave={() => setCursor((prev) => ({ ...prev, active: false }))}
       className={`relative overflow-hidden ${className}`}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-75"
+        style={{
+          backgroundImage: `radial-gradient(${dotPatternColor} 1px, transparent 1px)`,
+          backgroundSize: '18px 18px',
+        }}
+      />
       {!prefersReduced && (
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
           style={{
-            opacity: spot.active ? 1 : 0,
-            background: `radial-gradient(280px circle at ${spot.x}% ${spot.y}%, ${glowColor}, transparent 70%)`,
+            opacity: cursor.active ? 1 : 0,
+            background: `radial-gradient(280px circle at ${cursor.x}px ${cursor.y}px, ${glowColor}, transparent 72%)`,
           }}
         />
       )}
-      <div className="relative z-10">{children}</div>
+      <div className="relative z-[1]">{children}</div>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* 7. Adaptive Vibrant Light & Dark Ambient Backdrop                          */
+/* 7. Animated Floating Ambient Backdrop (Both Light Orange & Dark Crimson)   */
 /* -------------------------------------------------------------------------- */
 
 interface GlassAmbientBackdropProps {
@@ -326,31 +315,50 @@ interface GlassAmbientBackdropProps {
 }
 
 export function GlassAmbientBackdrop({ theme }: GlassAmbientBackdropProps) {
-  if (theme === 'light') {
+  if (theme === 'dark') {
     return (
-      <div
-        aria-hidden="true"
-        className="fixed inset-0 pointer-events-none overflow-hidden z-0"
-      >
+      <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
         <div
-          className="absolute inset-0 opacity-95"
+          className="bb-ambient-drift-a absolute -top-32 left-1/2 -translate-x-1/2 w-[920px] h-[460px] rounded-full opacity-25 blur-[130px]"
           style={{
             background:
-              'radial-gradient(50% 42% at 12% 0%, rgba(6, 182, 212, 0.14) 0%, transparent 70%), radial-gradient(48% 42% at 88% 4%, rgba(139, 92, 246, 0.14) 0%, transparent 68%), radial-gradient(40% 36% at 74% 88%, rgba(236, 72, 153, 0.09) 0%, transparent 72%), radial-gradient(38% 34% at 18% 84%, rgba(251, 146, 60, 0.09) 0%, transparent 70%)',
+              'radial-gradient(circle, rgba(220,38,38,0.42) 0%, rgba(185,28,28,0.14) 55%, transparent 78%)',
           }}
         />
-        <div className="absolute inset-0 bb-blueprint-grid opacity-30 [mask-image:linear-gradient(180deg,black_0%,transparent_68%)]" />
+        <div
+          className="bb-ambient-drift-b absolute bottom-[-180px] right-[-120px] w-[520px] h-[520px] rounded-full opacity-15 blur-[120px]"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(244,63,94,0.34) 0%, rgba(127,29,29,0.1) 60%, transparent 80%)',
+          }}
+        />
       </div>
     );
   }
 
   return (
-    <div
-      aria-hidden="true"
-      className="fixed inset-0 pointer-events-none overflow-hidden z-0"
-    >
-      <div className="absolute inset-x-0 top-0 h-72 codered-hero-glow" />
-      <div className="absolute inset-0 bb-blueprint-grid opacity-35 [mask-image:linear-gradient(180deg,black_0%,transparent_72%)]" />
+    <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+      <div
+        className="bb-ambient-drift-a absolute -top-36 left-1/2 -translate-x-1/2 w-[960px] h-[460px] rounded-full opacity-35 blur-[125px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(234,88,12,0.22) 0%, rgba(249,115,22,0.12) 48%, transparent 78%)',
+        }}
+      />
+      <div
+        className="bb-ambient-drift-b absolute top-[38%] -left-32 w-[480px] h-[480px] rounded-full opacity-30 blur-[120px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(251,146,60,0.2) 0%, rgba(255,247,237,0.08) 55%, transparent 80%)',
+        }}
+      />
+      <div
+        className="bb-ambient-drift-b absolute bottom-[-180px] right-[-100px] w-[540px] h-[540px] rounded-full opacity-25 blur-[125px]"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(234,88,12,0.18) 0%, rgba(253,186,116,0.1) 58%, transparent 80%)',
+        }}
+      />
     </div>
   );
 }

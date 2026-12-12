@@ -978,24 +978,29 @@ export function ContractorDashboard() {
 
   return (
     <div
-      className="min-h-screen bb-light-aurora-canvas dark:bg-[#07070B] text-slate-900 dark:text-zinc-100 flex relative overflow-x-clip transition-colors duration-200"
+      className="min-h-screen bg-[#FAFAF9] dark:bg-[#07070B] text-[#171717] dark:text-[#F5F5F5] flex relative overflow-x-clip transition-colors duration-200"
     >
       <ScrollProgressBar tone={theme} />
       <GlassAmbientBackdrop theme={theme} />
 
       {/* Contractor Sidebar */}
-      <aside className="hidden lg:flex w-64 shrink-0 bg-white/86 dark:bg-[#0D0E14]/92 backdrop-blur-xl border-r border-indigo-200/70 dark:border-white/[0.1] flex-col justify-between relative z-20 transition-colors">
-        <div className="p-5 space-y-6">
-          <div className="space-y-1">
-            <div className="font-display text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-              Bhritak <span className="bb-crimson-text-gradient">Bandhu</span>
+      <aside className="hidden lg:flex w-60 shrink-0 bg-white dark:bg-[#0D0E14] border-r border-[#E7E5E4] dark:border-white/[0.08] flex-col justify-between relative z-20 transition-colors">
+        <div className="p-4 space-y-5">
+          <div className="px-2 pt-1 space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="w-6 h-6 rounded-md bg-[#171717] dark:bg-white text-white dark:text-[#171717] font-mono text-[11px] font-semibold inline-flex items-center justify-center shrink-0">
+                B
+              </span>
+              <span className="font-display text-[15px] font-semibold tracking-tight text-[#171717] dark:text-white">
+                Brithak Bandhu
+              </span>
             </div>
-            <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">
-              Contractor Ops · {account?.organization || account?.displayName}
+            <div className="text-[11px] text-[#737373] dark:text-zinc-400 truncate pl-8">
+              Contractor · {account?.organization || account?.displayName}
             </div>
           </div>
 
-          <nav className="space-y-1">
+          <nav className="space-y-0.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = tab === item.id;
@@ -1013,18 +1018,18 @@ export function ContractorDashboard() {
                     })
                   }
                   onMouseLeave={() => hoverCtx?.clearHoverExplanation(`contractor-nav-${item.id}`)}
-                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all whitespace-nowrap cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer ${
                     active
-                      ? 'bg-gradient-to-r from-cyan-500/12 via-indigo-500/12 to-violet-500/12 dark:bg-none dark:bg-red-600/18 text-indigo-700 dark:text-white border border-indigo-300/80 dark:border-red-500/40 shadow-[0_6px_16px_rgba(79,70,229,0.08)] dark:shadow-none'
-                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white hover:bg-indigo-50/75 dark:hover:bg-white/[0.06] border border-transparent'
+                      ? 'bg-[#FFF7ED] text-[#9A3412] dark:bg-red-500/15 dark:text-red-300'
+                      : 'text-[#525252] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#F5F5F4] dark:hover:bg-white/[0.05]'
                   }`}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
-                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-indigo-600 dark:text-red-400' : ''}`} />
+                  <span className="flex items-center gap-2.5 min-w-0">
+                    <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#EA580C] dark:text-red-400' : 'text-[#737373] dark:text-zinc-500'}`} />
                     <span className="truncate">{item.label}</span>
                   </span>
                   {typeof item.count === 'number' && item.count > 0 && (
-                    <span className="font-mono text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
+                    <span className={`font-mono text-[11px] tabular-nums ${active ? 'text-[#9A3412] dark:text-red-300' : 'text-[#737373] dark:text-zinc-500'}`}>
                       {item.count}
                     </span>
                   )}
@@ -1035,15 +1040,15 @@ export function ContractorDashboard() {
 
           {/* Assigned Sites Quick Filter */}
           {projects.length > 0 && (
-            <div className="pt-4 border-t border-indigo-200/60 dark:border-white/[0.07] space-y-2">
-              <div className="text-[11px] font-medium text-slate-500 dark:text-zinc-500 px-2">Assigned Sites</div>
+            <div className="pt-4 border-t border-[#E7E5E4] dark:border-white/[0.08] space-y-1.5">
+              <div className="text-[11px] font-medium text-[#737373] dark:text-zinc-500 px-3">Assigned Sites</div>
               <button
                 type="button"
                 onClick={() => setSelectedProjectId('all')}
-                className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+                className={`w-full text-left px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                   selectedProjectId === 'all'
-                    ? 'bg-indigo-50 dark:bg-white/10 text-indigo-900 dark:text-white font-medium'
-                    : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white hover:bg-indigo-50/75 dark:hover:bg-white/[0.04]'
+                    ? 'bg-[#F5F5F4] dark:bg-white/[0.08] text-[#171717] dark:text-white font-medium'
+                    : 'text-[#525252] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#F5F5F4] dark:hover:bg-white/[0.05]'
                 }`}
               >
                 All Sites ({projects.length})
@@ -1053,34 +1058,34 @@ export function ContractorDashboard() {
                   key={p.id}
                   type="button"
                   onClick={() => setSelectedProjectId(p.id)}
-                  className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
+                  className={`w-full text-left px-3 py-1.5 rounded-lg text-xs transition-colors flex items-center justify-between gap-2 cursor-pointer ${
                     selectedProjectId === p.id
-                      ? 'bg-gradient-to-r from-cyan-500/12 to-violet-500/12 dark:bg-none dark:bg-red-600/20 text-indigo-700 dark:text-white border border-indigo-300/75 dark:border-red-500/35'
-                      : 'text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white hover:bg-indigo-50/75 dark:hover:bg-white/[0.04]'
+                      ? 'bg-[#FFF7ED] text-[#9A3412] dark:bg-red-500/15 dark:text-red-300 font-medium'
+                      : 'text-[#525252] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white hover:bg-[#F5F5F4] dark:hover:bg-white/[0.05]'
                   }`}
                 >
                   <span className="truncate">{p.name}</span>
-                  <span className="font-mono text-[10px] text-slate-500 dark:text-zinc-500 shrink-0">{p.siteCode}</span>
+                  <span className="font-mono text-[10px] text-[#737373] dark:text-zinc-500 shrink-0">{p.siteCode}</span>
                 </button>
               ))}
             </div>
           )}
         </div>
 
-        <div className="p-5 border-t border-indigo-200/65 dark:border-white/[0.09] space-y-3">
+        <div className="p-4 border-t border-[#E7E5E4] dark:border-white/[0.08] space-y-2.5">
           <ThemeToggle compact />
           <MagneticButton
             type="button"
             onClick={() => setAgnesOpen(true)}
-            className="w-full py-2.5 px-3 bb-vibrant-cta text-white text-xs font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer"
+            className="w-full py-2 px-3 bg-[#171717] hover:bg-zinc-800 dark:bg-white/[0.06] dark:hover:bg-white/[0.1] dark:border dark:border-white/[0.1] text-white text-xs font-medium rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
           >
             <AgnesMascot state={agnesSystemState} size="xs" theme="dark" interactive={false} />
-            <span>Open Agnes Guide</span>
+            <span>Agnes Assistant</span>
           </MagneticButton>
           <button
             type="button"
             onClick={logout}
-            className="w-full py-2 px-3 text-xs text-slate-600 dark:text-zinc-400 hover:text-slate-950 dark:hover:text-white flex items-center justify-center gap-2 rounded-xl hover:bg-indigo-50/80 dark:hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="w-full py-1.5 px-3 text-xs text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white flex items-center justify-center gap-2 rounded-lg hover:bg-[#F5F5F4] dark:hover:bg-white/[0.05] transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>Sign Out</span>
@@ -1090,32 +1095,32 @@ export function ContractorDashboard() {
 
       {/* Main Operations Canvas */}
       <div className="flex-1 min-w-0 flex flex-col relative z-10">
-        {/* Frosted-Glass Command Header */}
-        <header className="sticky top-0 z-20 bg-white/82 dark:bg-[#08080D]/72 backdrop-blur-2xl border-b border-indigo-200/65 dark:border-white/[0.1] px-4 sm:px-6 lg:px-8 transition-colors">
-          <div className="h-16 flex items-center justify-between gap-4 max-w-[1600px] mx-auto">
+        {/* Command Header */}
+        <header className="sticky top-0 z-20 bg-white/95 dark:bg-[#07070B]/90 backdrop-blur-md border-b border-[#E7E5E4] dark:border-white/[0.08] px-4 sm:px-6 lg:px-8 transition-colors">
+          <div className="h-14 flex items-center justify-between gap-4 max-w-[1600px] mx-auto">
             <div className="flex items-center gap-2 text-sm min-w-0">
-              <span className="text-slate-500 dark:text-zinc-400 hidden sm:inline">Contractor</span>
-              <span className="text-indigo-300 dark:text-zinc-600 hidden sm:inline">/</span>
-              <span className="font-display font-bold text-slate-900 dark:text-white truncate">
+              <span className="text-[#737373] dark:text-zinc-400 hidden sm:inline">Contractor</span>
+              <span className="text-[#D1D5DB] dark:text-zinc-700 hidden sm:inline">/</span>
+              <span className="font-display font-semibold text-[#171717] dark:text-white truncate">
                 {navItems.find((n) => n.id === tab)?.label}
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               {projects.length > 0 && (
-                <div className="hidden md:flex items-center gap-1.5 bg-white/88 dark:bg-white/[0.05] backdrop-blur-md border border-indigo-200/75 dark:border-white/[0.11] rounded-xl px-2.5 h-9 shadow-[0_4px_12px_rgba(79,70,229,0.06)] dark:shadow-none">
-                  <Filter className="w-3.5 h-3.5 text-indigo-500 dark:text-zinc-400 shrink-0" />
+                <div className="hidden md:flex items-center gap-1.5 bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.1] rounded-lg px-2.5 h-8">
+                  <Filter className="w-3.5 h-3.5 text-[#737373] dark:text-zinc-400 shrink-0" />
                   <select
                     aria-label="Filter by assigned project"
                     value={selectedProjectId}
                     onChange={(e) => setSelectedProjectId(e.target.value)}
-                    className="bg-transparent text-xs text-slate-900 dark:text-zinc-100 focus:outline-none max-w-[180px]"
+                    className="bg-transparent text-xs text-[#171717] dark:text-zinc-100 focus:outline-none max-w-[180px]"
                   >
-                    <option value="all" className="bg-white dark:bg-[#121218] text-slate-900 dark:text-zinc-100">
+                    <option value="all" className="bg-white dark:bg-zinc-900 text-[#171717] dark:text-zinc-100">
                       All Assigned Sites ({projects.length})
                     </option>
                     {projects.map((p) => (
-                      <option key={p.id} value={p.id} className="bg-white dark:bg-[#121218] text-slate-900 dark:text-zinc-100">
+                      <option key={p.id} value={p.id} className="bg-white dark:bg-zinc-900 text-[#171717] dark:text-zinc-100">
                         {p.siteCode} · {p.name}
                       </option>
                     ))}
@@ -1169,7 +1174,7 @@ export function ContractorDashboard() {
                 <MagneticButton
                   type="button"
                   onClick={() => setTab('payments')}
-                  className="min-h-[36px] px-3.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-xl inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
+                  className="h-8 px-3 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium rounded-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <CreditCard className="w-3.5 h-3.5" />
                   <span>Pay Wage</span>
@@ -1180,7 +1185,7 @@ export function ContractorDashboard() {
                 type="button"
                 onClick={() => void loadData()}
                 aria-label="Sync contractor data"
-                className="min-h-[36px] px-2.5 rounded-xl bg-zinc-100 dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.11] hover:bg-zinc-200/80 dark:hover:bg-white/[0.09] text-xs text-zinc-700 dark:text-zinc-200 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="h-8 px-2.5 rounded-lg bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.1] hover:bg-[#F5F5F4] dark:hover:bg-white/[0.06] text-xs text-[#525252] dark:text-zinc-300 inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
               </button>
@@ -1188,7 +1193,7 @@ export function ContractorDashboard() {
               <button
                 type="button"
                 onClick={() => setAgnesOpen(true)}
-                className="lg:hidden min-h-[36px] pl-2 pr-3 rounded-xl bg-zinc-100 dark:bg-white/[0.09] border border-zinc-200 dark:border-white/[0.12] text-zinc-900 dark:text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                className="lg:hidden h-8 pl-2 pr-2.5 rounded-lg bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.1] text-[#171717] dark:text-white text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <AgnesMascot state={agnesSystemState} size="xs" theme={theme} interactive={false} />
                 <span>Agnes</span>
@@ -1196,7 +1201,7 @@ export function ContractorDashboard() {
             </div>
           </div>
           {canSwitchDemoPersonas && (
-            <div className="md:hidden pb-2.5 pt-1 border-t border-zinc-200 dark:border-white/[0.06] flex items-center justify-center max-w-[1600px] mx-auto">
+            <div className="md:hidden pb-2.5 pt-1 border-t border-[#E7E5E4] dark:border-white/[0.08] flex items-center justify-center max-w-[1600px] mx-auto">
               <DemoPersonaSwitcher
                 activeRole={activeRole}
                 onSelectRole={(role) => void switchDashboardRole(role)}
@@ -1209,14 +1214,14 @@ export function ContractorDashboard() {
         </header>
 
         {/* Mobile Tab Strip */}
-        <div className="lg:hidden border-b border-zinc-200 dark:border-white/[0.09] bg-white/70 dark:bg-white/[0.02] backdrop-blur-xl px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
+        <div className="lg:hidden border-b border-[#E7E5E4] dark:border-white/[0.08] bg-white dark:bg-[#0D0E14] px-4 py-2 flex items-center gap-1.5 overflow-x-auto">
           {navItems.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => setTab(item.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer ${
-                tab === item.id ? 'bg-red-600 text-white' : 'bg-zinc-100 dark:bg-white/[0.05] text-zinc-600 dark:text-zinc-400'
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+                tab === item.id ? 'bg-[#EA580C] dark:bg-red-600 text-white' : 'bg-[#F5F5F4] dark:bg-white/[0.05] text-[#525252] dark:text-zinc-400'
               }`}
             >
               {item.label}
@@ -1270,73 +1275,69 @@ export function ContractorDashboard() {
             )}
           </AnimatePresence>
 
-          {/* 7-Metric Frosted-Glass Workforce Operations Command Strip */}
-          <DotMatrixSurface
-            theme={theme}
-            accent="crimson"
-            className="rounded-2xl bb-glass-dark"
-          >
-            <section className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 divide-y md:divide-y-0 md:divide-x divide-zinc-200 dark:divide-white/[0.08]">
-            <div className="p-4 space-y-1">
-              <div className="text-xs text-zinc-500 dark:text-zinc-400">Assigned Sites</div>
-              <div className="font-mono text-2xl font-bold text-zinc-900 dark:text-white tabular-nums">
-                {scopedProjects.length}
+          {/* 7-Metric Enterprise Workforce Operations Strip */}
+          <div className="rounded-xl bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.08]">
+            <section className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 divide-y md:divide-y-0 md:divide-x divide-[#E7E5E4] dark:divide-white/[0.08]">
+              <div className="p-4 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Assigned Sites</div>
+                <div className="font-mono text-2xl font-semibold text-[#171717] dark:text-white tabular-nums">
+                  {scopedProjects.length}
+                </div>
               </div>
-            </div>
-            <div className="p-4 space-y-1">
-              <div className="text-xs text-zinc-500 dark:text-zinc-400">Active Workforce</div>
-              <div className="font-mono text-2xl font-bold text-zinc-900 dark:text-white tabular-nums">
-                {ops.activeWorkforce}
+              <div className="p-4 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Active Workforce</div>
+                <div className="font-mono text-2xl font-semibold text-[#171717] dark:text-white tabular-nums">
+                  {ops.activeWorkforce}
+                </div>
               </div>
-            </div>
-            <div className="p-4 space-y-1">
-              <div className="text-xs text-zinc-400">Today&apos;s Attendance</div>
-              <div className="font-mono text-2xl font-bold text-emerald-400 tabular-nums">
-                {ops.presentTodayCount}
-                <span className="text-xs font-normal text-zinc-500 ml-1">present</span>
+              <div className="p-4 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Today&apos;s Attendance</div>
+                <div className="font-mono text-2xl font-semibold text-[#15803D] dark:text-emerald-400 tabular-nums">
+                  {ops.presentTodayCount}
+                  <span className="text-xs font-normal text-[#737373] dark:text-zinc-500 ml-1">present</span>
+                </div>
               </div>
-            </div>
-            <div className="p-4 space-y-1">
-              <div className="text-xs text-zinc-400">Workers Absent</div>
-              <div
-                className={`font-mono text-2xl font-bold tabular-nums ${
-                  ops.absentTodayCount > 0 ? 'text-amber-400' : 'text-zinc-700 dark:text-zinc-300'
-                }`}
-              >
-                {ops.absentTodayCount}
+              <div className="p-4 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Workers Absent</div>
+                <div
+                  className={`font-mono text-2xl font-semibold tabular-nums ${
+                    ops.absentTodayCount > 0 ? 'text-[#B45309] dark:text-amber-400' : 'text-[#525252] dark:text-zinc-300'
+                  }`}
+                >
+                  {ops.absentTodayCount}
+                </div>
               </div>
-            </div>
-            <div className="p-4 space-y-1">
-              <div className="text-xs text-zinc-400">Pending Confirmations</div>
-              <div
-                className={`font-mono text-2xl font-bold tabular-nums ${
-                  ops.pendingWorkConfirmations > 0 ? 'text-amber-400' : 'text-zinc-900 dark:text-white'
-                }`}
-              >
-                {ops.pendingWorkConfirmations}
+              <div className="p-4 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Pending Confirmations</div>
+                <div
+                  className={`font-mono text-2xl font-semibold tabular-nums ${
+                    ops.pendingWorkConfirmations > 0 ? 'text-[#B45309] dark:text-amber-400' : 'text-[#171717] dark:text-white'
+                  }`}
+                >
+                  {ops.pendingWorkConfirmations}
+                </div>
               </div>
-            </div>
-            <div className="p-4 space-y-1">
-              <div className="text-xs text-zinc-400">Verified Disbursed</div>
-              <div className="font-mono text-2xl font-bold text-emerald-400 tabular-nums">
-                ₹{ops.totalDisbursed.toLocaleString('en-IN')}
+              <div className="p-4 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">Verified Disbursed</div>
+                <div className="font-mono text-2xl font-semibold text-[#15803D] dark:text-emerald-400 tabular-nums">
+                  ₹{ops.totalDisbursed.toLocaleString('en-IN')}
+                </div>
               </div>
-            </div>
-            <div className="p-4 space-y-1">
-              <div className="text-xs text-zinc-400">OTP / Builder Verified</div>
-              <div className="font-mono text-2xl font-bold text-zinc-900 dark:text-white tabular-nums">
-                {ops.verifiedShifts}
-                <span className="text-xs font-normal text-zinc-500">
-                  /{scopedAttendance.length}
-                </span>
+              <div className="p-4 space-y-1">
+                <div className="text-xs text-[#737373] dark:text-zinc-400">OTP / Builder Verified</div>
+                <div className="font-mono text-2xl font-semibold text-[#171717] dark:text-white tabular-nums">
+                  {ops.verifiedShifts}
+                  <span className="text-xs font-normal text-[#737373] dark:text-zinc-500">
+                    /{scopedAttendance.length}
+                  </span>
+                </div>
               </div>
-            </div>
             </section>
-          </DotMatrixSurface>
+          </div>
 
           {loading ? (
-            <div className="py-24 flex flex-col items-center justify-center gap-3 text-zinc-400">
-              <Loader2 className="w-6 h-6 animate-spin text-red-400" />
+            <div className="py-24 flex flex-col items-center justify-center gap-3 text-[#737373] dark:text-zinc-400">
+              <Loader2 className="w-5 h-5 animate-spin text-[#EA580C] dark:text-red-400" />
               <span className="text-sm">Synchronizing workforce operations from Firestore...</span>
             </div>
           ) : (
@@ -1345,19 +1346,19 @@ export function ContractorDashboard() {
               {tab === 'overview' && (
                 <motion.div
                   key="contractor-overview"
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.26, ease: BB_EASE }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: BB_EASE }}
                   className="space-y-6"
                 >
                   {projects.length === 0 && (
-                    <div className="p-6 rounded-2xl bb-glass-dark-crimson flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="p-6 rounded-xl bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.08] flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div className="space-y-1">
-                        <h2 className="font-display text-lg font-bold text-zinc-900 dark:text-white">
+                        <h2 className="font-display text-base font-semibold text-[#171717] dark:text-white">
                           Initialize Your Workforce Operations Desk
                         </h2>
-                        <p className="text-xs text-zinc-400 max-w-2xl">
+                        <p className="text-xs text-[#737373] dark:text-zinc-400 max-w-2xl">
                           Load clearly labelled development sample data (CR-HTB-26) in Firestore to
                           test daily roll-call, 6-digit OTP shift verification, Razorpay wage
                           payouts, and Agnes guidance.
@@ -1366,9 +1367,9 @@ export function ContractorDashboard() {
                       <button
                         type="button"
                         onClick={handleBootstrapSample}
-                        className="px-4 py-2.5 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-lg inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer"
+                        className="px-4 py-2 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium rounded-lg inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                       >
-                        <Sparkles className="w-4 h-4" />
+                        <Sparkles className="w-3.5 h-3.5" />
                         <span>Load Sample Site Data</span>
                       </button>
                     </div>
@@ -1379,22 +1380,22 @@ export function ContractorDashboard() {
                     {/* Left 7 Columns: Today's Roll Call & Attendance Trend */}
                     <div className="xl:col-span-7 space-y-6">
                       {/* Today's Roll-Call (Present vs Absent Workers) */}
-                      <div className="p-6 rounded-2xl bb-glass-dark space-y-4">
+                      <div className="p-6 rounded-xl bg-white dark:bg-[#0D0E14] border border-[#E7E5E4] dark:border-white/[0.08] space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-3">
                           <div>
-                            <h3 className="font-display text-base font-bold text-zinc-900 dark:text-white">
+                            <h3 className="font-display text-sm font-semibold text-[#171717] dark:text-white">
                               Today&apos;s Roll-Call ({todayKey})
                             </h3>
-                            <p className="text-xs text-zinc-400 mt-0.5">
+                            <p className="text-xs text-[#737373] dark:text-zinc-400 mt-0.5">
                               Live comparison of active assignments vs shifts marked today
                             </p>
                           </div>
                           <div className="flex items-center gap-4 text-xs font-mono tabular-nums">
-                            <span className="inline-flex items-center gap-1.5 text-emerald-400">
+                            <span className="inline-flex items-center gap-1.5 text-[#15803D] dark:text-emerald-400">
                               <UserCheck className="w-3.5 h-3.5" />
                               {ops.presentTodayCount} Present
                             </span>
-                            <span className="inline-flex items-center gap-1.5 text-amber-400">
+                            <span className="inline-flex items-center gap-1.5 text-[#B45309] dark:text-amber-400">
                               <UserX className="w-3.5 h-3.5" />
                               {ops.absentTodayCount} Absent
                             </span>
@@ -1402,18 +1403,18 @@ export function ContractorDashboard() {
                         </div>
 
                         {ops.activeWorkforce === 0 ? (
-                          <div className="py-6 text-center text-xs text-zinc-500 border border-dashed border-zinc-200 dark:border-white/[0.08] rounded-lg">
+                          <div className="py-6 text-center text-xs text-[#737373] dark:text-zinc-500 border border-dashed border-[#E7E5E4] dark:border-white/[0.1] rounded-lg">
                             Assign workers to a project in Workforce &amp; Roster to track daily
                             roll-call.
                           </div>
                         ) : (
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div className="p-4 rounded-xl bg-zinc-100/80 dark:bg-black/30 border border-zinc-200 dark:border-white/[0.08] space-y-2.5">
-                              <div className="text-xs font-semibold text-emerald-400">
+                            <div className="p-4 rounded-lg bg-[#FAFAF9] dark:bg-black/30 border border-[#E7E5E4] dark:border-white/[0.08] space-y-2.5">
+                              <div className="text-xs font-semibold text-[#15803D] dark:text-emerald-400">
                                 Present Today ({ops.presentTodayCount})
                               </div>
                               {ops.presentAssignments.length === 0 ? (
-                                <p className="text-xs text-zinc-500">
+                                <p className="text-xs text-[#737373] dark:text-zinc-500">
                                   No shifts logged yet today.
                                 </p>
                               ) : (
@@ -1428,10 +1429,10 @@ export function ContractorDashboard() {
                                         className="flex items-center justify-between gap-2 text-xs"
                                       >
                                         <div className="min-w-0">
-                                          <div className="font-medium text-zinc-900 dark:text-white truncate">
+                                          <div className="font-medium text-[#171717] dark:text-white truncate">
                                             {a.workerName}
                                           </div>
-                                          <div className="text-[11px] text-zinc-500 truncate">
+                                          <div className="text-[11px] text-[#737373] dark:text-zinc-500 truncate">
                                             {a.trade}
                                           </div>
                                         </div>
@@ -1439,7 +1440,7 @@ export function ContractorDashboard() {
                                           <button
                                             type="button"
                                             onClick={() => handleGenerateOtp(todayRec)}
-                                            className="px-2 py-1 rounded bg-red-600/20 hover:bg-red-600/30 text-red-300 text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer"
+                                            className="px-2 py-1 rounded-md bg-[#FFF7ED] hover:bg-[#FFEDD5] dark:bg-red-500/15 dark:hover:bg-red-500/25 text-[#9A3412] dark:text-red-300 text-[11px] font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors"
                                           >
                                             OTP Confirm
                                           </button>
@@ -1481,7 +1482,7 @@ export function ContractorDashboard() {
                                         type="button"
                                         disabled={quickMarkingId === a.id}
                                         onClick={() => handleQuickMarkPresent(a)}
-                                        className="px-2.5 py-1 rounded bg-white/10 hover:bg-red-600 text-white text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                                        className="px-2.5 py-1 rounded-md bg-[#F5F5F4] hover:bg-[#EA580C] dark:bg-white/[0.08] dark:hover:bg-red-600 text-[#171717] hover:text-white dark:text-zinc-100 text-[11px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                                       >
                                         {quickMarkingId === a.id ? 'Marking...' : 'Mark Present'}
                                       </button>
@@ -1511,8 +1512,8 @@ export function ContractorDashboard() {
                               onClick={() => setDistMode('site')}
                               className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors ${
                                 distMode === 'site'
-                                  ? 'bg-red-600 text-white'
-                                  : 'text-zinc-400 hover:text-white'
+                                  ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                                  : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white'
                               }`}
                             >
                               By Site
@@ -1522,8 +1523,8 @@ export function ContractorDashboard() {
                               onClick={() => setDistMode('trade')}
                               className={`px-2.5 py-1 text-[11px] font-medium rounded-md transition-colors ${
                                 distMode === 'trade'
-                                  ? 'bg-red-600 text-white'
-                                  : 'text-zinc-400 hover:text-white'
+                                  ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                                  : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white'
                               }`}
                             >
                               By Trade
@@ -1612,7 +1613,7 @@ export function ContractorDashboard() {
                                 <div className="h-1.5 bg-white/10 rounded-full overflow-hidden">
                                   <div
                                     style={{ width: `${p.progressPercent}%` }}
-                                    className="h-full bg-gradient-to-r from-red-700 via-red-500 to-rose-400 rounded-full"
+                                    className="h-full bg-[#EA580C] dark:bg-red-500 rounded-full"
                                   />
                                 </div>
                               </div>
@@ -1809,8 +1810,8 @@ export function ContractorDashboard() {
                             }}
                             className={`px-2 py-1 rounded text-[11px] font-semibold cursor-pointer ${
                               newWorkerCategory === 'skilled'
-                                ? 'bg-red-600 text-white'
-                                : 'text-zinc-400 hover:text-white'
+                                ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                                : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white'
                             }`}
                           >
                             Skilled
@@ -1941,7 +1942,7 @@ export function ContractorDashboard() {
                       </div>
                       <button
                         type="submit"
-                        className="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                        className="w-full py-2.5 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
                       >
                         Add Worker to Roster
                       </button>
@@ -2044,8 +2045,8 @@ export function ContractorDashboard() {
                               onClick={() => setCrewCategoryFilter(value)}
                               className={`px-2 py-1 rounded-md font-medium transition-colors cursor-pointer ${
                                 crewCategoryFilter === value
-                                  ? 'bg-red-600 text-white'
-                                  : 'text-zinc-400 hover:text-white'
+                                  ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                                  : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white'
                               }`}
                             >
                               {label}
@@ -2257,7 +2258,7 @@ export function ContractorDashboard() {
                       )}
                       <button
                         type="submit"
-                        className="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                        className="w-full py-2.5 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
                       >
                         Record Attendance ({todayKey})
                       </button>
@@ -2387,8 +2388,8 @@ export function ContractorDashboard() {
                             onClick={() => setAttStatusFilter(st)}
                             className={`px-2.5 py-1 text-xs font-medium rounded-md whitespace-nowrap cursor-pointer ${
                               attStatusFilter === st
-                                ? 'bg-red-600 text-white'
-                                : 'text-zinc-400 hover:text-white'
+                                ? 'bg-[#EA580C] dark:bg-red-600 text-white'
+                                : 'text-[#737373] dark:text-zinc-400 hover:text-[#171717] dark:hover:text-white'
                             }`}
                           >
                             {st === 'all' ? 'All' : st}
@@ -2561,7 +2562,7 @@ export function ContractorDashboard() {
                         <button
                           type="submit"
                           disabled={payBusy}
-                          className="w-full py-3 bg-red-600 hover:bg-red-500 disabled:opacity-50 text-white text-sm font-semibold rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                          className="w-full py-3 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 disabled:opacity-50 text-white text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-colors cursor-pointer"
                         >
                           {payBusy ? (
                             <>
@@ -2705,7 +2706,7 @@ export function ContractorDashboard() {
                               <button
                                 type="button"
                                 onClick={() => handleRespondAndMediateDispute(d)}
-                                className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-semibold rounded-lg whitespace-nowrap transition-colors cursor-pointer"
+                                className="px-4 py-2 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-xs font-medium rounded-lg whitespace-nowrap transition-colors cursor-pointer"
                               >
                                 Respond &amp; Run Agnes Mediation
                               </button>
@@ -2758,7 +2759,7 @@ export function ContractorDashboard() {
                     />
                     <button
                       type="submit"
-                      className="w-full py-2.5 bg-red-600 hover:bg-red-500 text-white text-sm font-semibold rounded-lg transition-colors cursor-pointer"
+                      className="w-full py-2.5 bg-[#EA580C] hover:bg-[#C2410C] dark:bg-red-600 dark:hover:bg-red-500 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
                     >
                       Send Message
                     </button>

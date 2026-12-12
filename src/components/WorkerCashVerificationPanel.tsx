@@ -81,7 +81,7 @@ function statusBadge(status: CashPaymentStatus): { label: string; className: str
     case 'CODE_VERIFIED_AWAITING_PAYER_CONFIRMATION':
       return {
         label: 'CODE VERIFIED · AWAITING PAYER CONFIRMATION',
-        className: 'bg-indigo-50 text-indigo-900 border-indigo-300',
+        className: 'bg-[#FFF7ED] text-[#9A3412] border-[#FED7AA]',
       };
     case 'PAYER_CONFIRMED_REVERSIBLE':
       return {
@@ -329,7 +329,7 @@ export function WorkerCashVerificationPanel({
       <section className="p-6 rounded-2xl bb-glass-light-elevated border border-zinc-900/10 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-red-700">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#EA580C]">
               <KeyRound className="w-3.5 h-3.5" />
               <span>In-Person Cash Handover · Worker Handover Codes</span>
               {isDemoLedger && (
@@ -341,7 +341,7 @@ export function WorkerCashVerificationPanel({
             <h2 className="font-display text-xl font-bold text-zinc-950">
               Pending Cash Handover Requests
               {pendingCodeRequests.length > 0 && (
-                <span className="ml-2 font-mono text-sm font-semibold text-red-700">
+                <span className="ml-2 font-mono text-sm font-semibold text-[#EA580C]">
                   ({pendingCodeRequests.length} awaiting code)
                 </span>
               )}
@@ -366,7 +366,7 @@ export function WorkerCashVerificationPanel({
 
         {loadingTx ? (
           <div className="py-8 flex items-center justify-center gap-2 text-xs text-zinc-500">
-            <Loader2 className="w-4 h-4 animate-spin text-red-700" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#EA580C]" />
             <span>Checking for pending cash payment requests...</span>
           </div>
         ) : pendingCodeRequests.length === 0 ? (
@@ -430,7 +430,7 @@ export function WorkerCashVerificationPanel({
                   </div>
 
                   {issued && !issuedExpired ? (
-                    <div className="p-4 sm:p-5 rounded-xl bg-white border-2 border-red-700/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#FED7AA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="space-y-1">
                         <div className="text-xs font-semibold text-zinc-900">
                           Your six-digit cash handover code has been generated.
@@ -445,7 +445,7 @@ export function WorkerCashVerificationPanel({
                           {issued.code}
                         </div>
                         <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-600 pt-1">
-                          <span className="inline-flex items-center gap-1 font-mono font-semibold text-red-700">
+                          <span className="inline-flex items-center gap-1 font-mono font-semibold text-[#EA580C]">
                             <Clock className="w-3.5 h-3.5" />
                             Expires in {formatCodeCountdown(issued.expiresAt, nowMs)}
                           </span>
@@ -470,7 +470,7 @@ export function WorkerCashVerificationPanel({
                           type="button"
                           disabled={isGenerating}
                           onClick={() => void handleGenerateCodeForTransaction(tx)}
-                          className="px-3.5 py-2 rounded-lg border border-red-700/25 bg-red-50 hover:bg-red-100 text-xs font-semibold text-red-800 inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                          className="px-3.5 py-2 rounded-lg border border-[#FED7AA] bg-[#FFF7ED] hover:bg-[#FFEDD5] text-xs font-medium text-[#9A3412] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
                         >
                           {isGenerating ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -488,7 +488,7 @@ export function WorkerCashVerificationPanel({
                           <p>
                             <strong>Your six-digit cash handover code has been generated</strong>{' '}
                             (expires in{' '}
-                            <strong className="font-mono text-red-700">
+                            <strong className="font-mono text-[#EA580C]">
                               {formatCodeCountdown(serverActiveExpiry, nowMs)}
                             </strong>
                             ). For security, codes are stored as salted hashes — click the button to
@@ -507,7 +507,7 @@ export function WorkerCashVerificationPanel({
                         data-testid={`generate-worker-code-btn-${tx.id}`}
                         disabled={isGenerating}
                         onClick={() => void handleGenerateCodeForTransaction(tx)}
-                        className="px-4 py-2.5 bg-red-700 hover:bg-red-800 disabled:opacity-55 text-white text-xs sm:text-sm font-semibold rounded-xl inline-flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
+                        className="px-4 py-2.5 bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-55 text-white text-xs sm:text-sm font-medium rounded-lg inline-flex items-center justify-center gap-2 transition-colors shrink-0 cursor-pointer"
                       >
                         {isGenerating ? (
                           <>
@@ -554,7 +554,7 @@ export function WorkerCashVerificationPanel({
 
         {loadingTx ? (
           <div className="py-6 flex items-center justify-center gap-2 text-xs text-zinc-500">
-            <Loader2 className="w-4 h-4 animate-spin text-red-700" />
+            <Loader2 className="w-4 h-4 animate-spin text-[#EA580C]" />
             <span>Loading cash payment history...</span>
           </div>
         ) : trackedAndHistory.length === 0 ? (
@@ -581,7 +581,7 @@ export function WorkerCashVerificationPanel({
                     isAwaitingStage2
                       ? 'bg-amber-50/40 border-amber-300/80'
                       : tx.status === 'CODE_VERIFIED_AWAITING_PAYER_CONFIRMATION'
-                        ? 'bg-indigo-50/40 border-indigo-200'
+                        ? 'bg-[#FFF7ED]/70 border-[#FED7AA]'
                         : tx.status === 'DISPUTED' || tx.status === 'REVERSED'
                           ? 'bg-rose-50/40 border-rose-200'
                           : tx.status === 'PAYER_CONFIRMED_REVERSIBLE' || tx.status === 'CONFIRMED'
@@ -639,8 +639,8 @@ export function WorkerCashVerificationPanel({
 
                   {/* EXACT SECTION 5 WORDING — Stage B: Code Verified, Awaiting Payer Confirmation */}
                   {tx.status === 'CODE_VERIFIED_AWAITING_PAYER_CONFIRMATION' && (
-                    <div className="pt-2 border-t border-indigo-200/80 text-xs text-indigo-950 flex items-center gap-2">
-                      <KeyRound className="w-4 h-4 text-indigo-700 shrink-0" />
+                    <div className="pt-2 border-t border-[#FED7AA] text-xs text-[#9A3412] flex items-center gap-2">
+                      <KeyRound className="w-4 h-4 text-[#EA580C] shrink-0" />
                       <span>
                         Your cash handover code has been verified by the payer. Awaiting payer
                         confirmation.
