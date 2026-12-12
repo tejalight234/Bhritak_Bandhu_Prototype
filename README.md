@@ -92,13 +92,13 @@ Ensure you have installed:
 Clone the repository:
 
 ```bash
-git clone https://github.com/tejalight234/brithak_bandhu_take_3_demo.git
+git clone https://github.com/tejalight234/Bhritak_Bandhu_Prototype
 ```
 
 Navigate into the project:
 
 ```bash
-cd brithak_bandhu_take_3_demo
+cd Bhritak_Bandhu_Prototype
 ```
 
 Install dependencies:
@@ -193,7 +193,7 @@ Features, integrations and workflows are subject to ongoing development and test
 
 ## Repository
 
-GitHub: https://github.com/tejalight234/brithak_bandhu_take_3_demo
+GitHub: https://github.com/tejalight234/Bhritak_Bandhu_Prototype
 
 ---
 
